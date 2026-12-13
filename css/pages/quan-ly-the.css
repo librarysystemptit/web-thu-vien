@@ -1,0 +1,70 @@
+/* Trang quan-ly-the.html (thủ thư). Mọi quy tắc nằm trong .qlt-page nên không ảnh hưởng trang khác. */
+.qlt-page { padding: 2rem 0 4rem; }
+.qlt-shell { display: grid; gap: 1.5rem; grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 992px) { .qlt-shell { grid-template-columns: 230px minmax(0, 1fr); align-items: start; } }
+
+/* Menu bên trái của thủ thư */
+.qlt-side { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow-sm); padding: 1rem; }
+@media (min-width: 992px) { .qlt-side { position: sticky; top: 1rem; } }
+.qlt-side-title { margin: 0 0 .6rem; font-size: .75rem; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3); }
+.qlt-side ul { margin: 0; padding: 0; list-style: none; display: grid; gap: .2rem; }
+.qlt-side a { display: block; padding: .55rem .8rem; border-radius: var(--radius-sm); color: var(--ink-2); text-decoration: none; font-weight: 500; }
+.qlt-side a:hover { background: var(--paper-2); color: var(--ink); }
+.qlt-side a[aria-current="page"] { background: var(--primary-tint); color: var(--primary-2); font-weight: 700; }
+
+.qlt-eyebrow { color: var(--ink-3); font-size: .85rem; font-weight: 600; letter-spacing: .04em; }
+.qlt-title { margin: .2rem 0 .5rem; font-family: var(--font-display); font-size: clamp(1.7rem, 3.5vw, 2.3rem); color: var(--ink); }
+.qlt-lead { margin: 0 0 1.25rem; color: var(--ink-3); max-width: 70ch; }
+
+/* Thẻ thống kê, bấm để lọc */
+.qlt-stats { display: grid; gap: .75rem; grid-template-columns: repeat(2, minmax(0, 1fr)); margin-bottom: 1.25rem; }
+@media (min-width: 768px) { .qlt-stats { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+.qlt-stat { text-align: left; padding: .8rem 1rem; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius-sm); cursor: pointer; font: inherit; color: var(--ink); }
+.qlt-stat:hover { border-color: var(--primary); }
+.qlt-stat[aria-pressed="true"] { background: var(--primary-tint); border-color: var(--primary); }
+.qlt-stat:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+.qlt-stat-num { display: block; font-size: 1.6rem; font-weight: 700; line-height: 1.1; }
+.qlt-stat-label { display: block; font-size: .85rem; color: var(--ink-3); }
+
+.qlt-card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow-sm); padding: 1.25rem; }
+.qlt-toolbar { display: flex; flex-wrap: wrap; gap: .75rem; align-items: center; margin-bottom: 1rem; }
+.qlt-search { flex: 1 1 260px; }
+.qlt-count { color: var(--ink-3); font-size: .9rem; margin: 0 0 .75rem; }
+
+.qlt-alert { margin: 0 0 1rem; padding: .75rem 1rem; border-radius: var(--radius-sm); border: 1px solid transparent; font-weight: 600; }
+.qlt-alert--ok { background: var(--sage-tint); color: var(--sage-2); border-color: #c9d6bd; }
+.qlt-alert--error { background: #fbe9e7; color: #b3261e; border-color: #f2c4bf; }
+
+/* Bảng thẻ */
+.qlt-table-wrap { overflow-x: auto; }
+.qlt-table { width: 100%; border-collapse: collapse; min-width: 760px; }
+.qlt-table th { text-align: left; padding: .6rem .7rem; font-size: .8rem; text-transform: uppercase; letter-spacing: .05em; color: var(--ink-3); border-bottom: 1px solid var(--line-2, var(--line)); white-space: nowrap; }
+.qlt-table td { padding: .75rem .7rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+.qlt-table tr:last-child td { border-bottom: 0; }
+.qlt-name { display: block; font-weight: 700; color: var(--ink); }
+.qlt-sub { display: block; font-size: .85rem; color: var(--ink-3); }
+.qlt-code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-weight: 700; }
+.qlt-actions { display: flex; flex-wrap: wrap; gap: .4rem; }
+.qlt-actions .btn { padding: .3rem .75rem; font-size: .85rem; }
+.qlt-empty { padding: 2rem 1rem; text-align: center; color: var(--ink-3); }
+
+/* Nhãn trạng thái (cùng bảng màu với trang hồ sơ bạn đọc) */
+.qlt-badge { display: inline-block; padding: .18rem .7rem; border-radius: 999px; font-size: .8rem; font-weight: 700; border: 1px solid transparent; white-space: nowrap; }
+.qlt-badge--review { background: var(--paper-3); color: var(--ink-2); border-color: var(--line-2, var(--line)); }
+.qlt-badge--wait { background: #f7ecd2; color: #7a5410; border-color: #e6d2a0; }
+.qlt-badge--ok { background: var(--sage-tint); color: var(--sage-2); border-color: #c9d6bd; }
+.qlt-badge--bad { background: #fbe9e7; color: #b3261e; border-color: #f2c4bf; }
+.qlt-badge--gray { background: var(--paper-2); color: var(--ink-3); border-color: var(--line); }
+
+/* Hộp thoại */
+.qlt-modal .modal-content { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); }
+.qlt-modal .modal-title { font-family: var(--font-display); }
+.qlt-modal .form-error { display: block; min-height: 1.1em; color: #b3261e; font-size: .85rem; }
+.qlt-modal-info { margin: 0 0 1rem; padding: .7rem 1rem; background: var(--paper-2); border-radius: var(--radius-sm); }
+.qlt-check { display: flex; gap: .6rem; align-items: flex-start; margin-bottom: .5rem; }
+.qlt-check input { margin-top: .3rem; }
+.qlt-form-grid { display: grid; gap: 0 1rem; grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 576px) { .qlt-form-grid { grid-template-columns: 1fr 1fr; } }
+.qlt-denied { max-width: 560px; margin: 3rem auto; text-align: center; }
+.qlt-modal .form-fine { color: var(--ink-3); }
+.qlt-modal .form-control.is-invalid, .qlt-modal .form-select.is-invalid { border-color: #b3261e; }

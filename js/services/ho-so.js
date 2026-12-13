@@ -233,6 +233,8 @@
       var card = {
         id: Store.nextId(db.cards || [], "TH", 4),
         userId: user.id,
+        // Bản chụp thông tin người đăng ký để thủ thư thấy họ tên khi duyệt (tài khoản thật nằm ở Supabase)
+        holder: { name: name, email: user.email || "", phone: phone, studentCode: studentCode, readerType: readerType },
         status: C.CARD_STATUS.REVIEW,
         requestedAt: new Date().toISOString(),
         approvedAt: null,
