@@ -46,3 +46,13 @@
 .qlvp-strike { display: inline-block; margin-top: .25rem; font-size: .8rem; font-weight: 700; color: #b3261e; }
 .qlvp-reported { color: var(--sage-2); font-weight: 600; }
 .vp-page .breadcrumb-item, .vp-page .breadcrumb-item a, .vp-page .breadcrumb-item + .breadcrumb-item::before { color: var(--ink-3); }
+
+/* Điện thoại: bảng vi phạm hiển thị thành từng thẻ, không tràn ngang */
+@media (max-width: 575.98px) {
+  .vp-table thead { display: none; }
+  .vp-table, .vp-table tbody, .vp-table tr, .vp-table td { display: block; width: 100%; }
+  .vp-table tr { padding: .75rem .9rem; border-bottom: 1px solid var(--line); }
+  .vp-table td { padding: .2rem 0; border: 0; }
+  .vp-table td[data-label]:not([data-label=""])::before { content: attr(data-label); display: block; font-size: .72rem; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--ink-3); }
+  .vp-table td:last-child { padding-top: .5rem; }
+}

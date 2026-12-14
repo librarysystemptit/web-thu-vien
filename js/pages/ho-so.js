@@ -64,7 +64,9 @@
     $("pf-phone").value = u.phone;
     $("pf-email").value = u.email;
     $("pf-view").innerHTML =
-      "<dt>Mã bạn đọc</dt><dd>" + esc(u.id) + "</dd>" +
+      // Mã bạn đọc dùng mã thẻ thư viện (mã nội bộ của tài khoản là chuỗi kỹ thuật dài, không cần hiện)
+      "<dt>Mã bạn đọc</dt><dd>" + (u.card && u.card.id ? esc(u.card.id) + " (mã thẻ)" : "Chưa có thẻ thư viện") + "</dd>" +
+      "<dt>Vai trò</dt><dd>Bạn đọc</dd>" +
       "<dt>Loại bạn đọc</dt><dd>" + (esc(u.readerType) || "Chưa cập nhật") + "</dd>" +
       "<dt>Mã sinh viên / giảng viên</dt><dd>" + (esc(u.studentCode) || "Chưa cập nhật") + "</dd>" +
       "<dt>Ngày tham gia</dt><dd>" + Store.fmtDate(u.createdAt) + "</dd>";

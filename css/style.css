@@ -1965,9 +1965,13 @@ form.is-sent .form-fields { display: none; }
 }
 .page-head h1 { font-size: clamp(2.4rem, 1.6rem + 3vw, 3.6rem); margin-bottom: .8rem; color: #fff; }
 .page-head p { font-size: 1.08rem; max-width: 40rem; margin: 0; }
-.breadcrumb { --bs-breadcrumb-divider-color: rgba(255, 255, 255, .72); --bs-breadcrumb-item-active-color: rgba(255, 255, 255, .78); margin-bottom: 1rem; font-size: .88rem; }
-.breadcrumb a { color: #fff; text-decoration: none; }
-.breadcrumb a:hover { color: #f3d98b; text-decoration: underline; }
+/* Đường dẫn vị trí: chữ tối trên nền sáng; riêng phần đầu trang nền đỏ (.page-head) dùng chữ trắng */
+.breadcrumb { --bs-breadcrumb-divider-color: var(--ink-3); --bs-breadcrumb-item-active-color: var(--ink-3); margin-bottom: 1rem; font-size: .88rem; }
+.breadcrumb a { color: var(--primary); text-decoration: none; }
+.breadcrumb a:hover { text-decoration: underline; }
+.page-head .breadcrumb { --bs-breadcrumb-divider-color: rgba(255, 255, 255, .72); --bs-breadcrumb-item-active-color: rgba(255, 255, 255, .78); }
+.page-head .breadcrumb a { color: #fff; }
+.page-head .breadcrumb a:hover { color: #f3d98b; }
 .page-head-books { position: absolute; right: 4%; bottom: 0; display: flex; align-items: flex-end; gap: 12px; }
 .page-head-books .cover { width: 86px; }
 .page-head-books .cover:nth-child(2) { width: 100px; }
@@ -2286,3 +2290,6 @@ form.is-sent .form-fields { display: none; }
   .acc-name, .acc-caret { display: none; }
   .acc-btn { padding: .2rem; }
 }
+
+.shelf-price.is-out { color: #a5631c; }
+.footer-hours th, .footer-hours td { white-space: nowrap; }
