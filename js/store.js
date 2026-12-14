@@ -169,6 +169,11 @@
     },
     requireRole: function (roles, loginPage) {
       var user = Auth.current();
+      if (user && user.status === C.USER_STATUS.ACTIVE && roles.indexOf(user.role) === -1) {
+        // Đã đăng nhập nhưng sai vai trò (ví dụ thủ thư mở trang của bạn đọc): về trang làm việc của mình
+        window.location.replace(Auth.homeFor(user.role));
+        return null;
+      }
       if (!user || roles.indexOf(user.role) === -1 || user.status !== C.USER_STATUS.ACTIVE) {
         window.location.href = loginPage || "dang-nhap.html";
         return null;

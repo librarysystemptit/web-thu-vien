@@ -47,6 +47,8 @@ Chạy thêm `supabase/migrations/202612140004_violations.sql` để có phần 
 
 Chạy thêm `supabase/migrations/202612140005_card_auto_approve.sql` (sau file 004) để hệ thống tự duyệt yêu cầu thẻ online và có nút thanh toán giả lập: thẻ đạt điều kiện chuyển ngay sang "Chờ thanh toán", bạn đọc bấm "Thanh toán (giả lập)" là thẻ kích hoạt; yêu cầu có vướng mắc (mã trùng, email không khớp loại bạn đọc) ở "Chờ duyệt" kèm lý do cho thủ thư. File này cũng cho nộp phạt bằng QR giả lập được tự xác nhận.
 
+Chạy thêm `supabase/migrations/202612140006_library_catalog_loans.sql` (sau file 005) để chuyển sách, bản sách, phiếu mượn, gia hạn và tin tức lên Supabase. File tự tạo 8 đầu sách, 13 bản sách, 4 tin mẫu và 2 phiếu mượn mẫu (Trần Văn A sắp đến hạn, Phạm Văn C quá hạn). Trước buổi demo, quản trị viên có thể vào trang Sao lưu dữ liệu, bấm "Đặt lại dữ liệu mẫu" để xóa các phiếu mượn đã thử.
+
 Cuối cùng chạy `supabase/seed/demo_accounts.sql` để tạo sẵn 6 tài khoản demo (bạn đọc, thủ thư, quản trị viên). Chạy lại file này bất cứ lúc nào để đưa các tài khoản demo về trạng thái ban đầu (ví dụ tài khoản `d.vt` quay lại "Chờ kích hoạt").
 
 Để có tài khoản thủ thư, đăng ký như bạn đọc rồi đổi role trong SQL Editor:

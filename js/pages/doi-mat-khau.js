@@ -1,10 +1,10 @@
-/* Trang doi-mat-khau.html: bạn đọc đổi mật khẩu theo quy tắc mục 1. */
+/* Trang doi-mat-khau.html: mọi vai trò tự đổi mật khẩu theo quy tắc mục 1. */
 (function () {
   "use strict";
 
   if (!window.HoSo || !window.Auth) return;
   window.Auth.ready.then(function () {
-  var user = window.Auth.requireRole([window.CONST.ROLE.READER], "dang-nhap.html");
+  var user = window.Auth.requireRole([window.CONST.ROLE.READER, window.CONST.ROLE.LIBRARIAN, window.CONST.ROLE.ADMIN], "dang-nhap.html?next=doi-mat-khau.html");
   if (!user) return;
 
   var $ = function (id) { return document.getElementById(id); };

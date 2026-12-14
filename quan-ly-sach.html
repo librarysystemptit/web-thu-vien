@@ -96,27 +96,27 @@
   <main id="main" class="qls-page">
     <div class="container">
       <section class="qls-hero" aria-labelledby="qls-title">
-        <span class="qls-eyebrow">Nghiệp vụ Thủ thư (Bản mô phỏng)</span>
+        <span class="qls-eyebrow">Nghiệp vụ thủ thư</span>
         <h1 id="qls-title" class="qls-title">Quản lý đầu sách &amp; bản sách</h1>
-        <p class="qls-lead">
-          Thêm thông tin đầu sách, tự sinh mã vạch bản sách và cập nhật trạng thái từng bản sách (dữ liệu mẫu phía frontend).
-        </p>
+        <p class="qls-lead">Thêm đầu sách mới, hệ thống tự sinh mã đầu sách và mã vạch cho từng bản sách. Cập nhật trạng thái bản sách (hỏng, mất, chỉ đọc tại chỗ, bảo trì). Dữ liệu lưu trên hệ thống, bạn đọc thấy ngay ở trang Tra cứu.</p>
       </section>
+
+      <div class="qls-alert" id="qls-alert" role="status" hidden></div>
 
       <section class="qls-card" aria-labelledby="qls-head-title">
         <h2 id="qls-head-title" class="qls-card-title">Thêm đầu sách</h2>
-        <form id="qls-book-form" class="qls-form-grid">
-          <div>
+        <form id="qls-book-form" class="qls-form-grid" novalidate>
+          <div class="qls-full-2">
             <label class="qls-label" for="qls-name">Tên đầu sách</label>
-            <input class="qls-input" id="qls-name" type="text" required>
+            <input class="qls-input" id="qls-name" type="text" maxlength="200" required>
           </div>
           <div>
-            <label class="qls-label" for="qls-author">Tác giả</label>
-            <input class="qls-input" id="qls-author" type="text" required>
+            <label class="qls-label" for="qls-author">Tác giả (cách nhau bằng dấu phẩy)</label>
+            <input class="qls-input" id="qls-author" type="text" maxlength="200" required>
           </div>
           <div>
             <label class="qls-label" for="qls-publisher">Nhà xuất bản</label>
-            <input class="qls-input" id="qls-publisher" type="text" required>
+            <input class="qls-input" id="qls-publisher" type="text" maxlength="120" required>
           </div>
           <div>
             <label class="qls-label" for="qls-year">Năm xuất bản</label>
@@ -124,85 +124,47 @@
           </div>
           <div>
             <label class="qls-label" for="qls-isbn">ISBN</label>
-            <input class="qls-input" id="qls-isbn" type="text" placeholder="978-..." required>
+            <input class="qls-input" id="qls-isbn" type="text" maxlength="20" placeholder="978...">
           </div>
           <div>
             <label class="qls-label" for="qls-category">Thể loại</label>
-            <input class="qls-input" id="qls-category" type="text" required>
+            <select class="qls-select" id="qls-category" required></select>
           </div>
           <div>
             <label class="qls-label" for="qls-price">Giá bìa (VNĐ)</label>
             <input class="qls-input" id="qls-price" type="number" min="0" step="1000" value="85000" required>
           </div>
           <div>
-            <label class="qls-label" for="qls-type">Loại tài liệu</label>
-            <select class="qls-select" id="qls-type">
-              <option value="Sách in">Sách in</option>
-              <option value="Tài liệu số">Tài liệu số</option>
-              <option value="Giáo trình">Giáo trình</option>
-            </select>
+            <label class="qls-label" for="qls-copies">Số bản sách</label>
+            <input class="qls-input" id="qls-copies" type="number" min="0" max="50" value="1" required>
           </div>
           <div>
             <label class="qls-label" for="qls-shelf">Vị trí kệ</label>
-            <input class="qls-input" id="qls-shelf" type="text" placeholder="Ví dụ: Kệ A2-04" required>
+            <input class="qls-input" id="qls-shelf" type="text" maxlength="20" placeholder="Ví dụ: A2-04">
+          </div>
+          <div>
+            <label class="qls-label" for="qls-digital">Đường dẫn tài liệu số (nếu có)</label>
+            <input class="qls-input" id="qls-digital" type="text" maxlength="300" placeholder="tai-lieu/ten-file.pdf">
           </div>
           <div class="qls-full">
             <label class="qls-label" for="qls-summary">Tóm tắt</label>
-            <textarea class="qls-textarea" id="qls-summary" rows="2" required></textarea>
+            <textarea class="qls-textarea" id="qls-summary" rows="2" maxlength="1000"></textarea>
           </div>
+          <p class="qls-error qls-full" id="qls-form-error" role="alert"></p>
           <div class="qls-full">
-            <button class="qls-btn" type="submit">Thêm đầu sách &amp; sinh mã vạch bản sách</button>
+            <button class="qls-btn" type="submit" id="qls-submit">Thêm đầu sách &amp; sinh mã vạch bản sách</button>
           </div>
         </form>
       </section>
 
       <section class="qls-card" aria-labelledby="qls-copies-title">
-        <h2 id="qls-copies-title" class="qls-card-title">Danh sách bản sách &amp; trạng thái</h2>
-        <div class="qls-table-wrap">
-          <table class="qls-table">
-            <thead>
-              <tr>
-                <th scope="col">Mã vạch tự sinh</th>
-                <th scope="col">Tên đầu sách</th>
-                <th scope="col">Tác giả / NXB</th>
-                <th scope="col">Vị trí kệ</th>
-                <th scope="col">Trạng thái bản sách</th>
-              </tr>
-            </thead>
-            <tbody id="qls-tbody">
-              <tr>
-                <td><code>BK-2026-0001</code></td>
-                <td>Cấu trúc dữ liệu và Giải thuật</td>
-                <td>Nguyễn Văn A • NXB Giáo dục</td>
-                <td>Kệ A1-02</td>
-                <td>
-                  <select class="qls-select" aria-label="Trạng thái bản sách BK-2026-0001">
-                    <option value="Có sẵn" selected>Có sẵn</option>
-                    <option value="Hỏng">Hỏng</option>
-                    <option value="Mất">Mất</option>
-                    <option value="Chỉ đọc tại chỗ">Chỉ đọc tại chỗ</option>
-                    <option value="Bảo trì">Bảo trì</option>
-                  </select>
-                </td>
-              </tr>
-              <tr>
-                <td><code>BK-2026-0002</code></td>
-                <td>Nhập môn Cơ sở dữ liệu</td>
-                <td>Trần Thị B • NXB ĐHQG</td>
-                <td>Kệ B3-05</td>
-                <td>
-                  <select class="qls-select" aria-label="Trạng thái bản sách BK-2026-0002">
-                    <option value="Có sẵn">Có sẵn</option>
-                    <option value="Hỏng">Hỏng</option>
-                    <option value="Mất">Mất</option>
-                    <option value="Chỉ đọc tại chỗ" selected>Chỉ đọc tại chỗ</option>
-                    <option value="Bảo trì">Bảo trì</option>
-                  </select>
-                </td>
-              </tr>
-            </tbody>
-          </table>
+        <h2 id="qls-copies-title" class="qls-card-title">Đầu sách và bản sách</h2>
+        <div class="qls-toolbar">
+          <label class="visually-hidden" for="qls-q">Tìm đầu sách</label>
+          <input class="qls-input" id="qls-q" type="search" placeholder="Tìm theo mã, tên sách, tác giả, ISBN hoặc mã vạch" autocomplete="off">
+          <span class="qls-count" id="qls-count" aria-live="polite"></span>
         </div>
+        <div id="qls-list" class="qls-list"><p class="text-muted">Đang tải danh mục sách…</p></div>
       </section>
     </div>
   </main>
@@ -282,46 +244,7 @@
   <script src="js/account-nav.js"></script>
   <script src="js/page-gate.js"></script>
   <script>PageGate.require(["thuthu", "admin"], "thủ thư và quản trị viên");</script>
-  <script>
-    (function () {
-      var form = document.getElementById('qls-book-form');
-      var tbody = document.getElementById('qls-tbody');
-      var seq = 3;
-      if (!form || !tbody) return;
-
-      form.addEventListener('submit', function (event) {
-        event.preventDefault();
-        var barcode = 'BK-2026-' + String(seq).padStart(4, '0');
-        seq += 1;
-
-        var name = document.getElementById('qls-name').value.trim();
-        var author = document.getElementById('qls-author').value.trim();
-        var publisher = document.getElementById('qls-publisher').value.trim();
-        var shelf = document.getElementById('qls-shelf').value.trim();
-
-        var tr = document.createElement('tr');
-        tr.innerHTML =
-          '<td><code></code></td>' +
-          '<td></td>' +
-          '<td></td>' +
-          '<td></td>' +
-          '<td><select class="qls-select">' +
-          '<option value="Có sẵn" selected>Có sẵn</option>' +
-          '<option value="Hỏng">Hỏng</option>' +
-          '<option value="Mất">Mất</option>' +
-          '<option value="Chỉ đọc tại chỗ">Chỉ đọc tại chỗ</option>' +
-          '<option value="Bảo trì">Bảo trì</option>' +
-          '</select></td>';
-
-        tr.querySelector('code').textContent = barcode;
-        tr.children[1].textContent = name;
-        tr.children[2].textContent = author + ' • ' + publisher;
-        tr.children[3].textContent = shelf;
-
-        tbody.prepend(tr);
-        form.reset();
-      });
-    })();
-  </script>
+  <script src="js/services.js"></script>
+  <script src="js/pages/quan-ly-sach.js"></script>
 </body>
 </html>

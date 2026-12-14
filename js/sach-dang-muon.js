@@ -122,11 +122,11 @@
 
       var cancelButton = element("button", "btn btn-outline-secondary", "Hủy yêu cầu");
       cancelButton.type = "button";
-      cancelButton.addEventListener("click", function () {
+      cancelButton.addEventListener("click", async function () {
         if (!window.confirm("Bạn có chắc muốn hủy yêu cầu mượn \"" +
             (item.title || "sách này") + "\" không?")) return;
         cancelButton.disabled = true;
-        var response = window.LibraryServices.cancelBorrowRequest(item.loanId);
+        var response = await window.LibraryServices.cancelBorrowRequest(item.loanId);
         if (response.data && response.data.needLogin) {
           window.location.href = "dang-nhap.html?next=" +
             encodeURIComponent("sach-dang-muon.html");
@@ -169,8 +169,8 @@
     renderHistory(data.history);
   }
 
-  function refreshLoans() {
-    var response = window.LibraryServices.getMyLoans();
+  async function refreshLoans() {
+    var response = await window.LibraryServices.getMyLoans();
     if (!response.ok || !response.data) {
       document.querySelector("[data-page-message]").textContent = response.msg;
       return;
@@ -222,7 +222,7 @@
     if (!user) return;
 
     setupTabs();
-    var response = window.LibraryServices.getMyLoans();
+    var response = await window.LibraryServices.getMyLoans();
     if (!response.ok || !response.data) {
       document.querySelector("[data-page-message]").textContent = response.msg;
       return;

@@ -274,8 +274,8 @@
     },
 
     changePassword: async function (form) {
-      var user = currentReader();
-      if (!user) return fail("Vui lòng đăng nhập bằng tài khoản bạn đọc.");
+      var user = Auth.current();
+      if (!user) return fail("Vui lòng đăng nhập.");
       var values = form || {};
       var current = String(values.current == null ? "" : values.current);
       var next = String(values.next == null ? "" : values.next);
@@ -296,7 +296,7 @@
       }
       try {
         await window.Supabase.updatePassword(next);
-        await logActivity("Đổi mật khẩu", "Bạn đọc tự đổi mật khẩu");
+        await logActivity("Đổi mật khẩu", (user.role === C.ROLE.READER ? "Bạn đọc" : "Người dùng") + " tự đổi mật khẩu");
         return result(true, "Đã đổi mật khẩu.");
       } catch (error) {
         return fail(remoteError(error));
