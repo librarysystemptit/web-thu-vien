@@ -229,3 +229,13 @@
 .dtb-msg { margin: 0 0 1rem; padding: .6rem .9rem; border-radius: var(--radius-sm); font-weight: 600; }
 .dtb-msg--ok { background: var(--sage-tint); color: var(--sage-2); }
 .dtb-msg--error { background: #fbe9e7; color: #b3261e; }
+
+/* gioi-thieu.html: bảng giờ mở cửa không tràn ngang trên điện thoại */
+.gt-hours-wrap { overflow-x: auto; }
+@media (max-width: 575.98px) {
+  .gt-hours-table thead { display: none; }
+  .gt-hours-table, .gt-hours-table tbody, .gt-hours-table tr, .gt-hours-table th, .gt-hours-table td { display: block; width: 100%; }
+  .gt-hours-table tr { padding: .6rem .2rem; border-bottom: 1px solid var(--line); }
+  .gt-hours-table th, .gt-hours-table td { padding: .1rem .4rem; border: 0; }
+  .gt-hours-table td:last-child { color: var(--ink-3); font-size: .88rem; }
+}

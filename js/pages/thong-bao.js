@@ -16,14 +16,26 @@
     return String(d.getDate()).padStart(2, "0") + "/" + String(d.getMonth() + 1).padStart(2, "0") + "/" + d.getFullYear() +
       " " + String(d.getHours()).padStart(2, "0") + ":" + String(d.getMinutes()).padStart(2, "0");
   }
+  /* Tiêu đề rút ra từ nội dung thông báo (bảng notifications chỉ lưu nội dung).
+     Xét theo chủ đề trước (mượn, gia hạn, phạt, thẻ) rồi mới đến kết quả. */
+  var TITLES = [
+    [/xử lý vi phạm|số lỗi về 0/i, [[/./, "Vi phạm đã được xử lý"]]],
+    [/gia hạn/i, [[/chưa tự duyệt|chuyển thủ thư/, "Đơn gia hạn chờ thủ thư duyệt"], [/từ chối/, "Đơn gia hạn bị từ chối"], [/./, "Đã gia hạn sách"]]],
+    [/yêu cầu mượn|đến quầy nhận sách|đã nhận sách/i, [[/tự hủy|hủy/, "Yêu cầu mượn đã bị hủy"], [/từ chối/, "Yêu cầu mượn bị từ chối"],
+      [/chưa tự duyệt|chuyển thủ thư/, "Yêu cầu mượn chờ thủ thư duyệt"], [/đã nhận sách/, "Đã nhận sách"], [/./, "Yêu cầu mượn đã được duyệt"]]],
+    [/vi phạm|tiền phạt|khoản phạt/i, [[/đã nhận .* tiền phạt|đã nhận .*khoản/, "Đã nhận tiền phạt"], [/./, "Vi phạm mới"]]],
+    [/thẻ|phí làm thẻ/i, [[/chưa thanh toán phí|bị hủy|đã bị hủy/, "Yêu cầu thẻ đã bị hủy"], [/từ chối/, "Yêu cầu thẻ bị từ chối"],
+      [/cần thủ thư kiểm tra/, "Yêu cầu thẻ chờ thủ thư duyệt"], [/tự động|đã duyệt/, "Yêu cầu thẻ đã được duyệt"],
+      [/mở khóa/, "Thẻ đã được mở khóa"], [/bị khóa/, "Thẻ bị khóa quyền mượn"], [/cấp lại|cấp tại quầy/, "Thẻ thư viện mới"],
+      [/kích hoạt|phí làm thẻ/, "Thẻ thư viện đã được kích hoạt"]]]
+  ];
   function titleOf(message) {
-    if (/được duyệt/.test(message)) return "Yêu cầu thẻ đã được duyệt";
-    if (/kích hoạt/.test(message)) return "Thẻ thư viện đã được kích hoạt";
-    if (/bị khóa/.test(message)) return "Thẻ bị khóa quyền mượn";
-    if (/mở khóa/.test(message)) return "Thẻ đã được mở khóa";
-    if (/cấp lại|cấp tại quầy/.test(message)) return "Thẻ thư viện mới";
-    if (/từ chối/.test(message)) return "Yêu cầu thẻ bị từ chối";
-    if (/hủy/.test(message)) return "Yêu cầu thẻ đã bị hủy";
+    var text = String(message || "");
+    for (var i = 0; i < TITLES.length; i++) {
+      if (!TITLES[i][0].test(text)) continue;
+      var rules = TITLES[i][1];
+      for (var j = 0; j < rules.length; j++) if (rules[j][0].test(text)) return rules[j][1];
+    }
     return "Thông báo từ thư viện";
   }
 

@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<script>document.documentElement.classList.add('js')</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hướng dẫn sử dụng – Thư viện số</title>
+<meta name="description" content="Hướng dẫn từng bước: tạo tài khoản, đăng ký thẻ, tìm và mượn sách, gia hạn, trả sách, nộp phạt; hỏi đáp thường gặp.">
+<meta name="theme-color" content="#f5eee1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wdth,wght@75..100,400..700&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/vendor/bootstrap.min.css">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/pages/noi-quy.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Chuyển đến nội dung chính</a>
+
+<!-- ============================ HEADER ============================ -->
+<header class="site-header" data-header>
+    <nav class="navbar navbar-expand-lg" aria-label="Điều hướng chính">
+      <div class="container">
+        <a class="brand" href="index.html" aria-label="Thư viện số, trang chủ">
+          <svg class="brand-mark" viewBox="0 0 44 44" aria-hidden="true">
+            <rect width="44" height="44" rx="12" fill="#7b1e2c"/>
+            <g fill="none" stroke="#f5eee1" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M8 26.5c4.6-2 9.3-1.8 14 .8 4.7-2.6 9.4-2.8 14-.8v7c-4.6-2-9.3-1.8-14 .8-4.7-2.6-9.4-2.8-14-.8Z"/>
+              <path d="M22 27.3v7"/>
+              <path d="M22 26.6c-.2-6.2 1-11.6 4-16.4"/>
+            </g>
+            <g fill="#a9bb9c">
+              <ellipse cx="19.1" cy="21.6" rx="3.1" ry="1.25" transform="rotate(-28 19.1 21.6)"/>
+              <ellipse cx="25.6" cy="20.2" rx="3.1" ry="1.25" transform="rotate(22 25.6 20.2)"/>
+              <ellipse cx="20.4" cy="16.9" rx="2.7" ry="1.1" transform="rotate(-34 20.4 16.9)"/>
+              <ellipse cx="26.4" cy="15.4" rx="2.5" ry="1.05" transform="rotate(18 26.4 15.4)"/>
+              <ellipse cx="22.6" cy="12.6" rx="2.1" ry=".95" transform="rotate(-40 22.6 12.6)"/>
+            </g>
+          </svg>
+          <span>
+            <span class="brand-name">Thư viện số</span>
+          </span>
+        </a>
+
+        <div class="header-actions order-lg-last">
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#main-nav" aria-controls="main-nav" aria-expanded="false" aria-label="Mở hoặc đóng menu">
+            <span class="toggler-bar"></span>
+            <span class="toggler-bar"></span>
+            <span class="toggler-bar"></span>
+          </button>
+        </div>
+
+        <div class="collapse navbar-collapse" id="main-nav">
+          <ul class="navbar-nav mx-lg-auto">
+            <li class="nav-item"><a class="nav-link" href="shop.html">Tra cứu</a></li>
+            <li class="nav-item dropdown">
+              <button class="nav-link dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">Dịch vụ</button>
+              <ul class="dropdown-menu">
+                <li><a class="dropdown-item" href="dang-ky-the.html">Thẻ thư viện</a></li>
+                <li><a class="dropdown-item" href="shop.html">Mượn và trả sách</a></li>
+                <li><a class="dropdown-item" href="sach-dang-muon.html">Gia hạn và đặt trước</a></li>
+                <li><a class="dropdown-item" href="vi-pham.html">Vi phạm và tiền phạt</a></li>
+              </ul>
+            </li>
+            <li class="nav-item dropdown">
+              <button class="nav-link dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">Tin tức và sự kiện</button>
+              <ul class="dropdown-menu">
+                <li><a class="dropdown-item" href="tin-tuc.html">Tin tức và thông báo</a></li>
+                <li><a class="dropdown-item" href="index.html#events">Sự kiện</a></li>
+              </ul>
+            </li>
+            <li class="nav-item dropdown">
+              <button class="nav-link dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">Hướng dẫn</button>
+              <ul class="dropdown-menu">
+                <li><a class="dropdown-item" href="huong-dan.html">Hướng dẫn sử dụng</a></li>
+                <li><a class="dropdown-item" href="noi-quy.html">Nội quy thư viện</a></li>
+                <li><a class="dropdown-item" href="huong-dan.html#hoi-dap">Hỏi đáp thường gặp</a></li>
+              </ul>
+            </li>
+            <li class="nav-item dropdown">
+              <button class="nav-link dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">Về chúng tôi</button>
+              <ul class="dropdown-menu">
+                <li><a class="dropdown-item" href="gioi-thieu.html">Giới thiệu thư viện</a></li>
+                <li><a class="dropdown-item" href="gioi-thieu.html#gio-mo-cua">Giờ mở cửa</a></li>
+                <li><a class="dropdown-item" href="lien-he.html">Liên hệ</a></li>
+              </ul>
+            </li>
+          </ul>
+          <div class="header-auth" aria-label="Tài khoản">
+            <a class="header-auth-link" href="dang-nhap.html?mode=register">Đăng ký</a>
+            <a class="header-auth-link header-auth-link--primary" href="dang-nhap.html">Đăng nhập</a>
+          </div>
+        </div>
+      </div>
+    </nav>
+  </header>
+<main id="main" class="nq-page">
+<section class="section">
+<div class="container">
+<div class="nq-layout">
+<nav class="qlt-side" aria-label="Mục lục hướng dẫn">
+<p class="qlt-side-title">Mục lục</p>
+<ul>
+<li><a href="#tai-khoan">Tạo tài khoản</a></li>
+<li><a href="#the">Đăng ký thẻ</a></li>
+<li><a href="#tim-sach">Tìm sách</a></li>
+<li><a href="#muon">Mượn và nhận sách</a></li>
+<li><a href="#gia-han">Gia hạn</a></li>
+<li><a href="#tra">Trả sách</a></li>
+<li><a href="#phat">Nộp phạt</a></li>
+<li><a href="#tai-lieu-so">Tài liệu số</a></li>
+<li><a href="#hoi-dap">Hỏi đáp thường gặp</a></li>
+</ul>
+</nav>
+<div class="nq-content">
+<header class="nq-head">
+<p class="eyebrow">Hướng dẫn</p>
+<h1 class="nq-title">Hướng dẫn sử dụng</h1>
+<p class="nq-lead">Các bước dùng website Thư viện số dành cho bạn đọc, từ lúc tạo tài khoản đến khi mượn, gia hạn và trả sách. Quy định chi tiết xem ở trang <a href="noi-quy.html">Nội quy thư viện</a>.</p>
+</header>
+
+<section class="nq-card" id="tai-khoan" aria-labelledby="hd-1">
+<h2 id="hd-1"><span class="nq-num">1</span>Tạo tài khoản</h2>
+<ol class="nq-steps">
+<li>Bấm <strong>Đăng ký</strong> ở góc phải, nhập họ tên, email do trường cấp và mật khẩu (ít nhất 8 ký tự, gồm chữ và số).</li>
+<li>Nhập mã 6 số gửi về email để kích hoạt (mã có hiệu lực 10 phút).</li>
+<li>Đăng nhập. Ảnh đại diện có chữ cái đầu tên bạn hiện ở góc phải; bấm vào để mở hồ sơ, thẻ, sách của tôi, thông báo và đăng xuất.</li>
+</ol>
+</section>
+
+<section class="nq-card" id="the" aria-labelledby="hd-2">
+<h2 id="hd-2"><span class="nq-num">2</span>Đăng ký thẻ thư viện</h2>
+<ol class="nq-steps">
+<li>Vào <a href="dang-ky-the.html">Thẻ thư viện</a>, điền ngày sinh, giới tính, quê quán, số điện thoại, mã sinh viên hoặc giảng viên và loại bạn đọc rồi gửi.</li>
+<li>Hệ thống tự kiểm tra và duyệt ngay nếu thông tin hợp lệ. Nếu cần kiểm tra thêm (ví dụ mã trùng với người khác), thủ thư sẽ duyệt và bạn nhận thông báo.</li>
+<li>Thanh toán phí 20.000đ trong 7 ngày bằng mã QR trên trang thẻ, hoặc nộp tiền mặt tại quầy. Thanh toán xong, thẻ điện tử có mã QR dùng được ngay trong 1 năm.</li>
+</ol>
+</section>
+
+<section class="nq-card" id="tim-sach" aria-labelledby="hd-3">
+<h2 id="hd-3"><span class="nq-num">3</span>Tìm sách</h2>
+<ul>
+<li>Vào trang <a href="shop.html">Tra cứu</a> (nút "Tra cứu sách" ở trang chủ hoặc mục Tra cứu trên menu), gõ tên sách, tác giả hoặc ISBN; không cần gõ dấu.</li>
+<li>Lọc theo thể loại, loại tài liệu, chỉ hiện sách còn bản; sắp xếp theo tên hoặc năm xuất bản.</li>
+<li>Mở một cuốn để xem tóm tắt, vị trí kệ và tình trạng từng bản sách.</li>
+</ul>
+</section>
+
+<section class="nq-card" id="muon" aria-labelledby="hd-4">
+<h2 id="hd-4"><span class="nq-num">4</span>Mượn và nhận sách</h2>
+<ol class="nq-steps">
+<li>Ở trang chi tiết sách, bấm <strong>Yêu cầu mượn</strong>. Một bản sách được giữ cho bạn 48 giờ.</li>
+<li>Nếu bạn đủ điều kiện (thẻ hoạt động, không nợ phạt, không có sách quá hạn, chưa mượn đủ 5 cuốn), hệ thống duyệt ngay. Nếu chưa đủ, trang báo lý do và chuyển yêu cầu cho thủ thư xem xét.</li>
+<li>Đến quầy trong 48 giờ, đưa thẻ hoặc mã QR. Thủ thư giao sách, hạn trả là 30 ngày kể từ ngày nhận. Xem sách đang mượn ở <a href="sach-dang-muon.html">Sách của tôi</a>.</li>
+</ol>
+</section>
+
+<section class="nq-card" id="gia-han" aria-labelledby="hd-5">
+<h2 id="hd-5"><span class="nq-num">5</span>Gia hạn</h2>
+<ul>
+<li>Trong <a href="sach-dang-muon.html">Sách của tôi</a>, bấm <strong>Gia hạn</strong> ở cuốn cần gia hạn, trước ngày hết hạn.</li>
+<li>Mỗi cuốn gia hạn được 1 lần, thêm 14 ngày. Hệ thống tự duyệt nếu đủ điều kiện; nếu sách đã quá hạn, có người đặt trước hoặc bạn còn nợ phạt thì đơn được chuyển thủ thư.</li>
+</ul>
+</section>
+
+<section class="nq-card" id="tra" aria-labelledby="hd-6">
+<h2 id="hd-6"><span class="nq-num">6</span>Trả sách</h2>
+<ul>
+<li>Mang sách đến quầy, thủ thư quét mã và kiểm tra tình trạng sách. Bạn không tự bấm trả trên web.</li>
+<li>Trả sau 23:59 ngày hết hạn là trả trễ: phạt 1.000đ mỗi cuốn mỗi ngày và ghi 1 lỗi. Sách hỏng hoặc mất phạt theo giá bìa.</li>
+</ul>
+</section>
+
+<section class="nq-card" id="phat" aria-labelledby="hd-7">
+<h2 id="hd-7"><span class="nq-num">7</span>Xem lỗi và nộp phạt</h2>
+<ol class="nq-steps">
+<li>Mở <a href="vi-pham.html">Vi phạm và tiền phạt</a> để xem số lỗi (tối đa 3 trong 12 tháng), các khoản phạt và hạn nộp.</li>
+<li>Bấm <strong>Nộp phạt</strong> ở khoản cần nộp, quét mã QR để chuyển khoản; hệ thống tự xác nhận. Hoặc nộp tiền mặt tại quầy.</li>
+<li>Nộp trong 3 ngày. Quá hạn, hoặc đủ 3 lỗi, quyền mượn bị khóa đến khi xử lý xong.</li>
+</ol>
+</section>
+
+<section class="nq-card" id="tai-lieu-so" aria-labelledby="hd-8">
+<h2 id="hd-8"><span class="nq-num">8</span>Đọc tài liệu số</h2>
+<ul>
+<li>Vào <a href="doc-tai-lieu.html">Đọc tài liệu số</a> (cần đăng nhập), chọn tài liệu để đọc trực tiếp trên trang, không cần mượn.</li>
+</ul>
+</section>
+
+<section class="nq-card" id="hoi-dap" aria-labelledby="hd-9">
+<h2 id="hd-9"><span class="nq-num">9</span>Hỏi đáp thường gặp</h2>
+<div class="hd-faq">
+<details><summary>Tôi không nhận được mã kích hoạt qua email?</summary><p>Kiểm tra thư mục Spam, đợi 30 giây rồi bấm gửi lại mã. Mã có hiệu lực 10 phút. Nếu vẫn không nhận được, liên hệ thư viện qua trang <a href="lien-he.html">Liên hệ</a>.</p></details>
+<details><summary>Tôi quên mật khẩu thì làm sao?</summary><p>Ở trang đăng nhập, chọn <a href="quen-mat-khau.html">Quên mật khẩu</a>, nhập email, nhận mã và đặt mật khẩu mới.</p></details>
+<details><summary>Vì sao yêu cầu mượn của tôi chưa được duyệt ngay?</summary><p>Hệ thống chỉ tự duyệt khi bạn đủ mọi điều kiện. Lý do chưa đạt hiện ngay dưới nút mượn và trong mục <a href="sach-dang-muon.html">Sách của tôi</a>; thủ thư sẽ xem xét và bạn nhận thông báo kết quả.</p></details>
+<details><summary>Sách đã hết bản thì sao?</summary><p>Chờ có bạn đọc trả sách hoặc chọn đầu sách khác cùng thể loại. Chức năng đặt trước sẽ được bổ sung sau.</p></details>
+<details><summary>Quá 48 giờ tôi chưa đến nhận sách?</summary><p>Yêu cầu tự hủy và bản sách được trả về kệ cho người khác mượn. Bạn có thể gửi yêu cầu mới.</p></details>
+<details><summary>Thẻ bị khóa quyền mượn thì tôi còn dùng website được không?</summary><p>Được. Bạn vẫn đăng nhập, tra cứu và đọc tài liệu số. Sau khi nộp đủ phạt và được thủ thư xử lý, quyền mượn được mở lại.</p></details>
+<details><summary>Tôi mất thẻ thì làm gì?</summary><p>Thẻ điện tử luôn có trong mục Thẻ thư viện của tôi. Nếu cần cấp lại thẻ, đến quầy để thủ thư cấp lại (phí 20.000đ).</p></details>
+</div>
+</section>
+
+<p class="nq-foot">Cần hỗ trợ thêm? <a href="lien-he.html">Liên hệ thư viện</a>.</p>
+</div>
+</div>
+</div>
+</section>
+</main>
+
+<footer class="site-footer">
+    <div class="footer-shelf" aria-hidden="true">
+      <div class="spines" data-spines></div>
+    </div>
+    <div class="footer-main">
+      <div class="container">
+        <div class="footer-grid" id="visit">
+          <div>
+            <a class="brand" href="index.html" aria-label="Thư viện số, trang chủ">
+              <svg class="brand-mark" viewBox="0 0 44 44" aria-hidden="true">
+            <rect width="44" height="44" rx="12" fill="#7b1e2c"/>
+            <g fill="none" stroke="#f5eee1" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M8 26.5c4.6-2 9.3-1.8 14 .8 4.7-2.6 9.4-2.8 14-.8v7c-4.6-2-9.3-1.8-14 .8-4.7-2.6-9.4-2.8-14-.8Z"/>
+              <path d="M22 27.3v7"/>
+              <path d="M22 26.6c-.2-6.2 1-11.6 4-16.4"/>
+            </g>
+            <g fill="#a9bb9c">
+              <ellipse cx="19.1" cy="21.6" rx="3.1" ry="1.25" transform="rotate(-28 19.1 21.6)"/>
+              <ellipse cx="25.6" cy="20.2" rx="3.1" ry="1.25" transform="rotate(22 25.6 20.2)"/>
+              <ellipse cx="20.4" cy="16.9" rx="2.7" ry="1.1" transform="rotate(-34 20.4 16.9)"/>
+              <ellipse cx="26.4" cy="15.4" rx="2.5" ry="1.05" transform="rotate(18 26.4 15.4)"/>
+              <ellipse cx="22.6" cy="12.6" rx="2.1" ry=".95" transform="rotate(-40 22.6 12.6)"/>
+            </g>
+          </svg>
+              <span>
+                <span class="brand-name">Thư viện số</span>
+              </span>
+            </a>
+          </div>
+          <div class="footer-col">
+            <h2>Thư viện</h2>
+            <ul class="footer-links">
+              <li><a href="tin-tuc.html">Tin tức và thông báo</a></li>
+              <li><a href="gioi-thieu.html">Giới thiệu thư viện</a></li>
+              <li><a href="noi-quy.html">Nội quy thư viện</a></li>
+              <li><a href="huong-dan.html">Hướng dẫn sử dụng</a></li>
+              <li><a href="lien-he.html">Liên hệ</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h2>Giờ hoạt động</h2>
+            <table class="footer-hours">
+              <tbody>
+                <tr><th scope="row">Thứ 2 – Thứ 6</th><td>07:30 – 17:30</td></tr>
+                <tr><th scope="row">Thứ 7</th><td>08:00 – 16:00</td></tr>
+                <tr><th scope="row">Chủ nhật, ngày lễ</th><td>Nghỉ</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="footer-col">
+            <h2>Liên hệ chúng tôi</h2>
+            <address class="footer-address">
+              Thư viện số – Tòa nhà Thư viện trung tâm<br>
+              <a href="tel:02800000000">028 0000 0000</a> (số demo)<br>
+              <a href="mailto:thuvien@school.edu.vn">thuvien@school.edu.vn</a>
+            </address>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <p class="m-0">&copy; <span data-year>2026</span> Thư viện số. Bản quyền thuộc thư viện.</p>
+        </div>
+      </div>
+    </div>
+  </footer>
+<script src="js/vendor/bootstrap.bundle.min.js"></script>
+<script src="js/supabase-config.js"></script>
+<script src="js/supabase.js"></script>
+<script src="js/data.js"></script>
+<script src="js/store.js"></script>
+<script src="js/main.js"></script>
+<script src="js/account-nav.js"></script>
+</body>
+</html>

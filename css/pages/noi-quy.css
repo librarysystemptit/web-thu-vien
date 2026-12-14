@@ -44,3 +44,11 @@
 .nq-table th[scope="row"] { font-weight: 600; width: 45%; }
 .nq-foot { margin-top: 1.5rem; color: var(--ink-3, #6b5f57); }
 @media (max-width: 575.98px) { .nq-card { padding: 1.25rem; } }
+
+/* huong-dan.html: hỏi đáp */
+.hd-faq { display: grid; gap: .5rem; }
+.hd-faq details { border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--paper-2); }
+.hd-faq summary { padding: .7rem 1rem; font-weight: 600; cursor: pointer; }
+.hd-faq summary:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+.hd-faq details[open] summary { border-bottom: 1px solid var(--line); }
+.hd-faq p { margin: 0; padding: .7rem 1rem; }

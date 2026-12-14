@@ -113,6 +113,10 @@
         act.appendChild(btn);
       }
       row.appendChild(act);
+      // Nhãn cột để hiển thị dạng thẻ trên điện thoại (css/pages/vi-pham.css)
+      ["Mã", "Vi phạm", "Số lỗi", "Tiền phạt", "Trạng thái", ""].forEach(function (label, i) {
+        if (row.children[i]) row.children[i].setAttribute("data-label", label);
+      });
       body.appendChild(row);
     });
     q("[data-violations-empty]").hidden = items.length > 0;
