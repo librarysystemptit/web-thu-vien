@@ -37,7 +37,7 @@
 ## 4. Mượn sách
 Điều kiện chung (hệ thống tự kiểm tra, cả mượn online lẫn tại quầy): tài khoản "Hoạt động"; thẻ "Hoạt động" và còn hạn; không bị khóa quyền mượn; không có sách quá hạn; không có khoản phạt chưa nộp; tổng số cuốn đang mượn, đang giữ chờ nhận và đang mượn thêm không vượt 5.
 
-**Mượn trước trên web:** bạn đọc yêu cầu mượn một đầu sách → hệ thống chọn một bản "Có sẵn" (hoặc bản đang giữ đúng cho bạn đọc) → bản sách thành "Đã giữ" 48 giờ, yêu cầu "Chờ duyệt" → thủ thư duyệt (kiểm tra vi phạm) hoặc từ chối (bản về "Có sẵn", gửi thông báo lý do) → bạn đọc đến quầy nhận sách → thành "Đang mượn", hạn trả = ngày nhận + 30 ngày. Quá 48 giờ không nhận thì tự hủy.
+**Mượn trước trên web:** bạn đọc yêu cầu mượn một đầu sách → hệ thống chọn một bản "Có sẵn" (hoặc bản đang giữ đúng cho bạn đọc) → bản sách thành "Đã giữ" 48 giờ → hệ thống tự kiểm tra điều kiện chung: đạt thì **tự duyệt** (yêu cầu "Đã duyệt"); chưa đạt thì báo lý do cho bạn đọc và chuyển yêu cầu "Chờ duyệt" cho thủ thư duyệt hoặc từ chối (bản về "Có sẵn", nêu lý do) → bạn đọc đến quầy nhận sách, thủ thư bấm "Giao sách" → thành "Đang mượn", hạn trả = ngày nhận + 30 ngày. Quá 48 giờ không nhận thì tự hủy.
 
 **Mượn tại quầy:** thủ thư quét thẻ (hoặc nhập mã bạn đọc), quét mã vạch từng cuốn, bấm Xác nhận. Hệ thống tự kiểm tra điều kiện chung và từng cuốn rồi tạo phiếu "Đang mượn", không cần duyệt riêng. Cuốn nào lỗi (đang giữ cho người khác, đang mượn, hỏng, mất, chỉ đọc tại chỗ, bảo trì) thì báo riêng, các cuốn còn lại vẫn mượn được. Bản "Đã giữ" cho chính bạn đọc thì hợp lệ và đóng yêu cầu tương ứng.
 
@@ -45,7 +45,7 @@
 Quét mã sách → kiểm tra tình trạng (tốt, hỏng nhẹ, hỏng nặng, mất) → nếu trễ thì ghi 1 lỗi và tính tiền → cập nhật bản sách (có người đặt trước thì chuyển "Đã giữ" cho người đứng đầu hàng đợi, ngược lại "Có sẵn"). Bạn đọc chỉ xem trạng thái, không tự bấm trả.
 
 ## 6. Gia hạn
-Bạn đọc gửi đơn **trước hạn trả** → hệ thống kiểm tra (không bị khóa, chưa quá hạn, chưa hết số lần, không có người đặt trước đầu sách đó, không nợ phạt) → thủ thư duyệt → cộng 14 ngày vào hạn trả, ghi lịch sử → thông báo kết quả cho bạn đọc.
+Bạn đọc gửi đơn **trước hạn trả** → hệ thống kiểm tra (không bị khóa, chưa quá hạn, chưa hết số lần, không có người đặt trước đầu sách đó, không nợ phạt): đạt thì **tự duyệt**; chưa đạt thì báo lý do và chuyển thủ thư duyệt hoặc từ chối → cộng 14 ngày vào hạn trả, ghi lịch sử → thông báo kết quả cho bạn đọc.
 
 ## 7. Đặt trước (làm sau cùng, là chức năng mở rộng)
 Khi mọi bản của một đầu sách đang được mượn, bạn đọc đặt trước và vào hàng đợi. Khi có bản được trả, bản đó "Đã giữ" cho người đứng đầu 48 giờ. Đến nhận đúng hạn thì mượn; chủ động hủy hoặc quá 48 giờ thì hủy lượt và chuyển người kế.
@@ -55,11 +55,11 @@ Khi mọi bản của một đầu sách đang được mượn, bạn đọc đ
 - Tiền phạt mỗi cuốn trễ = 1.000đ × số ngày trễ (ngày lịch), không vượt giá bìa. Trễ quá 30 ngày thì xử lý như mất sách.
 - Hỏng nhẹ: 30–50% giá bìa (thủ thư chọn mức). Hỏng nặng hoặc mất: 100% giá bìa. Hỏng và mất không tính vào số lỗi.
 - Đủ 3 lỗi: tự khóa quyền mượn. Thủ thư mở khóa sau khi xử lý và số lỗi về 0. Lỗi tự hết hiệu lực sau 12 tháng.
-- Phải nộp phạt trong 3 ngày; quá hạn thì khóa quyền mượn đến khi nộp. Nộp bằng tiền mặt tại quầy hoặc chuyển khoản QR, thủ thư xác nhận. Không làm cổng thanh toán online.
+- Phải nộp phạt trong 3 ngày; quá hạn thì khóa quyền mượn đến khi nộp. Nộp bằng chuyển khoản QR (hệ thống tự xác nhận; bản demo giả lập) hoặc tiền mặt tại quầy (thủ thư xác nhận). Không tích hợp cổng thẻ/ví điện tử.
 - Trạng thái khoản phạt: "Chưa nộp", "Đã nộp".
 
 ## 9. Thẻ thư viện
-Bạn đọc có tài khoản "Hoạt động" đăng ký thẻ trên web → yêu cầu "Chờ duyệt" → thủ thư duyệt (hệ thống sinh mã thẻ và mã QR, yêu cầu thành "Chờ nhận thẻ") → bạn đọc đến quầy mang giấy tờ, nộp 20.000đ, thủ thư xác nhận → thẻ "Hoạt động". Quá 7 ngày không nhận thì tự hủy. Thẻ chưa "Hoạt động" thì chưa mượn được. Đăng ký tại quầy: thủ thư nhập thông tin, thu phí, thẻ "Hoạt động" ngay.
+Bạn đọc có tài khoản "Hoạt động" đăng ký thẻ trên web → hệ thống tự kiểm tra (mã sinh viên/giảng viên không trùng bạn đọc khác; sinh viên dùng email @student.school.edu.vn, giảng viên dùng @school.edu.vn). Đạt thì **tự duyệt**: yêu cầu thành "Chờ thanh toán". Không đạt thì "Chờ duyệt" kèm lý do, thủ thư xem rồi duyệt (→ "Chờ thanh toán") hoặc từ chối. Bạn đọc thanh toán 20.000đ trong 7 ngày: chuyển khoản QR thì hệ thống tự xác nhận và thẻ "Hoạt động" ngay (thẻ điện tử có mã QR); nộp tiền mặt tại quầy thì thủ thư xác nhận. Quá 7 ngày chưa thanh toán thì tự hủy. Bản demo giả lập bước ngân hàng báo đã nhận tiền (nút "Thanh toán (giả lập)"); bản thật dùng VietQR và dịch vụ báo biến động số dư. Thẻ chưa "Hoạt động" thì chưa mượn được. Đăng ký tại quầy: thủ thư nhập thông tin, thu phí, thẻ "Hoạt động" ngay.
 
 ## 10. Thông báo
 - Nhắc trước hạn trả 3 ngày lúc 09:00 (email, SMS, thông báo web). Bản mẫu mô phỏng bằng danh sách thông báo trong trang, không gửi thật.

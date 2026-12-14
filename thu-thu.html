@@ -57,8 +57,8 @@
               <ul class="dropdown-menu">
                 <li><a class="dropdown-item" href="dang-ky-the.html">Thẻ thư viện</a></li>
                 <li><a class="dropdown-item" href="shop.html">Mượn và trả sách</a></li>
-                <li><a class="dropdown-item" href="dang-nhap.html">Gia hạn và đặt trước</a></li>
-                <li><a class="dropdown-item" href="dang-nhap.html">Thanh toán phạt</a></li>
+                <li><a class="dropdown-item" href="sach-dang-muon.html">Gia hạn và đặt trước</a></li>
+                <li><a class="dropdown-item" href="vi-pham.html">Vi phạm và tiền phạt</a></li>
               </ul>
             </li>
             <li class="nav-item dropdown">
@@ -112,14 +112,14 @@
 <h2 class="tth-h2" id="tth-stats-title">Việc cần xử lý</h2>
 <div class="tth-alert" id="tth-alert" role="alert" hidden></div>
 <div class="tth-stats">
-<a class="tth-stat" href="quan-ly-the.html"><span class="tth-stat-num" id="st-card-review">–</span><span class="tth-stat-label">Yêu cầu thẻ chờ duyệt</span></a>
-<a class="tth-stat" href="quan-ly-the.html"><span class="tth-stat-num" id="st-card-pickup">–</span><span class="tth-stat-label">Thẻ chờ bạn đọc đến nhận</span></a>
+<a class="tth-stat" href="quan-ly-the.html"><span class="tth-stat-num" id="st-card-review">–</span><span class="tth-stat-label">Yêu cầu thẻ cần thủ thư duyệt</span></a>
+<a class="tth-stat" href="quan-ly-the.html"><span class="tth-stat-num" id="st-card-pickup">–</span><span class="tth-stat-label">Thẻ chờ bạn đọc thanh toán</span></a>
 <a class="tth-stat" href="quan-ly-the.html"><span class="tth-stat-num" id="st-card-locked">–</span><span class="tth-stat-label">Thẻ đang bị khóa</span></a>
-<div class="tth-stat"><span class="tth-stat-num" id="st-loan-pending">–</span><span class="tth-stat-label">Yêu cầu mượn chờ duyệt</span><span class="tth-tag">Dữ liệu mẫu</span></div>
+<a class="tth-stat" href="duyet-muon.html"><span class="tth-stat-num" id="st-loan-pending">–</span><span class="tth-stat-label">Yêu cầu mượn, gia hạn cần duyệt</span><span class="tth-tag">Lưu trên trình duyệt</span></a>
 <div class="tth-stat"><span class="tth-stat-num" id="st-overdue">–</span><span class="tth-stat-label">Sách đang quá hạn</span><span class="tth-tag">Dữ liệu mẫu</span></div>
-<div class="tth-stat"><span class="tth-stat-num" id="st-unpaid">–</span><span class="tth-stat-label">Khoản phạt chưa nộp</span><span class="tth-tag">Dữ liệu mẫu</span></div>
+<a class="tth-stat" href="quan-ly-vi-pham.html"><span class="tth-stat-num" id="st-unpaid">–</span><span class="tth-stat-label">Khoản phạt chưa nộp</span></a>
 </div>
-<p class="tth-note">Số liệu thẻ lấy trực tiếp từ hệ thống. Số liệu mượn trả và vi phạm đang là dữ liệu mẫu cho tới khi hoàn thiện phân hệ mượn trả.</p>
+<p class="tth-note">Số liệu thẻ và vi phạm lấy trực tiếp từ hệ thống. Số liệu mượn trả đang là dữ liệu mẫu cho tới khi hoàn thiện phân hệ mượn trả.</p>
 </section>
 
 <section aria-labelledby="tth-func-title" class="tth-block">
@@ -127,8 +127,9 @@
 <div class="tth-grid">
 <a class="tth-func" href="quan-ly-the.html"><span class="tth-func-num">1</span><span class="tth-func-name">Khóa / mở thẻ thư viện</span><span class="tth-func-desc">Khóa quyền mượn của bạn đọc vi phạm (bắt buộc nhập lý do) và mở lại khi đã xử lý.</span></a>
 <a class="tth-func" href="quan-ly-the.html"><span class="tth-func-num">2</span><span class="tth-func-name">Cấp lại thẻ thư viện</span><span class="tth-func-desc">Cấp thẻ mới khi bạn đọc mất, hỏng hoặc thẻ hết hạn; thu phí cấp lại 20.000đ.</span></a>
-<a class="tth-func" href="quan-ly-the.html"><span class="tth-func-num">3</span><span class="tth-func-name">Kiểm tra thông tin bạn đọc</span><span class="tth-func-desc">Tra cứu theo mã thẻ, họ tên, mã sinh viên; duyệt yêu cầu thẻ, xác nhận nhận thẻ, đăng ký tại quầy.</span></a>
-<div class="tth-func is-soon" aria-disabled="true"><span class="tth-func-num">4</span><span class="tth-func-name">Duyệt yêu cầu mượn, trả sách</span><span class="tth-func-desc">Duyệt yêu cầu mượn trên web, mượn tại quầy, nhận sách trả và ghi nhận tình trạng.</span><span class="tth-soon">Đang phát triển</span></div>
+<a class="tth-func" href="quan-ly-the.html"><span class="tth-func-num">3</span><span class="tth-func-name">Kiểm tra thông tin bạn đọc</span><span class="tth-func-desc">Tra cứu theo mã thẻ, họ tên, mã sinh viên; duyệt yêu cầu thẻ bị hệ thống đánh dấu, thu phí tại quầy, đăng ký tại quầy.</span></a>
+<a class="tth-func" href="duyet-muon.html"><span class="tth-func-num">4</span><span class="tth-func-name">Duyệt yêu cầu mượn, gia hạn</span><span class="tth-func-desc">Hệ thống tự duyệt yêu cầu đạt điều kiện; thủ thư duyệt yêu cầu bị đánh dấu và giao sách. (Mượn tại quầy, nhận sách trả: đang phát triển.)</span></a>
+<a class="tth-func" href="quan-ly-vi-pham.html"><span class="tth-func-num">4b</span><span class="tth-func-name">Xử lý vi phạm, thu tiền phạt</span><span class="tth-func-desc">Ghi nhận trả trễ, hỏng, mất sách; xác nhận nộp phạt tiền mặt hoặc chuyển khoản QR; đặt lại số lỗi và mở khóa.</span></a>
 <a class="tth-func" href="quan-ly-sach.html"><span class="tth-func-num">5</span><span class="tth-func-name">Cập nhật sách mới</span><span class="tth-func-desc">Thêm đầu sách, bản sách, mã vạch và vị trí kệ.</span></a>
 <a class="tth-func" href="quan-ly-sach.html"><span class="tth-func-num">6</span><span class="tth-func-name">Phân loại sách</span><span class="tth-func-desc">Gán thể loại, nhà xuất bản, tác giả cho đầu sách.</span></a>
 <a class="tth-func" href="quan-ly-sach.html"><span class="tth-func-num">7</span><span class="tth-func-name">Thống kê và kiểm tra sách</span><span class="tth-func-desc">Theo dõi trạng thái bản sách: có sẵn, đang mượn, hỏng, mất, bảo trì.</span></a>
@@ -213,6 +214,7 @@
 <script src="js/data.js"></script>
 <script src="js/store.js"></script>
 <script src="js/services/the-thu-vien.js"></script>
+<script src="js/services/vi-pham.js"></script>
 <script src="js/main.js"></script>
 <script src="js/account-nav.js"></script>
 <script src="js/pages/thu-thu.js"></script>

@@ -134,3 +134,10 @@
 .account-page .card-qr { display: grid; justify-items: center; gap: .35rem; }
 .account-page .qr { width: 128px; height: 128px; padding: 8px; background: #fff; border: 1px solid var(--line); border-radius: var(--radius-sm); color: var(--ink); }
 .account-page .card-qr-note { font-size: .75rem; color: var(--ink-3); }
+
+/* Thanh toán phí thẻ (dang-ky-the.html) */
+.ct-pay { margin-top: 1.25rem; padding: 1.1rem 1.25rem; border: 2px solid var(--primary); border-radius: var(--radius); background: var(--card); }
+.ct-pay-title { font-family: var(--font-display); font-size: 1.25rem; margin: 0 0 .75rem; }
+.ct-pay-body { display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; margin-bottom: .75rem; }
+.ct-pay-body .card-qr { max-width: 140px; }
+.ct-pay-demo { font-size: .88rem; color: #7a5410; background: #f7ecd2; border: 1px solid #e6d2a0; border-radius: var(--radius-sm); padding: .55rem .8rem; }

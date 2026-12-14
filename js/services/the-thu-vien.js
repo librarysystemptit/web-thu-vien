@@ -1,6 +1,6 @@
 /* Nghiệp vụ quản lý thẻ thư viện dành cho thủ thư (docs/quy-tac.md mục 9).
-   Luồng: bạn đọc gửi yêu cầu (Chờ duyệt) -> thủ thư duyệt (Chờ nhận thẻ, hiệu lực 7 ngày)
-   -> bạn đọc đến quầy, nộp phí, thủ thư xác nhận (Hoạt động).
+   Luồng: bạn đọc gửi yêu cầu -> hệ thống tự kiểm tra: đạt thì tự duyệt (Chờ thanh toán, 7 ngày),
+   vướng thì Chờ duyệt kèm lý do để thủ thư xem. Bạn đọc thanh toán QR (giả lập) hoặc nộp tại quầy -> Hoạt động.
    Dữ liệu thẻ lưu trên Supabase (bảng library_cards). Mọi thay đổi đi qua hàm RPC trong
    supabase/migrations/202612140001_library_cards.sql, nơi kiểm tra quyền thủ thư và trạng thái thẻ.
    Mọi hàm đều async và trả { ok, msg, data }. Cần nạp sau js/supabase.js, js/data.js và js/store.js. */
@@ -32,7 +32,7 @@
 
   /* Dữ liệu hiển thị cho một thẻ: tự tính hạn nhận thẻ và trạng thái Hết hạn */
   function view(card) {
-    var pickupUntil = card.status === C.CARD_STATUS.PICKUP && card.approvedAt
+    var pickupUntil = (card.status === C.CARD_STATUS.PICKUP || card.status === C.CARD_STATUS.PAYMENT) && card.approvedAt
       ? new Date(new Date(card.approvedAt).getTime() + (settings.cardPickupDays || 7) * DAY).toISOString() : null;
     var expired = card.status === C.CARD_STATUS.ACTIVE && card.expiresAt && new Date(card.expiresAt) < new Date();
     return {
@@ -49,7 +49,10 @@
       reissueOf: card.reissueOf || null,
       replacedBy: card.replacedBy || null,
       lockReason: card.lockReason || "",
-      lockedAt: card.lockedAt || null
+      lockedAt: card.lockedAt || null,
+      reviewNote: card.reviewNote || "",
+      autoApproved: !!card.autoApproved,
+      paidMethod: card.paidMethod || ""
     };
   }
 
@@ -68,7 +71,7 @@
       if (!res.ok) return fail(res.msg);
       settings = Object.assign({}, settings, res.data.settings || {});
       var order = {};
-      order[C.CARD_STATUS.REVIEW] = 0; order[C.CARD_STATUS.PICKUP] = 1; order[C.CARD_STATUS.LOCKED] = 2;
+      order[C.CARD_STATUS.REVIEW] = 0; order[C.CARD_STATUS.PAYMENT] = 1; order[C.CARD_STATUS.PICKUP] = 1; order[C.CARD_STATUS.LOCKED] = 2;
       order[C.CARD_STATUS.EXPIRED] = 3; order[C.CARD_STATUS.ACTIVE] = 4;
       var cards = (res.data.cards || [])
         .filter(function (c) { return !c.replacedBy; })
@@ -88,12 +91,12 @@
       });
     },
 
-    /* Duyệt yêu cầu: Chờ duyệt -> Chờ nhận thẻ */
+    /* Duyệt yêu cầu bị hệ thống đánh dấu: Chờ duyệt -> Chờ thanh toán */
     approve: async function (cardId) {
       if (!staff()) return fail("Chỉ thủ thư mới duyệt được thẻ.");
       var res = await call("card_approve", { p_id: cardId });
       if (!res.ok) return fail(res.msg);
-      return result(true, "Đã duyệt thẻ " + cardId + ". Bạn đọc có " + settings.cardPickupDays + " ngày để đến nhận.", { card: view(res.data) });
+      return result(true, "Đã duyệt thẻ " + cardId + ". Bạn đọc có " + settings.cardPickupDays + " ngày để thanh toán phí.", { card: view(res.data) });
     },
 
     /* Từ chối yêu cầu chưa nhận: bắt buộc nhập lý do, bạn đọc được báo và có thể đăng ký lại */
@@ -106,7 +109,7 @@
       return result(true, "Đã từ chối yêu cầu " + cardId + " và báo cho bạn đọc.");
     },
 
-    /* Xác nhận nhận thẻ: phải tick đã kiểm tra giấy tờ và đã thu phí. Chờ nhận thẻ -> Hoạt động */
+    /* Thu phí tại quầy: phải tick đã kiểm tra giấy tờ và đã thu phí. Chờ thanh toán -> Hoạt động */
     confirmPickup: async function (cardId, form) {
       if (!staff()) return fail("Chỉ thủ thư mới xác nhận được việc nhận thẻ.");
       var f = form || {};

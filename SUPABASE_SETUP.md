@@ -43,6 +43,10 @@ Tiếp theo chạy `supabase/migrations/202612140002_demo_otp.sql`: tài khoản
 
 Chạy thêm `supabase/migrations/202612140003_activity_log_list.sql` để trang Nhật ký thao tác (`nhat-ky.html`) đọc được nhật ký kèm tên người thực hiện.
 
+Chạy thêm `supabase/migrations/202612140004_violations.sql` để có phần vi phạm và tiền phạt: bạn đọc xem và báo đã chuyển khoản ở `vi-pham.html`, thủ thư ghi nhận vi phạm, xác nhận nộp phạt, đặt lại số lỗi ở `quan-ly-vi-pham.html`. File này cũng thêm 3 lỗi trả trễ mẫu cho tài khoản demo Phạm Văn C (khớp với thẻ đang bị khóa).
+
+Chạy thêm `supabase/migrations/202612140005_card_auto_approve.sql` (sau file 004) để hệ thống tự duyệt yêu cầu thẻ online và có nút thanh toán giả lập: thẻ đạt điều kiện chuyển ngay sang "Chờ thanh toán", bạn đọc bấm "Thanh toán (giả lập)" là thẻ kích hoạt; yêu cầu có vướng mắc (mã trùng, email không khớp loại bạn đọc) ở "Chờ duyệt" kèm lý do cho thủ thư. File này cũng cho nộp phạt bằng QR giả lập được tự xác nhận.
+
 Cuối cùng chạy `supabase/seed/demo_accounts.sql` để tạo sẵn 6 tài khoản demo (bạn đọc, thủ thư, quản trị viên). Chạy lại file này bất cứ lúc nào để đưa các tài khoản demo về trạng thái ban đầu (ví dụ tài khoản `d.vt` quay lại "Chờ kích hoạt").
 
 Để có tài khoản thủ thư, đăng ký như bạn đọc rồi đổi role trong SQL Editor:

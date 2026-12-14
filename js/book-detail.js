@@ -181,20 +181,24 @@
         borrowButton.disabled = true;
         borrowButton.textContent = "Đang gửi yêu cầu…";
         if (window.Auth && window.Auth.ready) await window.Auth.ready;
-        var response = window.LibraryServices.requestBorrow(title.id);
+        var response = await window.LibraryServices.requestBorrow(title.id);
         if (response.data && response.data.needLogin) {
           var returnPath = "book.html?id=" + encodeURIComponent(title.id);
           window.location.href = "dang-nhap.html?next=" + encodeURIComponent(returnPath);
           return;
         }
-        if (borrowMessage) borrowMessage.textContent = response.msg;
+        if (borrowMessage) {
+          borrowMessage.textContent = response.msg;
+          borrowMessage.classList.toggle("borrow-msg--warn", !!(response.data && response.data.flagged) || !response.ok);
+          borrowMessage.classList.toggle("borrow-msg--ok", response.ok && !(response.data && response.data.flagged));
+        }
         if (!response.ok) {
           borrowButton.disabled = false;
           borrowButton.textContent = originalLabel;
           return;
         }
 
-        borrowButton.textContent = "Đã gửi yêu cầu";
+        borrowButton.textContent = response.data && response.data.autoApproved ? "Đã duyệt, chờ nhận sách" : "Đã chuyển thủ thư duyệt";
         var refreshed = window.LibraryServices.getTitleDetail(title.id);
         if (!refreshed.ok || !refreshed.data) {
           if (borrowMessage) borrowMessage.textContent += " Không thể tải lại tình trạng bản sách.";
