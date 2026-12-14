@@ -131,6 +131,10 @@
     rpc: function (name, args) {
       return withSession("/rest/v1/rpc/" + encodeURIComponent(name), { method: "POST", body: args || {} });
     },
+    /* Gọi RPC khi chưa đăng nhập (chỉ các hàm cấp quyền cho anon, ví dụ mã OTP demo) */
+    rpcPublic: function (name, args) {
+      return request("/rest/v1/rpc/" + encodeURIComponent(name), { method: "POST", body: args || {} });
+    },
     getCurrentProfile: async function () {
       var session = await getSession();
       if (!session) return null;

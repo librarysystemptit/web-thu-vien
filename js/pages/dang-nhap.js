@@ -74,6 +74,14 @@
     submitBtn.disabled = false;
     if (!response.ok) {
       showAlert("error", response.msg);
+      if (/chưa được kích hoạt/.test(response.msg)) {
+        var link = document.createElement("a");
+        link.href = "dang-ky.html?kich-hoat=" + encodeURIComponent(email.value.trim().toLowerCase());
+        link.textContent = window.TaiKhoan && window.TaiKhoan.isDemoEmail(email.value)
+          ? " Kích hoạt ngay (tài khoản demo: mã hiện trên màn hình)."
+          : " Nhập mã kích hoạt.";
+        alertBox.appendChild(link);
+      }
       if (/không đúng/.test(response.msg)) {
         mark(email, true);
         mark(pass, true);

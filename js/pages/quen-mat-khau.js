@@ -44,7 +44,8 @@
   function showDemo(demo) {
     if (demo) {
       demoCode.textContent = demo.code;
-      demoMeta.textContent = "Mã có hiệu lực " + demo.minutes + " phút. Trong hệ thống thật, mã này được gửi qua " + demo.channel + ".";
+      demoMeta.textContent = "Đây là tài khoản demo dùng email giả nên mã được hiện tại đây để giảng viên kiểm thử. " +
+        "Trong hệ thống thật, mã được gửi qua " + demo.channel + ". Mã có hiệu lực " + demo.minutes + " phút.";
       demoBox.hidden = false;
     } else {
       demoBox.hidden = true;
