@@ -112,7 +112,7 @@
 
   var Auth = {
     homeFor: function (role) {
-      if (role === C.ROLE.ADMIN) return "admin.html";
+      if (role === C.ROLE.ADMIN) return "thu-thu.html"; // trang admin.html chưa làm
       if (role === C.ROLE.LIBRARIAN) return "thu-thu.html";
       return "index.html";
     },

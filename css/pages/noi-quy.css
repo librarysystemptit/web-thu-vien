@@ -1,0 +1,42 @@
+/* Trang noi-quy.html – Nội quy thư viện (nội dung đồng bộ với docs/quy-tac.md) */
+.nq-page { background: var(--paper, #f5eee1); }
+.nq-wrap { max-width: 860px; margin: 0 auto; }
+.nq-head { margin-bottom: 2rem; }
+.nq-title { font-family: var(--font-display); font-size: clamp(2rem, 4vw, 2.8rem); margin: .25rem 0 .75rem; color: var(--ink); }
+.nq-lead { color: var(--ink-2, #4a403a); font-size: 1.05rem; max-width: 60ch; }
+.nq-toc { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1.25rem; }
+.nq-toc a {
+  padding: .35rem .8rem; border: 1px solid var(--line); border-radius: 999px;
+  background: #fffaf2; color: var(--ink); font-size: .88rem; text-decoration: none;
+}
+.nq-toc a:hover, .nq-toc a:focus-visible { border-color: var(--primary); color: var(--primary); }
+
+.nq-card {
+  margin-bottom: 1.25rem; padding: 1.5rem 1.75rem;
+  background: #fffaf2; border: 1px solid var(--line); border-radius: var(--radius);
+  scroll-margin-top: 6rem;
+}
+.nq-card h2 {
+  display: flex; align-items: center; gap: .75rem;
+  font-family: var(--font-display); font-size: 1.45rem; margin: 0 0 1rem; color: var(--ink);
+}
+.nq-card h3 { font-size: 1.05rem; font-weight: 700; margin: 1.25rem 0 .5rem; color: var(--ink); }
+.nq-num {
+  display: inline-grid; place-items: center; width: 2rem; height: 2rem; flex: none;
+  border-radius: 50%; background: var(--primary); color: #fff; font-family: var(--font-body); font-size: .95rem;
+}
+.nq-card ul, .nq-card ol { margin: 0; padding-left: 1.2rem; }
+.nq-card li { margin-bottom: .45rem; line-height: 1.6; }
+.nq-card em { font-style: normal; font-weight: 600; color: var(--primary); }
+.nq-steps { counter-reset: nq; list-style: none; padding-left: 0 !important; margin-bottom: 1rem !important; }
+.nq-steps li { position: relative; padding-left: 2.25rem; }
+.nq-steps li::before {
+  counter-increment: nq; content: counter(nq);
+  position: absolute; left: 0; top: .1rem; width: 1.6rem; height: 1.6rem; border-radius: 50%;
+  display: grid; place-items: center; background: var(--primary-tint); color: var(--primary); font-weight: 700; font-size: .85rem;
+}
+.nq-table { margin: 0; --bs-table-bg: transparent; }
+.nq-table caption { caption-side: top; color: var(--ink-3, #6b5f57); font-size: .88rem; }
+.nq-table th[scope="row"] { font-weight: 600; width: 45%; }
+.nq-foot { margin-top: 1.5rem; color: var(--ink-3, #6b5f57); }
+@media (max-width: 575.98px) { .nq-card { padding: 1.25rem; } }
