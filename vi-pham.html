@@ -13,6 +13,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wdth,wght@75..100,400..700&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/vendor/bootstrap.min.css">
   <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/pages/vi-pham.css">
 </head>
 <body>
   <a class="skip-link" href="#main">Chuyển đến nội dung chính</a>
@@ -94,7 +95,7 @@
   </header>
 
   <main id="main">
-    <section class="book-section" aria-labelledby="violations-title">
+    <section class="book-section vp-page" aria-labelledby="violations-title">
       <div class="container">
         <nav aria-label="Điều hướng vị trí" class="pt-4">
           <ol class="breadcrumb">
@@ -102,67 +103,95 @@
             <li class="breadcrumb-item active" aria-current="page">Vi phạm của tôi</li>
           </ol>
         </nav>
-        <div class="section-head mb-4">
+        <div class="section-head mb-3">
           <p class="eyebrow">Tài khoản bạn đọc</p>
           <h1 class="section-title" id="violations-title">Vi phạm và tiền phạt</h1>
         </div>
-        <p class="text-soft" data-page-message role="status" aria-live="polite"></p>
+        <p class="vp-lead">Trang này cho bạn biết mình có bị ghi lỗi hay khoản phạt nào không, và nộp phạt bằng cách nào. Thủ thư ghi nhận vi phạm khi bạn trả sách trễ, làm hỏng hoặc mất sách.</p>
 
-        <section class="border rounded p-4 mb-4" aria-labelledby="strikes-title">
-          <p class="eyebrow mb-2" id="strikes-title">Số lỗi hiện tại</p>
-          <p class="display-5 fw-bold mb-0" data-strike-count aria-live="polite">—</p>
-        </section>
-        <div class="alert alert-danger mb-4" data-borrow-locked role="alert" hidden>
-          <strong>Quyền mượn của bạn đang bị khóa.</strong>
-          <span data-lock-explanation></span>
-          Bạn vẫn có thể đăng nhập và tra cứu sách.
-        </div>
+        <p class="vp-loading" data-vp-loading>Đang tải dữ liệu…</p>
+        <div class="vp-alert" data-page-message role="alert" hidden></div>
 
-        <h2 class="h4 mb-3">Danh sách vi phạm</h2>
-        <p class="text-soft" data-violations-empty hidden>Bạn chưa có vi phạm nào.</p>
-        <div class="table-responsive mb-5">
-          <table class="table table-striped align-middle">
-            <caption class="visually-hidden">Các vi phạm, khoản phạt và hạn nộp của bạn</caption>
-            <thead>
-              <tr>
-                <th scope="col">Loại vi phạm</th>
-                <th scope="col">Ngày vi phạm</th>
-                <th scope="col">Tính vào số lỗi</th>
-                <th scope="col">Tiền phạt</th>
-                <th scope="col">Trạng thái nộp phạt</th>
-                <th scope="col">Hạn nộp</th>
-              </tr>
-            </thead>
-            <tbody data-violation-rows></tbody>
-            <tfoot>
-              <tr>
-                <th scope="row" colspan="3">Tổng tiền chưa nộp</th>
-                <td colspan="3" class="fw-bold" data-unpaid-total>0đ</td>
-              </tr>
-            </tfoot>
-          </table>
-        </div>
-
-        <section class="mb-5" aria-labelledby="payment-title">
-          <h2 class="h4 mb-3" id="payment-title">Hướng dẫn nộp phạt</h2>
-          <p>Vui lòng nộp phạt trong vòng 3 ngày kể từ ngày được thông báo.</p>
-          <ol>
-            <li>Nộp tiền mặt tại quầy thư viện và cung cấp thông tin bạn đọc để thủ thư đối chiếu.</li>
-            <li>Hoặc chuyển khoản bằng mã QR do thư viện cung cấp, sau đó thông báo cho thủ thư để xác nhận.</li>
-          </ol>
-          <div class="border rounded p-3 d-inline-flex flex-column align-items-center gap-2">
-            <svg viewBox="0 0 120 120" width="144" height="144" role="img"
-              aria-label="Hình QR minh họa, không dùng để thanh toán">
-              <rect width="120" height="120" fill="#fff"/>
-              <g fill="#222">
-                <path d="M8 8h32v32H8zm8 8v16h16V16zM80 8h32v32H80zm8 8v16h16V16zM8 80h32v32H8zm8 8v16h16V88z"/>
-                <path d="M48 8h8v8h-8zm16 0h8v16h-8zm-8 16h8v8h-8zm-8 8h16v8H48zm16 8h8v8h-8zm16 8h8v8h-8zm16 0h16v8H96zm-40 8h8v8h-8zm16 0h16v8H72zm24 8h8v8h-8zm-48 8h16v8H48zm24 0h8v16h-8zm16 8h8v8h-8zm16 0h8v16h-8zm-56 8h8v8h-8zm16 8h16v8H72zm-8 8h8v8h-8zm24 0h8v8h-8z"/>
-              </g>
-            </svg>
-            <strong>Mã QR minh họa, không dùng để thanh toán</strong>
+        <div data-vp-root hidden>
+          <div class="vp-summary">
+            <section class="vp-box" aria-labelledby="vp-strikes-label">
+              <p class="vp-box-label" id="vp-strikes-label">Số lỗi hiện tại</p>
+              <p class="vp-box-num" data-strike-count>0/3</p>
+              <p class="vp-box-note" data-strike-note>Đủ 3 lỗi sẽ bị khóa quyền mượn. Mỗi lỗi hết hiệu lực sau 12 tháng.</p>
+            </section>
+            <section class="vp-box" aria-labelledby="vp-unpaid-label">
+              <p class="vp-box-label" id="vp-unpaid-label">Tiền phạt chưa nộp</p>
+              <p class="vp-box-num" data-unpaid-total>0đ</p>
+              <p class="vp-box-note" data-unpaid-note>Không có khoản nào cần nộp.</p>
+            </section>
+            <section class="vp-box" aria-labelledby="vp-borrow-label">
+              <p class="vp-box-label" id="vp-borrow-label">Quyền mượn sách</p>
+              <p class="vp-box-num vp-box-num--text" data-borrow-state>Bình thường</p>
+              <p class="vp-box-note" data-borrow-note></p>
+            </section>
           </div>
-          <p class="mt-3 mb-0">Đây là bản mẫu, không có thanh toán online. Thủ thư sẽ xác nhận khoản phạt sau khi đã nhận tiền.</p>
-        </section>
+
+          <h2 class="h4 mt-4 mb-3">Danh sách vi phạm</h2>
+          <p class="vp-empty" data-violations-empty hidden>Bạn chưa có vi phạm nào. Hãy trả sách đúng hạn và giữ gìn sách để tránh bị phạt.</p>
+          <div class="table-responsive mb-4" data-violations-table>
+            <table class="table align-middle vp-table">
+              <caption class="visually-hidden">Các vi phạm, khoản phạt và hạn nộp của bạn</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Mã</th>
+                  <th scope="col">Vi phạm</th>
+                  <th scope="col">Số lỗi</th>
+                  <th scope="col">Tiền phạt</th>
+                  <th scope="col">Trạng thái</th>
+                  <th scope="col"><span class="visually-hidden">Thao tác</span></th>
+                </tr>
+              </thead>
+              <tbody data-violation-rows></tbody>
+            </table>
+          </div>
+
+          <section class="vp-pay" data-pay-panel hidden aria-labelledby="vp-pay-title" tabindex="-1">
+            <h2 class="h4 mb-1" id="vp-pay-title">Nộp phạt khoản <span data-pay-id></span></h2>
+            <p class="vp-box-note mb-3">Chọn một trong hai cách. Thủ thư kiểm tra đã nhận đủ tiền rồi mới chuyển khoản phạt sang "Đã nộp".</p>
+            <div class="vp-pay-grid">
+              <div class="vp-pay-way">
+                <h3 class="h6">Cách 1: Chuyển khoản bằng mã QR</h3>
+                <div class="vp-qr-wrap">
+                  <svg viewBox="0 0 120 120" width="132" height="132" role="img" aria-label="Mã QR minh họa, không dùng để thanh toán">
+                    <rect width="120" height="120" fill="#fff"/>
+                    <g fill="#222">
+                      <path d="M8 8h32v32H8zm8 8v16h16V16zM80 8h32v32H80zm8 8v16h16V16zM8 80h32v32H8zm8 8v16h16V88z"/>
+                      <path d="M48 8h8v8h-8zm16 0h8v16h-8zm-8 16h8v8h-8zm-8 8h16v8H48zm16 8h8v8h-8zm16 8h8v8h-8zm16 0h16v8H96zm-40 8h8v8h-8zm16 0h16v8H72zm24 8h8v8h-8zm-48 8h16v8H48zm24 0h8v16h-8zm16 8h8v8h-8zm16 0h8v16h-8zm-56 8h8v8h-8zm16 8h16v8H72zm-8 8h8v8h-8zm24 0h8v8h-8z"/>
+                    </g>
+                  </svg>
+                  <dl class="vp-transfer">
+                    <dt>Số tiền</dt><dd data-pay-amount></dd>
+                    <dt>Nội dung chuyển khoản</dt><dd><span class="vp-code" data-pay-code></span></dd>
+                    <dt>Hạn nộp</dt><dd data-pay-due></dd>
+                  </dl>
+                </div>
+                <p class="vp-demo-note">Bản demo của đồ án: mã QR chỉ minh họa, không chuyển tiền thật. Hệ thống thật dùng mã VietQR của tài khoản thư viện.</p>
+                <button type="button" class="btn btn-primary" data-report-paid>Tôi đã chuyển khoản</button>
+                <p class="vp-reported" data-reported-msg hidden></p>
+              </div>
+              <div class="vp-pay-way">
+                <h3 class="h6">Cách 2: Nộp tiền mặt tại quầy</h3>
+                <p class="mb-2">Đến quầy thư viện, đọc mã khoản phạt <strong data-pay-id-2></strong> hoặc đưa thẻ thư viện. Thủ thư nhận tiền và xác nhận ngay trên hệ thống.</p>
+                <p class="vp-box-note mb-0">Giờ mở cửa: thứ 2 – thứ 7 từ 9:00 đến 19:00, chủ nhật từ 11:00 đến 17:00.</p>
+              </div>
+            </div>
+          </section>
+
+          <section class="vp-rules" aria-labelledby="vp-rules-title">
+            <h2 class="h5" id="vp-rules-title">Cách tính lỗi và tiền phạt</h2>
+            <ul class="mb-2">
+              <li>Trả sách trễ: <strong>1.000đ / cuốn / ngày</strong>, không vượt giá bìa, và ghi <strong>1 lỗi</strong>. Trễ quá 30 ngày xử lý như mất sách.</li>
+              <li>Hỏng nhẹ: 30%, 40% hoặc 50% giá bìa. Hỏng nặng hoặc mất sách: 100% giá bìa. Hỏng và mất không tính lỗi.</li>
+              <li>Đủ <strong>3 lỗi</strong> trong 12 tháng thì bị khóa quyền mượn. Nộp phạt trong <strong>3 ngày</strong>, quá hạn cũng bị khóa đến khi nộp xong.</li>
+            </ul>
+            <a href="noi-quy.html#vi-pham">Xem đầy đủ nội quy</a>
+          </section>
+        </div>
       </div>
     </section>
   </main>
@@ -234,13 +263,14 @@
     </div>
   </footer>
 
+  <script src="js/vendor/bootstrap.bundle.min.js"></script>
   <script src="js/supabase-config.js"></script>
   <script src="js/supabase.js"></script>
   <script src="js/data.js"></script>
   <script src="js/store.js"></script>
-  <script src="js/services.js"></script>
-  <script src="js/vendor/bootstrap.bundle.min.js"></script>
+  <script src="js/services/vi-pham.js"></script>
   <script src="js/main.js"></script>
+  <script src="js/account-nav.js"></script>
   <script src="js/vi-pham.js"></script>
 </body>
 </html>

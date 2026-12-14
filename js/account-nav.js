@@ -41,12 +41,16 @@
       ? '<li><a class="dropdown-item" href="thu-thu.html"' + current("thu-thu.html") + ">Trang thủ thư</a></li>" +
         '<li><a class="dropdown-item" href="quan-ly-the.html"' + current("quan-ly-the.html") + ">Quản lý thẻ</a></li>" +
         '<li><a class="dropdown-item" href="quan-ly-sach.html"' + current("quan-ly-sach.html") + ">Quản lý sách</a></li>" +
+        '<li><a class="dropdown-item" href="quan-ly-vi-pham.html"' + current("quan-ly-vi-pham.html") + ">Vi phạm và tiền phạt</a></li>" +
         '<li><a class="dropdown-item" href="dang-thong-bao.html"' + current("dang-thong-bao.html") + ">Đăng thông báo</a></li>" +
         '<li><a class="dropdown-item" href="nhat-ky.html"' + current("nhat-ky.html") + ">Nhật ký thao tác</a></li>" +
         (user.role === "admin" ? '<li><a class="dropdown-item" href="sao-luu.html"' + current("sao-luu.html") + ">Sao lưu dữ liệu</a></li>" : "")
       : '<li><a class="dropdown-item" href="ho-so.html"' + current("ho-so.html") + ">Hồ sơ cá nhân</a></li>" +
         '<li><a class="dropdown-item" href="doi-mat-khau.html"' + current("doi-mat-khau.html") + ">Đổi mật khẩu</a></li>" +
-        '<li><a class="dropdown-item" href="dang-ky-the.html"' + current("dang-ky-the.html") + ">Thẻ thư viện của tôi</a></li>") +
+        '<li><a class="dropdown-item" href="dang-ky-the.html"' + current("dang-ky-the.html") + ">Thẻ thư viện của tôi</a></li>" +
+        '<li><a class="dropdown-item" href="sach-dang-muon.html"' + current("sach-dang-muon.html") + ">Sách đang mượn</a></li>" +
+        '<li><a class="dropdown-item" href="vi-pham.html"' + current("vi-pham.html") + ">Vi phạm và tiền phạt</a></li>" +
+        '<li><a class="dropdown-item" href="thong-bao.html"' + current("thong-bao.html") + ">Thông báo của tôi</a></li>") +
     '<li><hr class="dropdown-divider"></li>' +
     '<li><button class="dropdown-item" type="button" data-logout>Đăng xuất</button></li>' +
     "</ul>";

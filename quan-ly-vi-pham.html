@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<script>document.documentElement.classList.add('js')</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vi phạm và tiền phạt (thủ thư) – Thư viện số</title>
+<meta name="description" content="Dành cho thủ thư: ghi nhận vi phạm, tính tiền phạt, xác nhận nộp phạt, xử lý số lỗi và mở khóa quyền mượn.">
+<meta name="theme-color" content="#f5eee1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wdth,wght@75..100,400..700&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/vendor/bootstrap.min.css">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/pages/quan-ly-the.css">
+<link rel="stylesheet" href="css/pages/vi-pham.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Chuyển đến nội dung chính</a>
+<header class="site-header" data-header>
+    <nav class="navbar navbar-expand-lg" aria-label="Điều hướng chính">
+      <div class="container">
+        <a class="brand" href="index.html" aria-label="Thư viện số, trang chủ">
+          <svg class="brand-mark" viewBox="0 0 44 44" aria-hidden="true">
+            <rect width="44" height="44" rx="12" fill="#7b1e2c"/>
+            <g fill="none" stroke="#f5eee1" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M8 26.5c4.6-2 9.3-1.8 14 .8 4.7-2.6 9.4-2.8 14-.8v7c-4.6-2-9.3-1.8-14 .8-4.7-2.6-9.4-2.8-14-.8Z"/>
+              <path d="M22 27.3v7"/>
+              <path d="M22 26.6c-.2-6.2 1-11.6 4-16.4"/>
+            </g>
+            <g fill="#a9bb9c">
+              <ellipse cx="19.1" cy="21.6" rx="3.1" ry="1.25" transform="rotate(-28 19.1 21.6)"/>
+              <ellipse cx="25.6" cy="20.2" rx="3.1" ry="1.25" transform="rotate(22 25.6 20.2)"/>
+              <ellipse cx="20.4" cy="16.9" rx="2.7" ry="1.1" transform="rotate(-34 20.4 16.9)"/>
+              <ellipse cx="26.4" cy="15.4" rx="2.5" ry="1.05" transform="rotate(18 26.4 15.4)"/>
+              <ellipse cx="22.6" cy="12.6" rx="2.1" ry=".95" transform="rotate(-40 22.6 12.6)"/>
+            </g>
+          </svg>
+          <span>
+            <span class="brand-name">Thư viện số</span>
+            <span class="brand-sub">Thư viện</span>
+          </span>
+        </a>
+
+        <div class="header-actions order-lg-last">
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#main-nav" aria-controls="main-nav" aria-expanded="false" aria-label="Mở hoặc đóng menu">
+            <span class="toggler-bar"></span>
+            <span class="toggler-bar"></span>
+            <span class="toggler-bar"></span>
+          </button>
+        </div>
+
+        <div class="collapse navbar-collapse" id="main-nav">
+          <ul class="navbar-nav mx-lg-auto">
+            <li class="nav-item"><a class="nav-link" href="shop.html">Tra cứu</a></li>
+            <li class="nav-item dropdown">
+              <button class="nav-link dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">Dịch vụ</button>
+              <ul class="dropdown-menu">
+                <li><a class="dropdown-item" href="dang-ky-the.html">Thẻ thư viện</a></li>
+                <li><a class="dropdown-item" href="shop.html">Mượn và trả sách</a></li>
+                <li><a class="dropdown-item" href="sach-dang-muon.html">Gia hạn và đặt trước</a></li>
+                <li><a class="dropdown-item" href="vi-pham.html">Vi phạm và tiền phạt</a></li>
+              </ul>
+            </li>
+            <li class="nav-item dropdown">
+              <button class="nav-link dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">Tin tức và sự kiện</button>
+              <ul class="dropdown-menu">
+                <li><a class="dropdown-item" href="index.html#events">Danh sách tin</a></li>
+                <li><a class="dropdown-item" href="index.html#events">Bài viết</a></li>
+              </ul>
+            </li>
+            <li class="nav-item dropdown">
+              <button class="nav-link dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">Hướng dẫn</button>
+              <ul class="dropdown-menu">
+                <li><a class="dropdown-item" href="shop.html">Hướng dẫn sử dụng</a></li>
+                <li><a class="dropdown-item" href="noi-quy.html">Nội quy thư viện</a></li>
+                <li><a class="dropdown-item" href="index.html#visit">Hỏi đáp thường gặp</a></li>
+              </ul>
+            </li>
+            <li class="nav-item dropdown">
+              <button class="nav-link dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">Về chúng tôi</button>
+              <ul class="dropdown-menu">
+                <li><a class="dropdown-item" href="ve-chung-toi.html">Về thư viện</a></li>
+                <li><a class="dropdown-item" href="index.html#visit">Giờ mở cửa, vị trí</a></li>
+                <li><a class="dropdown-item" href="index.html#visit">Liên hệ</a></li>
+              </ul>
+            </li>
+          </ul>
+          <div class="header-auth" aria-label="Tài khoản">
+            <a class="header-auth-link" href="dang-nhap.html?mode=register">Đăng ký</a>
+            <a class="header-auth-link header-auth-link--primary" href="dang-nhap.html">Đăng nhập</a>
+          </div>
+        </div>
+      </div>
+    </nav>
+  </header>
+<main id="main" class="qlt-page">
+  <div class="container">
+    <div class="qlt-shell">
+      <nav class="qlt-side" aria-label="Menu thủ thư">
+        <p class="qlt-side-title">Thủ thư</p>
+        <ul>
+          <li><a href="thu-thu.html">Tổng quan</a></li>
+          <li><a href="quan-ly-the.html">Quản lý thẻ</a></li>
+          <li><a href="quan-ly-sach.html">Quản lý sách</a></li>
+          <li><a href="quan-ly-vi-pham.html" aria-current="page">Vi phạm và tiền phạt</a></li>
+          <li><a href="dang-thong-bao.html">Đăng thông báo</a></li>
+          <li><a href="nhat-ky.html">Nhật ký thao tác</a></li>
+        </ul>
+      </nav>
+
+      <p class="qlvp-loading" id="qlvp-loading">Đang tải dữ liệu vi phạm…</p>
+
+      <div id="qlvp-root" hidden>
+        <header>
+          <span class="qlt-eyebrow">Nghiệp vụ thủ thư</span>
+          <h1 class="qlt-title" id="qlvp-title" tabindex="-1">Vi phạm và tiền phạt</h1>
+          <p class="qlt-lead">Ghi nhận vi phạm khi bạn đọc trả sách trễ, làm hỏng hoặc mất sách. Hệ thống tự tính tiền phạt, cộng số lỗi và khóa quyền mượn khi đủ 3 lỗi. Khi bạn đọc nộp tiền mặt tại quầy hoặc chuyển khoản QR, thủ thư kiểm tra rồi bấm xác nhận.</p>
+        </header>
+
+        <div class="qlt-alert" id="qlvp-alert" role="status" hidden></div>
+
+        <div class="qlt-stats" id="qlvp-stats" role="group" aria-label="Lọc khoản phạt"></div>
+
+        <section class="qlt-card mb-4" aria-labelledby="qlvp-list-title">
+          <h2 class="qlvp-h2" id="qlvp-list-title">Danh sách vi phạm</h2>
+          <div class="qlt-toolbar">
+            <div class="qlt-search">
+              <label class="visually-hidden" for="qlvp-q">Tìm vi phạm</label>
+              <input class="form-control" id="qlvp-q" type="search" placeholder="Tìm theo mã vi phạm, tên bạn đọc, email, mã sinh viên hoặc tên sách" autocomplete="off">
+            </div>
+            <button type="button" class="btn btn-primary" id="qlvp-open-create">Ghi nhận vi phạm</button>
+          </div>
+          <p class="qlt-count" id="qlvp-count" aria-live="polite"></p>
+          <div class="qlt-table-wrap">
+            <table class="qlt-table">
+              <caption class="visually-hidden">Danh sách vi phạm và khoản phạt</caption>
+              <thead><tr>
+                <th scope="col">Mã</th>
+                <th scope="col">Bạn đọc</th>
+                <th scope="col">Vi phạm</th>
+                <th scope="col">Tiền phạt</th>
+                <th scope="col">Nộp phạt</th>
+                <th scope="col">Thao tác</th>
+              </tr></thead>
+              <tbody id="qlvp-body"></tbody>
+            </table>
+          </div>
+          <div class="qlt-empty" id="qlvp-empty" hidden>Không có vi phạm nào khớp bộ lọc.</div>
+        </section>
+
+        <section class="qlt-card" aria-labelledby="qlvp-readers-title">
+          <h2 class="qlvp-h2" id="qlvp-readers-title">Bạn đọc có lỗi hoặc đang bị khóa quyền mượn</h2>
+          <p class="qlt-count">Lỗi trả trễ có hiệu lực 12 tháng. Khi đã nộp đủ phạt và xử lý xong, bấm "Xử lý xong" để đưa số lỗi về 0 và mở lại quyền mượn.</p>
+          <div class="qlt-table-wrap">
+            <table class="qlt-table">
+              <caption class="visually-hidden">Bạn đọc có lỗi</caption>
+              <thead><tr>
+                <th scope="col">Bạn đọc</th>
+                <th scope="col">Thẻ</th>
+                <th scope="col">Số lỗi</th>
+                <th scope="col">Chưa nộp</th>
+                <th scope="col">Thao tác</th>
+              </tr></thead>
+              <tbody id="qlvp-readers"></tbody>
+            </table>
+          </div>
+          <div class="qlt-empty" id="qlvp-readers-empty" hidden>Không có bạn đọc nào đang có lỗi.</div>
+        </section>
+      </div>
+
+      <div class="qlt-denied" id="qlvp-denied" hidden>
+        <h1 class="qlt-title">Chỉ dành cho thủ thư</h1>
+        <p class="qlt-lead">Vui lòng đăng nhập bằng tài khoản thủ thư để xử lý vi phạm. Bạn đọc xem vi phạm của mình ở trang <a href="vi-pham.html">Vi phạm và tiền phạt</a>.</p>
+        <a class="btn btn-primary" href="dang-nhap.html?next=quan-ly-vi-pham.html">Đăng nhập</a>
+      </div>
+    </div>
+  </div>
+</main>
+
+<!-- Ghi nhận vi phạm -->
+<div class="modal fade qlt-modal" id="qlvp-create-modal" tabindex="-1" aria-labelledby="qlvp-create-title" aria-hidden="true">
+  <div class="modal-dialog modal-lg"><div class="modal-content">
+    <form id="qlvp-create-form" novalidate>
+      <div class="modal-header"><h2 class="modal-title h5" id="qlvp-create-title">Ghi nhận vi phạm</h2><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Đóng"></button></div>
+      <div class="modal-body">
+        <div class="mb-2">
+          <label class="form-label" for="cv-reader">Bạn đọc</label>
+          <select class="form-select" id="cv-reader" aria-describedby="cv-reader-error"></select>
+          <span class="form-error" id="cv-reader-error"></span>
+        </div>
+        <div class="qlt-form-grid">
+          <div class="mb-2">
+            <label class="form-label" for="cv-type">Loại vi phạm</label>
+            <select class="form-select" id="cv-type">
+              <option value="Trả trễ">Trả trễ (tính 1 lỗi)</option>
+              <option value="Hỏng nhẹ">Hỏng nhẹ (30–50% giá bìa)</option>
+              <option value="Hỏng nặng">Hỏng nặng (100% giá bìa)</option>
+              <option value="Mất sách">Mất sách (100% giá bìa)</option>
+            </select>
+            <span class="form-error"></span>
+          </div>
+          <div class="mb-2">
+            <label class="form-label" for="cv-title">Tên sách</label>
+            <input class="form-control" id="cv-title" type="text" maxlength="200" autocomplete="off" aria-describedby="cv-title-error">
+            <span class="form-error" id="cv-title-error"></span>
+          </div>
+          <div class="mb-2">
+            <label class="form-label" for="cv-price">Giá bìa (đồng)</label>
+            <input class="form-control" id="cv-price" type="number" min="1000" step="1000" inputmode="numeric" aria-describedby="cv-price-error">
+            <span class="form-error" id="cv-price-error"></span>
+          </div>
+          <div class="mb-2" id="cv-days-wrap">
+            <label class="form-label" for="cv-days">Số ngày trễ</label>
+            <input class="form-control" id="cv-days" type="number" min="1" step="1" inputmode="numeric" aria-describedby="cv-days-error">
+            <span class="form-error" id="cv-days-error"></span>
+          </div>
+          <div class="mb-2" id="cv-pct-wrap" hidden>
+            <label class="form-label" for="cv-pct">Mức phạt hỏng nhẹ</label>
+            <select class="form-select" id="cv-pct"><option value="30">30% giá bìa</option><option value="40">40% giá bìa</option><option value="50">50% giá bìa</option></select>
+            <span class="form-error"></span>
+          </div>
+        </div>
+        <div class="mb-2">
+          <label class="form-label" for="cv-note">Ghi chú (không bắt buộc)</label>
+          <input class="form-control" id="cv-note" type="text" maxlength="300" autocomplete="off">
+        </div>
+        <p class="qlt-modal-info mb-0 mt-2" id="cv-preview" aria-live="polite"></p>
+      </div>
+      <div class="modal-footer"><button type="button" class="btn btn-outline-ink" data-bs-dismiss="modal">Hủy</button><button type="submit" class="btn btn-primary" id="cv-submit">Ghi nhận</button></div>
+    </form>
+  </div></div>
+</div>
+
+<!-- Xác nhận nộp phạt -->
+<div class="modal fade qlt-modal" id="qlvp-pay-modal" tabindex="-1" aria-labelledby="qlvp-pay-title" aria-hidden="true">
+  <div class="modal-dialog"><div class="modal-content">
+    <form id="qlvp-pay-form" novalidate>
+      <div class="modal-header"><h2 class="modal-title h5" id="qlvp-pay-title">Xác nhận đã nộp phạt</h2><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Đóng"></button></div>
+      <div class="modal-body">
+        <p class="qlt-modal-info" id="qlvp-pay-info"></p>
+        <fieldset class="mb-2">
+          <legend class="form-label fs-6">Hình thức nộp</legend>
+          <label class="qlt-check"><input type="radio" name="pay-method" value="Tiền mặt"> <span>Tiền mặt tại quầy</span></label>
+          <label class="qlt-check"><input type="radio" name="pay-method" value="Chuyển khoản QR"> <span>Chuyển khoản QR (đã kiểm tra tiền vào tài khoản thư viện)</span></label>
+          <span class="form-error" id="qlvp-pay-method-error"></span>
+        </fieldset>
+        <label class="qlt-check"><input type="checkbox" id="qlvp-pay-check"> <span id="qlvp-pay-check-label">Đã nhận đủ tiền phạt</span></label>
+        <span class="form-error" id="qlvp-pay-check-error"></span>
+      </div>
+      <div class="modal-footer"><button type="button" class="btn btn-outline-ink" data-bs-dismiss="modal">Hủy</button><button type="submit" class="btn btn-primary">Xác nhận đã nộp</button></div>
+    </form>
+  </div></div>
+</div>
+
+<!-- Xử lý xong: số lỗi về 0, mở khóa -->
+<div class="modal fade qlt-modal" id="qlvp-clear-modal" tabindex="-1" aria-labelledby="qlvp-clear-title" aria-hidden="true">
+  <div class="modal-dialog"><div class="modal-content">
+    <form id="qlvp-clear-form" novalidate>
+      <div class="modal-header"><h2 class="modal-title h5" id="qlvp-clear-title">Xử lý xong vi phạm</h2><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Đóng"></button></div>
+      <div class="modal-body">
+        <p class="qlt-modal-info" id="qlvp-clear-info"></p>
+        <p class="mb-0">Số lỗi của bạn đọc sẽ về 0 và quyền mượn được mở lại. Bạn đọc nhận được thông báo.</p>
+      </div>
+      <div class="modal-footer"><button type="button" class="btn btn-outline-ink" data-bs-dismiss="modal">Hủy</button><button type="submit" class="btn btn-primary">Xác nhận</button></div>
+    </form>
+  </div></div>
+</div>
+
+<footer class="site-footer">
+    <div class="footer-shelf" aria-hidden="true">
+      <div class="spines" data-spines></div>
+    </div>
+    <div class="footer-main">
+      <div class="container">
+        <div class="footer-grid" id="visit">
+          <div>
+            <a class="brand" href="index.html" aria-label="Thư viện số, trang chủ">
+              <svg class="brand-mark" viewBox="0 0 44 44" aria-hidden="true">
+            <rect width="44" height="44" rx="12" fill="#7b1e2c"/>
+            <g fill="none" stroke="#f5eee1" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M8 26.5c4.6-2 9.3-1.8 14 .8 4.7-2.6 9.4-2.8 14-.8v7c-4.6-2-9.3-1.8-14 .8-4.7-2.6-9.4-2.8-14-.8Z"/>
+              <path d="M22 27.3v7"/>
+              <path d="M22 26.6c-.2-6.2 1-11.6 4-16.4"/>
+            </g>
+            <g fill="#a9bb9c">
+              <ellipse cx="19.1" cy="21.6" rx="3.1" ry="1.25" transform="rotate(-28 19.1 21.6)"/>
+              <ellipse cx="25.6" cy="20.2" rx="3.1" ry="1.25" transform="rotate(22 25.6 20.2)"/>
+              <ellipse cx="20.4" cy="16.9" rx="2.7" ry="1.1" transform="rotate(-34 20.4 16.9)"/>
+              <ellipse cx="26.4" cy="15.4" rx="2.5" ry="1.05" transform="rotate(18 26.4 15.4)"/>
+              <ellipse cx="22.6" cy="12.6" rx="2.1" ry=".95" transform="rotate(-40 22.6 12.6)"/>
+            </g>
+          </svg>
+              <span>
+                <span class="brand-name">Thư viện số</span>
+                <span class="brand-sub">Thư viện</span>
+              </span>
+            </a>
+          </div>
+          <div class="footer-col">
+            <h2>Thư viện</h2>
+            <ul class="footer-links">
+              <li><a href="index.html#events">Tin tức & Sự kiện</a></li>
+              <li><a href="ve-chung-toi.html">Về chúng tôi</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h2>Giờ hoạt động</h2>
+            <table class="footer-hours">
+              <tbody>
+                <tr><th scope="row">Thứ 2</th><td>9:00 – 19:00</td></tr>
+                <tr><th scope="row">Thứ 3</th><td>9:00 – 19:00</td></tr>
+                <tr><th scope="row">Thứ 4</th><td>9:00 – 19:00</td></tr>
+                <tr><th scope="row">Thứ 5</th><td>9:00 – 19:00</td></tr>
+                <tr><th scope="row">Thứ 6</th><td>9:00 – 19:00</td></tr>
+                <tr><th scope="row">Thứ 7</th><td>9:00 – 19:00</td></tr>
+                <tr><th scope="row">Chủ nhật</th><td>11:00 – 17:00</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="footer-col">
+            <h2>Liên hệ chúng tôi</h2>
+            <address class="footer-address">
+              Thư viện số<br>
+              <a href="tel:+15550142270">(555) 014-2270</a><br>
+              <a href="mailto:hello@example.com">hello@example.com</a>
+            </address>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <p class="m-0">&copy; <span data-year>2026</span> Thư viện số. Bản quyền thuộc thư viện.</p>
+        </div>
+      </div>
+    </div>
+  </footer>
+<script src="js/vendor/bootstrap.bundle.min.js"></script>
+<script src="js/supabase-config.js"></script>
+<script src="js/supabase.js"></script>
+<script src="js/data.js"></script>
+<script src="js/store.js"></script>
+<script src="js/services/vi-pham.js"></script>
+<script src="js/main.js"></script>
+<script src="js/account-nav.js"></script>
+<script src="js/pages/quan-ly-vi-pham.js"></script>
+</body>
+</html>
