@@ -23,8 +23,6 @@
     book: '<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2Z"/><path d="M4 19V5"/>',
     alert: '<path d="M12 3 2 20h20Z"/><path d="M12 10v4M12 17h.01"/>',
     bell: '<path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4Z"/><path d="M10 20a2 2 0 0 0 4 0"/>',
-    rules: '<path d="M7 3h8l4 4v14H7Z"/><path d="M15 3v4h4M10 12h6M10 16h6"/>',
-    help: '<circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.7M12 17h.01"/>',
     home: '<path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/>',
     swap: '<path d="M4 7h13l-3-3M20 17H7l3 3"/>',
     shelf: '<path d="M4 4v16M9 4v16M14 6l4 14"/>',
@@ -53,12 +51,11 @@
         ["nhat-ky.html", "log", "Nhật ký thao tác"]
       ];
       if (role === "admin") work.push(["sao-luu.html", "save", "Sao lưu dữ liệu"]);
-      return [work, [["doi-mat-khau.html", "key", "Đổi mật khẩu"], ["noi-quy.html", "rules", "Nội quy thư viện"]]];
+      return [work, [["doi-mat-khau.html", "key", "Đổi mật khẩu"]]];
     }
     return [
       [["ho-so.html", "user", "Hồ sơ cá nhân"], ["dang-ky-the.html", "card", "Thẻ thư viện của tôi"], ["doi-mat-khau.html", "key", "Đổi mật khẩu"]],
-      [["sach-dang-muon.html", "book", "Sách của tôi"], ["vi-pham.html", "alert", "Vi phạm và tiền phạt"], ["thong-bao.html", "bell", "Thông báo", "notice"]],
-      [["noi-quy.html", "rules", "Nội quy thư viện"], ["lien-he.html", "help", "Liên hệ hỗ trợ"]]
+      [["sach-dang-muon.html", "book", "Sách của tôi"], ["vi-pham.html", "alert", "Vi phạm và tiền phạt"], ["thong-bao.html", "bell", "Thông báo", "notice"]]
     ];
   }
 
