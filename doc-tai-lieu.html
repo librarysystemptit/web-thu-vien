@@ -4,9 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Đọc tài liệu số — Thư viện số</title>
+  <script>document.documentElement.classList.add('js')</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wdth,wght@75..100,400..700&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/vendor/bootstrap.min.css">
   <link rel="stylesheet" href="css/style.css">
-  <link rel="stylesheet" href="css/pages/doc-tai-lieu.css">
+  <link rel="stylesheet" href="css/pages/trang-chung.css">
 </head>
 <body>
   <a class="skip-link" href="#main">Chuyển đến nội dung chính</a>
@@ -192,10 +196,13 @@
     </div>
   </footer>
   <script src="js/vendor/bootstrap.bundle.min.js"></script>
+  <script src="js/supabase-config.js"></script>
+  <script src="js/supabase.js"></script>
   <script src="js/data.js"></script>
   <script src="js/store.js"></script>
-  <script src="js/account-nav.js"></script>
   <script src="js/main.js"></script>
+  <script src="js/account-nav.js"></script>
+  <script src="js/page-gate.js"></script>
   <script>
     (function () {
       var gate = document.getElementById('dtl-auth-gate');
@@ -205,36 +212,31 @@
       var summaryEl = document.getElementById('dtl-doc-summary');
       var frameEl = document.getElementById('dtl-pdf-frame');
 
-      var samplePdf =
-        'data:application/pdf;charset=utf-8,' +
-        encodeURIComponent(
-          '%PDF-1.1\n1 0 obj<</Type/Catalog/Pages 2 0 R>>endobj\n2 0 obj<</Type/Pages/Kids[3 0 R]/Count 1>>endobj\n3 0 obj<</Type/Page/MediaBox[0 0 595 842]/Parent 2 0 R/Resources<</Font<</F1 4 0 R>>>>/Contents 5 0 R>>endobj\n4 0 obj<</Type/Font/Subtype/Type1/BaseFont/Helvetica>>endobj\n5 0 obj<</Length 68>>stream\nBT /F1 18 Tf 50 760 Td (Thu vien so - Tai lieu so mau (PDF)) Tj ET\nendstream\nendobj\nxref\n0 6\n0000000000 65535 f \n0000000009 00000 n \n0000000058 00000 n \n0000000115 00000 n \n0000000241 00000 n \n0000000309 00000 n \ntrailer<</Size 6/Root 1 0 R>>\nstartxref\n427\n%%EOF'
-        );
 
       var docs = [
         {
           id: 'doc-1',
           title: 'Giáo trình Nhập môn Lập trình',
-          meta: 'Khoa CNTT • 120 trang • PDF',
+          meta: 'Khoa CNTT • PDF',
           summary:
             'Nội dung chính: Biến, kiểu dữ liệu, cấu trúc rẽ nhánh, vòng lặp, hàm và mảng cơ bản kèm bài tập thực hành.',
-          pdfUrl: samplePdf
+          pdfUrl: 'tai-lieu/nhap-mon-lap-trinh.pdf'
         },
         {
           id: 'doc-2',
           title: 'Tài liệu Hướng dẫn Nghiên cứu Khoa học',
-          meta: 'Phòng Đào tạo • 64 trang • PDF',
+          meta: 'Phòng Đào tạo • PDF',
           summary:
             'Nội dung chính: Cách xác định đề tài, tổng quan tài liệu, phương pháp nghiên cứu và quy chuẩn trích dẫn.',
-          pdfUrl: samplePdf
+          pdfUrl: 'tai-lieu/nghien-cuu-khoa-hoc.pdf'
         },
         {
           id: 'doc-3',
           title: 'Kỹ năng Tra cứu Học liệu Số',
-          meta: 'Thư viện số • 38 trang • PDF',
+          meta: 'Thư viện số • PDF',
           summary:
             'Nội dung chính: Hướng dẫn tìm kiếm nâng cao theo từ khóa, tác giả, ISBN và quản lý danh mục tài liệu tham khảo.',
-          pdfUrl: samplePdf
+          pdfUrl: 'tai-lieu/tra-cuu-hoc-lieu-so.pdf'
         }
       ];
 

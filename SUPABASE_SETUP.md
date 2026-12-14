@@ -41,6 +41,8 @@ Migration này đưa thẻ thư viện lên Supabase để mọi trình duyệt,
 
 Tiếp theo chạy `supabase/migrations/202612140002_demo_otp.sql`: tài khoản demo (email `@school.edu.vn`, `@student.school.edu.vn`) không nhận được email, nên mã kích hoạt và mã quên mật khẩu được hiện ngay trên màn hình kèm dòng cảnh báo "chế độ demo". Tài khoản email thật vẫn nhận mã qua email như bình thường. Danh sách tên miền demo nằm ở `private.demo_email_domains` và `demoEmailDomains` trong `js/supabase-config.js`, hai nơi phải giống nhau.
 
+Chạy thêm `supabase/migrations/202612140003_activity_log_list.sql` để trang Nhật ký thao tác (`nhat-ky.html`) đọc được nhật ký kèm tên người thực hiện.
+
 Cuối cùng chạy `supabase/seed/demo_accounts.sql` để tạo sẵn 6 tài khoản demo (bạn đọc, thủ thư, quản trị viên). Chạy lại file này bất cứ lúc nào để đưa các tài khoản demo về trạng thái ban đầu (ví dụ tài khoản `d.vt` quay lại "Chờ kích hoạt").
 
 Để có tài khoản thủ thư, đăng ký như bạn đọc rồi đổi role trong SQL Editor:
