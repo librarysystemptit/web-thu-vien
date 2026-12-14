@@ -319,6 +319,16 @@
       if (!String(reason || "").trim()) return Promise.resolve(result(false, "Vui lòng nhập lý do từ chối.", null));
       return deskAction("renewal_decide", { p_id: id, p_approve: false, p_reason: reason }, "Đã từ chối đơn gia hạn " + id + ".");
     },
+    /* Mượn tại quầy, nhận sách trả, báo cáo tháng (migration 202612140007) */
+    counterLookup: function (code) { return deskAction("counter_lookup", { p_code: code }, ""); },
+    counterBorrow: function (code, barcodes) {
+      return deskAction("counter_borrow", { p_code: code, p_barcodes: barcodes }, function (d) {
+        return d.ok ? "Đã cho mượn " + d.ok + " cuốn. Hạn trả " + Store.fmtDate(d.dueDate) + "." : "Không cuốn nào mượn được.";
+      });
+    },
+    returnLookup: function (barcode) { return deskAction("return_lookup", { p_barcode: barcode }, ""); },
+    returnBooks: function (items) { return deskAction("loan_return", { p_items: items }, "Đã nhận sách trả."); },
+    reportMonth: function (month) { return deskAction("report_month", { p_month: month }, ""); },
     /* Quản lý sách */
     createTitle: function (f) {
       return deskAction("title_create", {
@@ -326,6 +336,12 @@
         p_category: f.category, p_price: Number(f.price) || 0, p_summary: f.summary, p_digital_url: f.digitalUrl || "",
         p_copies: Number(f.copies) || 0, p_shelf: f.shelf
       }, function (d) { return "Đã thêm đầu sách " + d.id + "."; });
+    },
+    updateTitle: function (id, f) {
+      return deskAction("title_update", {
+        p_id: id, p_title: f.title, p_authors: f.authors, p_publisher: f.publisher, p_year: Number(f.year) || null,
+        p_isbn: f.isbn, p_category: f.category, p_price: Number(f.price) || 0, p_summary: f.summary, p_digital_url: f.digitalUrl || ""
+      }, "Đã lưu thông tin đầu sách " + id + ".");
     },
     addCopies: function (titleId, count, shelf) {
       return deskAction("copy_add", { p_title_id: titleId, p_count: Number(count) || 0, p_shelf: shelf },

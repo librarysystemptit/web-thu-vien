@@ -133,11 +133,11 @@
             <label class="qls-label" for="qls-price">Giá bìa (VNĐ)</label>
             <input class="qls-input" id="qls-price" type="number" min="0" step="1000" value="85000" required>
           </div>
-          <div>
+          <div data-new-only>
             <label class="qls-label" for="qls-copies">Số bản sách</label>
             <input class="qls-input" id="qls-copies" type="number" min="0" max="50" value="1" required>
           </div>
-          <div>
+          <div data-new-only>
             <label class="qls-label" for="qls-shelf">Vị trí kệ</label>
             <input class="qls-input" id="qls-shelf" type="text" maxlength="20" placeholder="Ví dụ: A2-04">
           </div>
@@ -152,6 +152,7 @@
           <p class="qls-error qls-full" id="qls-form-error" role="alert"></p>
           <div class="qls-full">
             <button class="qls-btn" type="submit" id="qls-submit">Thêm đầu sách &amp; sinh mã vạch bản sách</button>
+            <button class="qls-btn qls-btn--ghost" type="button" id="qls-cancel-edit" hidden>Hủy sửa</button>
           </div>
         </form>
       </section>

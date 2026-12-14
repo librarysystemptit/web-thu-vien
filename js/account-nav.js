@@ -28,6 +28,8 @@
     shelf: '<path d="M4 4v16M9 4v16M14 6l4 14"/>',
     news: '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 8h10M7 12h10M7 16h6"/>',
     log: '<path d="M12 8v4l3 2"/><circle cx="12" cy="12" r="9"/>',
+    back: '<path d="M9 14 4 9l5-5"/><path d="M4 9h11a5 5 0 0 1 0 10h-3"/>',
+    chart: '<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',
     save: '<path d="M5 3h11l3 3v15H5Z"/><path d="M8 3v5h7V3M8 21v-7h8v7"/>',
     out: '<path d="M15 4h4v16h-4"/><path d="M10 17l5-5-5-5M15 12H3"/>'
   };
@@ -44,10 +46,13 @@
       var work = [
         ["thu-thu.html", "home", "Trang thủ thư"],
         ["quan-ly-the.html", "card", "Quản lý thẻ"],
-        ["duyet-muon.html", "swap", "Mượn và gia hạn"],
+        ["duyet-muon.html", "swap", "Duyệt mượn, gia hạn"],
+        ["muon-tai-quay.html", "book", "Mượn tại quầy"],
+        ["tra-sach.html", "back", "Nhận sách trả"],
         ["quan-ly-sach.html", "shelf", "Quản lý sách"],
         ["quan-ly-vi-pham.html", "alert", "Vi phạm và tiền phạt"],
         ["dang-thong-bao.html", "news", "Đăng thông báo"],
+        ["bao-cao-thang.html", "chart", "Báo cáo tháng"],
         ["nhat-ky.html", "log", "Nhật ký thao tác"]
       ];
       if (role === "admin") work.push(["sao-luu.html", "save", "Sao lưu dữ liệu"]);
