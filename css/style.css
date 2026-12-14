@@ -2291,12 +2291,5 @@ form.is-sent .form-fields { display: none; }
   .acc-btn { padding: .2rem; }
 }
 
-/* Ô tìm sách ở trang chủ */
-.hero-search { display: flex; gap: .5rem; max-width: 520px; margin: 1.4rem 0 1.2rem; padding: .35rem; background: #fffdf6; border-radius: 999px; box-shadow: 0 12px 30px -18px rgba(0, 0, 0, .55); }
-.hero-search input { flex: 1; min-width: 0; border: 0; background: transparent; padding: .55rem 1rem; font: inherit; color: var(--ink); }
-.hero-search input:focus { outline: none; }
-.hero-search:focus-within { box-shadow: 0 0 0 3px #f3d98b; }
-.hero-search button { border: 0; border-radius: 999px; padding: .55rem 1.2rem; background: var(--primary); color: #fff; font-weight: 700; }
-.hero-search button:hover { background: var(--primary-2); }
 .shelf-price.is-out { color: #a5631c; }
 .footer-hours th, .footer-hours td { white-space: nowrap; }
