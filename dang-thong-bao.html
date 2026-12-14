@@ -96,16 +96,17 @@
   <main id="main" class="dtb-page">
     <div class="container">
       <section class="dtb-hero" aria-labelledby="dtb-title">
-        <span class="dtb-eyebrow">Nghiệp vụ Thủ thư (Bản mô phỏng)</span>
+        <span class="dtb-eyebrow">Nghiệp vụ thủ thư</span>
         <h1 id="dtb-title" class="dtb-title">Đăng &amp; Quản lý thông báo</h1>
         <p class="dtb-lead">
-          Thủ thư có thể soạn, đăng, sửa hoặc xóa tin. Tin mới sẽ tự động hiển thị trên trang chủ và trang tin tức (lưu trên trình duyệt).
+          Thủ thư soạn, đăng, sửa hoặc xóa tin. Tin lưu trên hệ thống và hiện ngay ở trang Tin tức cho mọi bạn đọc.
         </p>
       </section>
 
       <div class="dtb-grid">
         <section class="dtb-card" aria-labelledby="dtb-form-title">
           <h2 id="dtb-form-title" class="dtb-card-title">Soạn thông báo</h2>
+          <p id="dtb-msg" class="dtb-msg" role="status" hidden></p>
           <form id="dtb-form">
             <input type="hidden" id="dtb-edit-id">
             <div class="dtb-form-group">
@@ -215,16 +216,12 @@
   <script src="js/account-nav.js"></script>
   <script src="js/page-gate.js"></script>
   <script>PageGate.require(["thuthu", "admin"], "thủ thư và quản trị viên");</script>
+  <script src="js/services.js"></script>
   <script>
+    /* Đăng và quản lý tin (Supabase: announcement_list / announcement_save / announcement_delete) */
     (function () {
-      var STORAGE_KEY = 'tvs_news_posts';
-      var LABELS = {
-        'thong-bao': 'Thông báo',
-        'sach-moi': 'Sách mới',
-        'su-kien': 'Sự kiện',
-        'bao-tri': 'Bảo trì'
-      };
-
+      var LABELS = { 'thong-bao': 'Thông báo', 'sach-moi': 'Sách mới', 'su-kien': 'Sự kiện', 'bao-tri': 'Bảo trì' };
+      var LS = window.LibraryServices;
       var form = document.getElementById('dtb-form');
       var editIdEl = document.getElementById('dtb-edit-id');
       var titleEl = document.getElementById('dtb-input-title');
@@ -233,22 +230,10 @@
       var submitBtn = document.getElementById('dtb-submit-btn');
       var cancelBtn = document.getElementById('dtb-cancel-btn');
       var listEl = document.getElementById('dtb-list');
+      var msgEl = document.getElementById('dtb-msg');
+      var armed = null;
 
-      function loadPosts() {
-        try {
-          var raw = localStorage.getItem(STORAGE_KEY);
-          return raw ? JSON.parse(raw) : [];
-        } catch (e) {
-          return [];
-        }
-      }
-
-      function savePosts(posts) {
-        try {
-          localStorage.setItem(STORAGE_KEY, JSON.stringify(posts));
-        } catch (e) {}
-      }
-
+      function say(ok, text) { msgEl.textContent = text; msgEl.className = 'dtb-msg ' + (ok ? 'dtb-msg--ok' : 'dtb-msg--error'); msgEl.hidden = !text; }
       function resetForm() {
         editIdEl.value = '';
         form.reset();
@@ -256,33 +241,28 @@
         cancelBtn.hidden = true;
       }
 
-      function render() {
-        var posts = loadPosts();
+      async function render() {
+        var res = await LS.listAnnouncements();
         listEl.innerHTML = '';
-        if (!posts.length) {
-          listEl.innerHTML = '<p class="m-0 text-muted">Chưa có tin mới nào được đăng.</p>';
-          return;
-        }
+        if (!res.ok) { listEl.innerHTML = '<p class="m-0 text-danger"></p>'; listEl.firstChild.textContent = res.msg; return; }
+        var posts = res.data || [];
+        if (!posts.length) { listEl.innerHTML = '<p class="m-0 text-muted">Chưa có tin nào được đăng.</p>'; return; }
         posts.forEach(function (post) {
           var item = document.createElement('article');
           item.className = 'dtb-item';
           item.innerHTML =
-            '<div class="dtb-item-meta">' +
-            '<span class="dtb-badge"></span>' +
-            '<span></span>' +
-            '</div>' +
-            '<h3 class="dtb-item-title"></h3>' +
-            '<p class="dtb-item-desc"></p>' +
+            '<div class="dtb-item-meta"><span class="dtb-badge"></span><span></span></div>' +
+            '<h3 class="dtb-item-title"></h3><p class="dtb-item-desc"></p>' +
             '<div class="dtb-item-actions">' +
             '<button type="button" class="dtb-btn dtb-btn--secondary" data-edit>Sửa</button>' +
-            '<button type="button" class="dtb-btn dtb-btn--danger" data-del>Xóa</button>' +
-            '</div>';
-
+            '<button type="button" class="dtb-btn dtb-btn--danger" data-del></button></div>';
           item.querySelector('.dtb-badge').textContent = LABELS[post.category] || 'Thông báo';
-          item.querySelector('.dtb-item-meta span:last-child').textContent = post.date;
+          item.querySelector('.dtb-item-meta span:last-child').textContent =
+            window.Store.fmtDate(post.createdAt) + (post.author ? ' · ' + post.author : '');
           item.querySelector('.dtb-item-title').textContent = post.title;
           item.querySelector('.dtb-item-desc').textContent = post.content;
-
+          var del = item.querySelector('[data-del]');
+          del.textContent = armed === post.id ? 'Bấm lần nữa để xóa' : 'Xóa';
           item.querySelector('[data-edit]').addEventListener('click', function () {
             editIdEl.value = post.id;
             titleEl.value = post.title;
@@ -290,53 +270,37 @@
             contentEl.value = post.content;
             submitBtn.textContent = 'Lưu thay đổi';
             cancelBtn.hidden = false;
+            titleEl.focus();
           });
-
-          item.querySelector('[data-del]').addEventListener('click', function () {
-            var next = loadPosts().filter(function (p) { return p.id !== post.id; });
-            savePosts(next);
-            if (editIdEl.value === post.id) resetForm();
+          del.addEventListener('click', async function () {
+            if (armed !== post.id) { armed = post.id; render(); return; }
+            armed = null;
+            var r = await LS.deleteAnnouncement(post.id);
+            say(r.ok, r.msg);
+            if (String(editIdEl.value) === String(post.id)) resetForm();
             render();
           });
-
           listEl.appendChild(item);
         });
       }
 
-      form.addEventListener('submit', function (event) {
+      form.addEventListener('submit', async function (event) {
         event.preventDefault();
-        var posts = loadPosts();
-        var id = editIdEl.value;
-        var today = new Date().toISOString().slice(0, 10);
-
-        if (id) {
-          posts = posts.map(function (p) {
-            if (p.id !== id) return p;
-            return {
-              id: p.id,
-              title: titleEl.value.trim(),
-              category: typeEl.value,
-              content: contentEl.value.trim(),
-              date: p.date
-            };
-          });
-        } else {
-          posts.unshift({
-            id: 'post-' + Date.now(),
-            title: titleEl.value.trim(),
-            category: typeEl.value,
-            content: contentEl.value.trim(),
-            date: today
-          });
-        }
-
-        savePosts(posts);
-        resetForm();
-        render();
+        if (!titleEl.value.trim() || !contentEl.value.trim()) { say(false, 'Vui lòng nhập tiêu đề và nội dung.'); return; }
+        submitBtn.disabled = true;
+        var r = await LS.saveAnnouncement({
+          id: editIdEl.value ? Number(editIdEl.value) : null,
+          title: titleEl.value.trim(), category: typeEl.value, content: contentEl.value.trim()
+        });
+        submitBtn.disabled = false;
+        say(r.ok, r.ok ? r.msg + ' Tin đã hiện ở trang Tin tức.' : r.msg);
+        if (r.ok) { resetForm(); render(); }
       });
-
       cancelBtn.addEventListener('click', resetForm);
-      render();
+      window.Auth.ready.then(function () {
+        var u = window.Auth.current();
+        if (u && (u.role === 'thuthu' || u.role === 'admin')) render();
+      });
     })();
   </script>
 </body>

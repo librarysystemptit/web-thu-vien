@@ -340,9 +340,11 @@
     apply();
   }
 
+  // Danh mục sách tải từ Supabase trước khi vẽ trang
+  function start() { window.LibraryServices.loadCatalog().then(init); }
   if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", init);
+    document.addEventListener("DOMContentLoaded", start);
   } else {
-    init();
+    start();
   }
 })();

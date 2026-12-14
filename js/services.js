@@ -1,4 +1,6 @@
-/* Nghiệp vụ tra cứu sách; xác thực tài khoản nằm trong js/services/tai-khoan.js. */
+/* Nghiệp vụ tra cứu sách, mượn sách, gia hạn (dữ liệu trên Supabase, migration 202612140006).
+   Xác thực tài khoản nằm trong js/services/tai-khoan.js. Mọi quy tắc mượn và gia hạn chạy trong hàm RPC
+   ở Supabase; file này chỉ gọi RPC và đổi kết quả sang dạng các trang đang dùng. */
 (function () {
   "use strict";
   var Store = window.Store;
@@ -7,6 +9,63 @@
   function result(ok, msg, data) {
     return { ok: !!ok, msg: msg, data: data == null ? null : data };
   }
+  /* ---------- Danh mục sách (đọc công khai, lưu tạm trong bộ nhớ trang) ---------- */
+  var catalog = null;        // { titles: [...], copies: [...] }
+  var catalogSource = "";    // "supabase" hoặc "mau" (dùng dữ liệu mẫu khi chưa kết nối được)
+  var catalogPromise = null;
+
+  function catalogDb() {
+    return catalog || { titles: [], copies: [] };
+  }
+
+  function fromRemote(list) {
+    var titles = [];
+    var copies = [];
+    (list || []).forEach(function (t) {
+      titles.push({
+        id: t.id, title: t.title, authors: t.authors || [], publisher: t.publisher || "", year: t.year,
+        isbn: t.isbn || "", category: t.category || "", price: t.price || 0, summary: t.summary || "",
+        cover: t.cover || null, digitalUrl: t.digitalUrl || null
+      });
+      (t.copies || []).forEach(function (c) {
+        copies.push({ barcode: c.barcode, titleId: t.id, status: c.status, shelf: c.shelf || "" });
+      });
+    });
+    return { titles: titles, copies: copies };
+  }
+
+  /* Tải danh mục từ Supabase; force = true để tải lại sau khi mượn hoặc sửa sách */
+  function loadCatalog(force) {
+    if (catalog && !force) return Promise.resolve(catalog);
+    if (catalogPromise && !force) return catalogPromise;
+    catalogPromise = (async function () {
+      try {
+        if (!window.Supabase || !window.Supabase.isConfigured()) throw new Error("Chưa cấu hình Supabase");
+        catalog = fromRemote(await window.Supabase.rpcPublic("catalog_list"));
+        catalogSource = "supabase";
+      } catch (error) {
+        console.warn("Không tải được danh mục sách từ Supabase, dùng dữ liệu mẫu:", error);
+        catalog = { titles: (window.SEED.titles || []).slice(), copies: (window.SEED.copies || []).slice() };
+        catalogSource = "mau";
+      }
+      return catalog;
+    })();
+    return catalogPromise;
+  }
+
+  async function call(name, args) {
+    try { return { ok: true, data: await window.Supabase.rpc(name, args) }; }
+    catch (error) {
+      var message = String(error && error.message || "");
+      if (/does not exist|schema cache|loan_|renewal_|catalog_/i.test(message) && /function|schema/i.test(message)) {
+        message = "Supabase chưa có phần mượn sách. Hãy chạy file supabase/migrations/202612140006_library_catalog_loans.sql trong SQL Editor.";
+      } else if (/fetch|network/i.test(message)) {
+        message = "Không kết nối được Supabase. Vui lòng kiểm tra mạng.";
+      }
+      return { ok: false, msg: message || "Có lỗi khi xử lý. Vui lòng thử lại." };
+    }
+  }
+
   function normalizeText(value) {
     return String(value == null ? "" : value)
       .normalize("NFD")
@@ -18,7 +77,7 @@
   }
 
   function searchBooks(query, filters, page) {
-    var db = Store.load();
+    var db = catalogDb();
     var q = normalizeText(query);
     var options = filters || {};
     var category = options.category || options.genre || "";
@@ -73,7 +132,7 @@
   }
 
   function getTitleDetail(titleId) {
-    var db = Store.load();
+    var db = catalogDb();
     var title = db.titles.find(function (item) { return item.id === titleId; });
     if (!title) return result(false, "Không tìm thấy đầu sách.", null);
     var copies = db.copies.filter(function (copy) { return copy.titleId === title.id; })
@@ -96,577 +155,199 @@
     });
   }
 
-  /* ---------- Tự duyệt mượn và gia hạn (docs/quy-tac.md mục 4 và 6) ----------
-     Hệ thống tự kiểm tra mọi điều kiện. Đạt thì tự duyệt; có điều kiện chưa đạt thì báo cho bạn đọc
-     và chuyển yêu cầu cho thủ thư xem xét (trang duyet-muon.html). */
-  var HOUR = 60 * 60 * 1000;
-  var DAY = 24 * HOUR;
-
-  function isStaff(user) {
-    return !!user && (user.role === CONST.ROLE.LIBRARIAN || user.role === CONST.ROLE.ADMIN);
+  /* ---------- Mượn sách và gia hạn (docs/quy-tac.md mục 4 và 6) ----------
+     Đạt điều kiện thì hệ thống tự duyệt; chưa đạt thì báo lý do và chuyển thủ thư (duyet-muon.html). */
+  var DAY = 24 * 60 * 60 * 1000;
+  function holdText(iso) {
+    var d = new Date(iso);
+    return Store.fmtDate(iso) + " " + String(d.getHours()).padStart(2, "0") + ":" + String(d.getMinutes()).padStart(2, "0");
   }
-  function endOfDay(date) {
-    var d = new Date(date.getTime());
-    d.setHours(23, 59, 0, 0);
-    return d;
-  }
-
-  /* Hủy yêu cầu quá hạn giữ sách 48 giờ, trả bản sách về Có sẵn */
-  function sweepHolds(db) {
-    var now = Date.now();
-    var changed = false;
-    (db.loans || []).forEach(function (loan) {
-      if ((loan.status === CONST.LOAN_STATUS.PENDING || loan.status === CONST.LOAN_STATUS.APPROVED) &&
-          loan.holdUntil && new Date(loan.holdUntil).getTime() < now) {
-        loan.status = CONST.LOAN_STATUS.CANCELLED;
-        loan.cancelReason = "Quá " + db.settings.holdHours + " giờ không nhận sách";
-        var copy = (db.copies || []).find(function (c) { return c.barcode === loan.barcode; });
-        if (copy && copy.status === CONST.COPY_STATUS.HELD) copy.status = CONST.COPY_STATUS.AVAILABLE;
-        changed = true;
-      }
-    });
-    if (changed) Store.save(db);
-    return db;
-  }
-
-  /* Khoản phạt lấy từ Supabase (js/services/vi-pham.js); chưa tải được thì coi như không có */
-  async function fineState() {
-    if (!window.ViPham) return { unpaid: 0 };
-    var res = await window.ViPham.my();
-    return res.ok && res.data ? { unpaid: Number(res.data.unpaidTotal) || 0 } : { unpaid: 0 };
-  }
-
-  function cardReason(card) {
-    if (card && card.status === CONST.CARD_STATUS.LOCKED) {
-      return "Thẻ đang bị khóa quyền mượn" + (card.lockReason ? " (" + card.lockReason + ")" : "");
-    }
-    return "";
-  }
-
-  /* Điều kiện chặn hẳn (không tạo yêu cầu) khi thẻ chưa dùng được */
-  function cardBlock(card) {
-    if (!card) return "Bạn chưa có thẻ thư viện. Hãy đăng ký thẻ trước khi mượn sách.";
-    var s = CONST.CARD_STATUS;
-    if (card.status === s.REVIEW) return "Thẻ thư viện đang chờ duyệt.";
-    if (card.status === s.PAYMENT || card.status === s.PICKUP) return "Thẻ thư viện đang chờ thanh toán phí. Hãy thanh toán để kích hoạt thẻ.";
-    if (card.status === s.EXPIRED || (card.expiresAt && new Date(card.expiresAt) < new Date())) return "Thẻ thư viện đã hết hạn.";
-    if (card.status !== s.ACTIVE && card.status !== s.LOCKED) return "Thẻ thư viện chưa hoạt động.";
-    return "";
+  function readerOnly() {
+    var user = window.Auth && window.Auth.current();
+    if (!user) return result(false, "Vui lòng đăng nhập để tiếp tục.", { needLogin: true });
+    if (user.role !== CONST.ROLE.READER) return result(false, "Chỉ bạn đọc mới thực hiện được thao tác này.", null);
+    return null;
   }
 
   async function requestBorrow(titleId) {
-    var user = window.Auth && window.Auth.current();
-    if (!user) {
-      return result(false, "Vui lòng đăng nhập để yêu cầu mượn sách.", { needLogin: true });
+    var denied = readerOnly();
+    if (denied) return denied;
+    var res = await call("loan_request", { p_title_id: titleId });
+    if (!res.ok) return result(false, res.msg, null);
+    await loadCatalog(true);
+    var loan = res.data.loan;
+    if (res.data.autoApproved) {
+      return result(true, "Hệ thống đã kiểm tra và tự duyệt yêu cầu. Hãy đến quầy nhận sách trước " + holdText(loan.holdUntil) +
+        " (mang thẻ hoặc mã QR).", { loanId: loan.id, barcode: loan.barcode, holdUntil: loan.holdUntil, autoApproved: true });
     }
-    if (user.role !== CONST.ROLE.READER) {
-      return result(false, "Chỉ bạn đọc mới có thể gửi yêu cầu mượn.", null);
-    }
-
-    var db = sweepHolds(Store.load());
-    var title = db.titles.find(function (item) { return item.id === titleId; });
-    var availableCopy = db.copies.find(function (copy) {
-      return copy.titleId === titleId && copy.status === CONST.COPY_STATUS.AVAILABLE;
-    });
-    if (!title || !availableCopy) {
-      return result(false, "Hiện không còn bản sách có thể mượn.", null);
-    }
-
-    // Thẻ thật lấy từ Supabase (Auth gắn vào user.card)
-    var card = user.card !== undefined ? user.card : null;
-    var blocked = cardBlock(card);
-    if (blocked) return result(false, blocked, null);
-
-    var loanStatus = CONST.LOAN_STATUS;
-    var mine = db.loans.filter(function (loan) { return loan.userId === user.id; });
-    var sameTitle = mine.some(function (loan) {
-      if ([loanStatus.PENDING, loanStatus.APPROVED, loanStatus.BORROWING].indexOf(loan.status) === -1) return false;
-      var c = db.copies.find(function (x) { return x.barcode === loan.barcode; });
-      return c && c.titleId === titleId;
-    });
-    if (sameTitle) return result(false, "Bạn đang mượn hoặc đã có yêu cầu với đầu sách này.", null);
-
-    // Các điều kiện tự kiểm tra; chưa đạt thì chuyển thủ thư
-    var reasons = [];
-    var lock = cardReason(card);
-    if (lock) reasons.push(lock);
-    var fines = await fineState();
-    if (fines.unpaid > 0) reasons.push("Còn " + Store.fmtMoney(fines.unpaid) + " tiền phạt chưa nộp");
-    if (mine.some(function (loan) { return Store.isOverdue(loan); })) reasons.push("Đang có sách quá hạn chưa trả");
-    var activeCount = mine.filter(function (loan) {
-      return [loanStatus.PENDING, loanStatus.APPROVED, loanStatus.BORROWING].indexOf(loan.status) !== -1;
-    }).length;
-    var maxBooks = Number(db.settings.maxBooks);
-    if (activeCount >= maxBooks) reasons.push("Đã mượn hoặc yêu cầu đủ " + maxBooks + " cuốn");
-
-    var now = new Date();
-    var holdUntil = new Date(now.getTime() + Number(db.settings.holdHours) * HOUR).toISOString();
-    var auto = reasons.length === 0;
-    availableCopy.status = CONST.COPY_STATUS.HELD;
-    var loan = {
-      id: Store.nextId(db.loans, "L", 3),
-      userId: user.id,
-      userName: user.name,
-      userEmail: user.email,
-      cardId: card ? card.id : "",
-      barcode: availableCopy.barcode,
-      status: auto ? loanStatus.APPROVED : loanStatus.PENDING,
-      source: "online",
-      requestedAt: now.toISOString(),
-      approvedAt: auto ? now.toISOString() : null,
-      autoApproved: auto,
-      reviewReasons: reasons,
-      holdUntil: holdUntil,
-      renewals: 0
-    };
-    db.loans.push(loan);
-    Store.save(db);
-
-    var hold = new Date(holdUntil);
-    var holdText = Store.fmtDate(holdUntil) + " " + String(hold.getHours()).padStart(2, "0") + ":" +
-      String(hold.getMinutes()).padStart(2, "0");
-    if (auto) {
-      return result(true, "Hệ thống đã kiểm tra và tự duyệt yêu cầu. Hãy đến quầy nhận sách trước " + holdText +
-        " (mang thẻ hoặc mã QR).", { loanId: loan.id, barcode: loan.barcode, holdUntil: holdUntil, autoApproved: true });
-    }
-    return result(true, "Chưa tự duyệt được vì: " + reasons.join("; ") +
-      ". Yêu cầu đã được chuyển cho thủ thư xem xét, bản sách được giữ đến " + holdText + ".",
-      { loanId: loan.id, barcode: loan.barcode, holdUntil: holdUntil, autoApproved: false, flagged: true, reasons: reasons });
+    return result(true, "Chưa tự duyệt được vì: " + (res.data.reasons || []).join("; ") +
+      ". Yêu cầu đã được chuyển cho thủ thư xem xét, bản sách được giữ đến " + holdText(loan.holdUntil) + ".",
+      { loanId: loan.id, barcode: loan.barcode, holdUntil: loan.holdUntil, autoApproved: false, flagged: true, reasons: res.data.reasons });
   }
 
-  function getMyLoans() {
-    var user = window.Auth && window.Auth.current();
-    if (!user || user.role !== CONST.ROLE.READER) {
-      return result(false, "Vui lòng đăng nhập bằng tài khoản bạn đọc.", { needLogin: true });
-    }
-
-    var db = sweepHolds(Store.load());
-    var now = new Date();
-    var hourMs = 60 * 60 * 1000;
-    var dayMs = 24 * hourMs;
-    function loanDetails(loan) {
-      var copy = db.copies.find(function (item) { return item.barcode === loan.barcode; });
-      var title = copy && db.titles.find(function (item) { return item.id === copy.titleId; });
-      return {
-        titleId: copy ? copy.titleId : "",
-        title: title ? title.title : "",
-        authors: title && Array.isArray(title.authors) ? title.authors.slice() : [],
-        barcode: loan.barcode || "",
-        shelf: copy ? copy.shelf || "" : "",
-        loanId: loan.id,
-        status: loan.status
-      };
-    }
-    function dueDayEnd(value) {
-      if (!value) return null;
-      var date = new Date(value);
-      if (isNaN(date.getTime())) return null;
-      date.setHours(23, 59, 0, 0);
-      return date;
-    }
-    function overdueDays(dueDate, returnedAt) {
-      var deadline = dueDayEnd(dueDate);
-      var returned = returnedAt ? new Date(returnedAt) : null;
-      if (!deadline || !returned || isNaN(returned.getTime()) || returned <= deadline) return 0;
-      return Math.ceil((returned.getTime() - deadline.getTime()) / dayMs);
-    }
-
-    var loans = (db.loans || []).filter(function (loan) { return loan.userId === user.id; });
-    var borrowing = loans.filter(function (loan) {
-      return loan.status === CONST.LOAN_STATUS.BORROWING;
-    }).map(function (loan) {
-      var details = loanDetails(loan);
-      var deadline = dueDayEnd(loan.dueDate);
-      var overdue = Store.isOverdue(loan);
-      var renewals = Number(loan.renewals) || 0;
-      var hasPendingRenewal = (db.renewals || []).some(function (renewal) {
-        return renewal.loanId === loan.id && renewal.status === CONST.LOAN_STATUS.PENDING;
-      });
-      details.borrowDate = loan.borrowDate || "";
-      details.dueDate = loan.dueDate || "";
-      details.renewals = renewals;
-      details.overdue = overdue;
-      if (overdue) {
-        details.overdueDays = deadline
-          ? Math.max(1, Math.ceil((now.getTime() - deadline.getTime()) / dayMs))
-          : 0;
-      } else {
-        details.daysLeft = deadline
-          ? Math.max(0, Math.ceil((deadline.getTime() - now.getTime()) / dayMs))
-          : 0;
-      }
-      details.canRenewCount = renewals < Number(db.settings.maxRenewals);
-      details.hasPendingRenewal = hasPendingRenewal;
-      var lastRenewal = (db.renewals || []).filter(function (r) { return r.loanId === loan.id; }).pop();
-      details.renewalNote = !lastRenewal ? "" :
-        lastRenewal.status === CONST.LOAN_STATUS.PENDING ? "Đơn gia hạn đang chờ thủ thư duyệt (" + (lastRenewal.reviewReasons || []).join("; ") + ")" :
-        lastRenewal.status === CONST.LOAN_STATUS.REJECTED ? "Thủ thư từ chối gia hạn: " + (lastRenewal.rejectReason || "") :
-        (lastRenewal.autoApproved ? "Đã được hệ thống tự gia hạn" : "Thủ thư đã duyệt gia hạn") +
-          (lastRenewal.newDueDate ? " đến " + Store.fmtDate(lastRenewal.newDueDate) : "");
-      return details;
-    });
-    var weekAgo = now.getTime() - 7 * dayMs;
-    var pending = loans.filter(function (loan) {
-      return loan.status === CONST.LOAN_STATUS.PENDING || loan.status === CONST.LOAN_STATUS.APPROVED ||
-        (loan.status === CONST.LOAN_STATUS.REJECTED && new Date(loan.requestedAt || 0).getTime() > weekAgo);
-    }).map(function (loan) {
-      var details = loanDetails(loan);
-      var holdUntil = loan.holdUntil ? new Date(loan.holdUntil) : null;
-      var expired = !!holdUntil && !isNaN(holdUntil.getTime()) && holdUntil.getTime() < now.getTime();
-      var hoursLeft = null;
-      if (holdUntil && !isNaN(holdUntil.getTime())) {
-        var hourDifference = (holdUntil.getTime() - now.getTime()) / hourMs;
-        hoursLeft = hourDifference < 0
-          ? -Math.ceil(Math.abs(hourDifference))
-          : Math.ceil(hourDifference);
-      }
-      details.requestedAt = loan.requestedAt || "";
-      details.holdUntil = loan.holdUntil || "";
-      details.autoApproved = !!loan.autoApproved;
-      details.reasons = loan.reviewReasons || [];
-      details.rejectReason = loan.rejectReason || "";
-      details.hoursLeft = hoursLeft;
-      details.expired = expired;
-      return details;
-    });
-    var history = loans.filter(function (loan) {
-      return loan.status === CONST.LOAN_STATUS.RETURNED;
-    }).sort(function (a, b) {
-      return new Date(b.returnedAt || 0).getTime() - new Date(a.returnedAt || 0).getTime();
-    }).map(function (loan) {
-      var details = loanDetails(loan);
-      details.borrowDate = loan.borrowDate || "";
-      details.dueDate = loan.dueDate || "";
-      details.returnedAt = loan.returnedAt || "";
-      details.lateDays = overdueDays(loan.dueDate, loan.returnedAt);
-      return details;
-    });
-
-    return result(true, "Đã tải danh sách sách của bạn.", {
-      borrowing: borrowing, pending: pending, history: history
-    });
+  function dueDayEnd(value) {
+    if (!value) return null;
+    var date = new Date(value);
+    return isNaN(date.getTime()) ? null : date;
   }
 
-  function getMyViolations() {
-    var user = window.Auth && window.Auth.current();
-    if (!user || user.role !== CONST.ROLE.READER) {
-      return result(false, "Vui lòng đăng nhập bằng tài khoản bạn đọc.", { needLogin: true });
-    }
-
-    var db = Store.load();
+  async function getMyLoans() {
+    var denied = readerOnly();
+    if (denied) return denied;
+    var res = await call("loan_my");
+    if (!res.ok) return result(false, res.msg, null);
     var now = new Date();
-    var dayMs = 24 * 60 * 60 * 1000;
-    var strikeValidMonths = Number(db.settings.strikeValidMonths);
-    var maxStrikes = Number(db.settings.maxStrikes);
-
-    function addMonths(date, months) {
-      var adjusted = new Date(date.getTime());
-      var day = adjusted.getDate();
-      adjusted.setDate(1);
-      adjusted.setMonth(adjusted.getMonth() + months);
-      var lastDay = new Date(adjusted.getFullYear(), adjusted.getMonth() + 1, 0).getDate();
-      adjusted.setDate(Math.min(day, lastDay));
-      return adjusted;
+    var weekAgo = now.getTime() - 7 * DAY;
+    var renewals = res.data.renewals || [];
+    var maxRenewals = Number(res.data.maxRenewals) || 1;
+    function base(l) {
+      return { titleId: l.titleId, title: l.title, authors: l.authors || [], barcode: l.barcode, shelf: l.shelf || "",
+        loanId: l.id, status: l.status };
     }
-
-    var items = (db.violations || []).filter(function (violation) {
-      return violation.userId === user.id;
-    }).map(function (violation) {
-      var createdAt = violation.createdAt ? new Date(violation.createdAt) : null;
-      var validCreatedAt = createdAt && !isNaN(createdAt.getTime());
-      var expiresAt = validCreatedAt
-        ? addMonths(createdAt, strikeValidMonths).toISOString()
-        : null;
-      var counted = Number(violation.strike) === 1 && validCreatedAt &&
-        createdAt.getTime() <= now.getTime() &&
-        addMonths(createdAt, strikeValidMonths).getTime() >= now.getTime();
-      var payDueDate = violation.payDueDate || null;
-      var payDue = payDueDate ? new Date(payDueDate) : null;
-      var validPayDue = payDue && !isNaN(payDue.getTime());
-      var fineAmount = Number(violation.fineAmount) || 0;
-      var fineStatus = violation.fineStatus || "";
-
-      return {
-        id: violation.id,
-        type: violation.type || "",
-        createdAt: violation.createdAt || "",
-        strike: violation.strike,
-        counted: !!counted,
-        expiresAt: expiresAt,
-        fineAmount: fineAmount,
-        fineStatus: fineStatus,
-        payDueDate: payDueDate,
-        payOverdue: fineStatus === CONST.FINE_STATUS.UNPAID &&
-          !!validPayDue && payDue.getTime() < now.getTime(),
-        daysToPay: validPayDue
-          ? Math.max(0, Math.ceil((payDue.getTime() - now.getTime()) / dayMs))
-          : null
-      };
-    }).sort(function (a, b) {
-      var aTime = new Date(a.createdAt).getTime();
-      var bTime = new Date(b.createdAt).getTime();
-      return (isNaN(bTime) ? 0 : bTime) - (isNaN(aTime) ? 0 : aTime);
+    var loans = res.data.loans || [];
+    var borrowing = loans.filter(function (l) { return l.status === CONST.LOAN_STATUS.BORROWING; }).map(function (l) {
+      var d = base(l);
+      var deadline = dueDayEnd(l.dueDate);
+      d.borrowDate = l.borrowDate || "";
+      d.dueDate = l.dueDate || "";
+      d.renewals = l.renewals || 0;
+      d.overdue = !!l.overdue;
+      if (d.overdue) d.overdueDays = deadline ? Math.max(1, Math.ceil((now - deadline) / DAY)) : 0;
+      else d.daysLeft = deadline ? Math.max(0, Math.ceil((deadline - now) / DAY)) : 0;
+      var mine = renewals.filter(function (r) { return r.loanId === l.id; });
+      var last = mine[mine.length - 1];
+      d.hasPendingRenewal = mine.some(function (r) { return r.status === CONST.LOAN_STATUS.PENDING; });
+      d.canRenewCount = d.renewals < maxRenewals;
+      d.renewalNote = !last ? "" :
+        last.status === CONST.LOAN_STATUS.PENDING ? "Đơn gia hạn đang chờ thủ thư duyệt (" + (last.reasons || []).join("; ") + ")" :
+        last.status === CONST.LOAN_STATUS.REJECTED ? "Thủ thư từ chối gia hạn: " + (last.rejectReason || "") :
+        (last.autoApproved ? "Đã được hệ thống tự gia hạn" : "Thủ thư đã duyệt gia hạn") +
+          (last.newDueDate ? " đến " + Store.fmtDate(last.newDueDate) : "");
+      return d;
     });
-
-    var current = items.filter(function (item) { return item.counted; }).length;
-    var storedUser = (db.users || []).find(function (item) { return item.id === user.id; });
-    var borrowLocked = user.borrowLocked === true ||
-      (user.borrowLocked !== false && storedUser && storedUser.borrowLocked === true);
-    var unpaidTotal = items.reduce(function (total, item) {
-      return item.fineStatus === CONST.FINE_STATUS.UNPAID
-        ? total + item.fineAmount
-        : total;
-    }, 0);
-
-    return result(true, "Đã tải danh sách vi phạm của bạn.", {
-      strikes: {
-        current: current,
-        max: maxStrikes,
-        locked: current >= maxStrikes || !!borrowLocked
-      },
-      items: items,
-      unpaidTotal: unpaidTotal
+    var pending = loans.filter(function (l) {
+      return l.status === CONST.LOAN_STATUS.PENDING || l.status === CONST.LOAN_STATUS.APPROVED ||
+        (l.status === CONST.LOAN_STATUS.REJECTED && new Date(l.requestedAt).getTime() > weekAgo);
+    }).map(function (l) {
+      var d = base(l);
+      var hold = l.holdUntil ? new Date(l.holdUntil) : null;
+      d.requestedAt = l.requestedAt || "";
+      d.holdUntil = l.holdUntil || "";
+      d.expired = !!hold && hold < now;
+      d.hoursLeft = hold ? Math.ceil((hold - now) / 3600000) : null;
+      d.autoApproved = !!l.autoApproved;
+      d.reasons = l.reasons || [];
+      d.rejectReason = l.rejectReason || "";
+      return d;
     });
+    var history = loans.filter(function (l) { return l.status === CONST.LOAN_STATUS.RETURNED; }).map(function (l) {
+      var d = base(l);
+      d.borrowDate = l.borrowDate || "";
+      d.dueDate = l.dueDate || "";
+      d.returnedAt = l.returnedAt || "";
+      var due = dueDayEnd(l.dueDate), back = l.returnedAt ? new Date(l.returnedAt) : null;
+      d.lateDays = due && back && back > due ? Math.ceil((back - due) / DAY) : 0;
+      return d;
+    });
+    return result(true, "Đã tải danh sách sách của bạn.", { borrowing: borrowing, pending: pending, history: history });
   }
 
-  function cancelBorrowRequest(loanId) {
-    var user = window.Auth && window.Auth.current();
-    if (!user || user.role !== CONST.ROLE.READER) {
-      return result(false, "Vui lòng đăng nhập bằng tài khoản bạn đọc.", { needLogin: true });
-    }
-
-    var db = Store.load();
-    var loan = (db.loans || []).find(function (item) {
-      return item.id === loanId && item.userId === user.id;
-    });
-    if (!loan || (loan.status !== CONST.LOAN_STATUS.PENDING &&
-        loan.status !== CONST.LOAN_STATUS.APPROVED)) {
-      return result(false, "Không tìm thấy yêu cầu đang chờ của bạn hoặc yêu cầu không thể hủy.", null);
-    }
-
-    loan.status = CONST.LOAN_STATUS.CANCELLED;
-    var copy = (db.copies || []).find(function (item) { return item.barcode === loan.barcode; });
-    if (copy && copy.status === CONST.COPY_STATUS.HELD) {
-      copy.status = CONST.COPY_STATUS.AVAILABLE;
-    }
-    Store.save(db);
-    return result(true, "Đã hủy yêu cầu mượn sách.", { loanId: loan.id });
+  async function cancelBorrowRequest(loanId) {
+    var denied = readerOnly();
+    if (denied) return denied;
+    var res = await call("loan_cancel", { p_id: loanId });
+    if (!res.ok) return result(false, res.msg, null);
+    await loadCatalog(true);
+    return result(true, "Đã hủy yêu cầu mượn sách.", { loanId: loanId });
   }
 
   async function requestRenewal(loanId) {
-    var user = window.Auth && window.Auth.current();
-    if (!user || user.role !== CONST.ROLE.READER) {
-      return result(false, "Vui lòng đăng nhập bằng tài khoản bạn đọc.", { needLogin: true });
+    var denied = readerOnly();
+    if (denied) return denied;
+    var res = await call("renewal_request", { p_loan_id: loanId });
+    if (!res.ok) return result(false, res.msg, null);
+    if (res.data.autoApproved) {
+      return result(true, "Hệ thống đã tự duyệt gia hạn. Hạn trả mới: " + Store.fmtDate(res.data.dueDate) + ".",
+        { renewalId: res.data.renewal.id, autoApproved: true, dueDate: res.data.dueDate });
     }
-
-    var db = Store.load();
-    var loan = (db.loans || []).find(function (item) {
-      return item.id === loanId && item.userId === user.id &&
-        item.status === CONST.LOAN_STATUS.BORROWING;
-    });
-    if (!loan) {
-      return result(false, "Không tìm thấy phiếu mượn đang mượn của bạn.", null);
-    }
-    db.renewals = db.renewals || [];
-    var hasPendingRenewal = db.renewals.some(function (renewal) {
-      return renewal.loanId === loan.id && renewal.status === CONST.LOAN_STATUS.PENDING;
-    });
-    if (hasPendingRenewal) {
-      return result(false, "Phiếu mượn đã có đơn gia hạn đang chờ thủ thư duyệt.", null);
-    }
-
-    var reasons = [];
-    var lock = cardReason(user.card);
-    if (lock) reasons.push(lock);
-    if (Store.isOverdue(loan)) reasons.push("Sách đã quá hạn trả");
-    if ((Number(loan.renewals) || 0) >= Number(db.settings.maxRenewals)) {
-      reasons.push("Đã gia hạn đủ " + db.settings.maxRenewals + " lần");
-    }
-    var copy = (db.copies || []).find(function (item) { return item.barcode === loan.barcode; });
-    var hasReservation = (db.reservations || []).some(function (reservation) {
-      return copy && reservation.titleId === copy.titleId && reservation.status === "Đang chờ" &&
-        reservation.userId !== user.id;
-    });
-    if (hasReservation) reasons.push("Đầu sách đang có người đặt trước");
-    var fines = await fineState();
-    if (fines.unpaid > 0) reasons.push("Còn " + Store.fmtMoney(fines.unpaid) + " tiền phạt chưa nộp");
-
-    var now = new Date().toISOString();
-    var renewal = {
-      id: Store.nextId(db.renewals, "GH", 3),
-      loanId: loan.id,
-      userId: user.id,
-      userName: user.name,
-      userEmail: user.email,
-      requestedAt: now,
-      days: db.settings.renewDays,
-      oldDueDate: loan.dueDate,
-      reviewReasons: reasons,
-      autoApproved: reasons.length === 0,
-      status: reasons.length === 0 ? CONST.LOAN_STATUS.APPROVED : CONST.LOAN_STATUS.PENDING
-    };
-    if (renewal.autoApproved) {
-      applyRenewal(db, loan, renewal);
-      renewal.decidedAt = now;
-    }
-    db.renewals.push(renewal);
-    Store.save(db);
-    if (renewal.autoApproved) {
-      return result(true, "Hệ thống đã tự duyệt gia hạn. Hạn trả mới: " + Store.fmtDate(loan.dueDate) + ".",
-        { renewalId: renewal.id, autoApproved: true, dueDate: loan.dueDate });
-    }
-    return result(true, "Chưa tự gia hạn được vì: " + reasons.join("; ") +
-      ". Đơn gia hạn đã được chuyển cho thủ thư xem xét.", { renewalId: renewal.id, flagged: true, reasons: reasons });
+    return result(true, "Chưa tự gia hạn được vì: " + (res.data.reasons || []).join("; ") +
+      ". Đơn gia hạn đã được chuyển cho thủ thư xem xét.", { renewalId: res.data.renewal.id, flagged: true, reasons: res.data.reasons });
   }
 
-  function applyRenewal(db, loan, renewal) {
-    var due = new Date(loan.dueDate);
-    loan.dueDate = endOfDay(new Date(due.getTime() + Number(renewal.days || db.settings.renewDays) * DAY)).toISOString();
-    loan.renewals = (Number(loan.renewals) || 0) + 1;
-    renewal.newDueDate = loan.dueDate;
+  /* ---------- Bàn thủ thư ---------- */
+  async function getLoanDesk() {
+    var res = await call("loan_desk");
+    if (!res.ok) return result(false, res.msg, null);
+    return result(true, "", res.data);
   }
-
-  /* ---------- Bàn thủ thư: yêu cầu bị đánh dấu, giao sách ---------- */
-  function deskUser() {
-    var user = window.Auth && window.Auth.current();
-    return isStaff(user) ? user : null;
-  }
-  function readerName(db, userId, fallback) {
-    var u = (db.users || []).find(function (x) { return x.id === userId; });
-    return (u && u.name) || fallback || userId;
-  }
-  function loanView(db, loan) {
-    var copy = (db.copies || []).find(function (c) { return c.barcode === loan.barcode; });
-    var title = copy && db.titles.find(function (t) { return t.id === copy.titleId; });
-    return {
-      id: loan.id, status: loan.status, barcode: loan.barcode, shelf: copy ? copy.shelf || "" : "",
-      title: title ? title.title : "", userId: loan.userId,
-      userName: readerName(db, loan.userId, loan.userName), userEmail: loan.userEmail || "",
-      requestedAt: loan.requestedAt || "", holdUntil: loan.holdUntil || "", dueDate: loan.dueDate || "",
-      borrowDate: loan.borrowDate || "", renewals: Number(loan.renewals) || 0,
-      autoApproved: !!loan.autoApproved, reasons: loan.reviewReasons || [], source: loan.source || ""
-    };
-  }
-
-  function getLoanDesk() {
-    if (!deskUser()) return result(false, "Chỉ thủ thư mới xem được trang này.", null);
-    var db = sweepHolds(Store.load());
-    var S = CONST.LOAN_STATUS;
-    var loans = db.loans || [];
-    var renewals = (db.renewals || []).map(function (r) {
-      var loan = loans.find(function (l) { return l.id === r.loanId; });
-      var v = loan ? loanView(db, loan) : { title: "", barcode: "" };
-      return {
-        id: r.id, loanId: r.loanId, status: r.status, title: v.title, barcode: v.barcode,
-        userName: readerName(db, r.userId, r.userName), userEmail: r.userEmail || "",
-        requestedAt: r.requestedAt, dueDate: loan ? loan.dueDate : "", days: r.days,
-        reasons: r.reviewReasons || [], autoApproved: !!r.autoApproved, newDueDate: r.newDueDate || ""
-      };
-    });
-    var byNewest = function (a, b) { return String(b.requestedAt).localeCompare(String(a.requestedAt)); };
-    return result(true, "", {
-      flaggedLoans: loans.filter(function (l) { return l.status === S.PENDING; }).map(function (l) { return loanView(db, l); }).sort(byNewest),
-      waitingPickup: loans.filter(function (l) { return l.status === S.APPROVED; }).map(function (l) { return loanView(db, l); }).sort(byNewest),
-      flaggedRenewals: renewals.filter(function (r) { return r.status === S.PENDING; }).sort(byNewest),
-      autoLoans: loans.filter(function (l) { return l.autoApproved; }).length,
-      autoRenewals: renewals.filter(function (r) { return r.autoApproved; }).length,
-      recentAuto: loans.filter(function (l) { return l.autoApproved; }).map(function (l) { return loanView(db, l); })
-        .concat(renewals.filter(function (r) { return r.autoApproved; }).map(function (r) { r.kind = "renewal"; return r; }))
-        .sort(byNewest).slice(0, 8)
-    });
-  }
-
-  function findLoan(db, id, status) {
-    return (db.loans || []).find(function (l) { return l.id === id && l.status === status; });
-  }
-
-  function approveLoan(loanId) {
-    var staff = deskUser();
-    if (!staff) return result(false, "Chỉ thủ thư mới duyệt được yêu cầu.", null);
-    var db = sweepHolds(Store.load());
-    var loan = findLoan(db, loanId, CONST.LOAN_STATUS.PENDING);
-    if (!loan) return result(false, "Yêu cầu không còn ở trạng thái chờ duyệt.", null);
-    var now = new Date();
-    loan.status = CONST.LOAN_STATUS.APPROVED;
-    loan.approvedAt = now.toISOString();
-    loan.processedBy = staff.id;
-    loan.holdUntil = new Date(now.getTime() + Number(db.settings.holdHours) * HOUR).toISOString();
-    Store.save(db);
-    return result(true, "Đã duyệt yêu cầu " + loan.id + ". Bản sách được giữ " + db.settings.holdHours + " giờ để bạn đọc đến nhận.", null);
-  }
-
-  function rejectLoan(loanId, reason) {
-    var staff = deskUser();
-    if (!staff) return result(false, "Chỉ thủ thư mới từ chối được yêu cầu.", null);
-    var why = String(reason || "").trim();
-    if (!why) return result(false, "Vui lòng nhập lý do từ chối.", null);
-    var db = Store.load();
-    var loan = findLoan(db, loanId, CONST.LOAN_STATUS.PENDING);
-    if (!loan) return result(false, "Yêu cầu không còn ở trạng thái chờ duyệt.", null);
-    loan.status = CONST.LOAN_STATUS.REJECTED;
-    loan.rejectReason = why;
-    loan.processedBy = staff.id;
-    var copy = (db.copies || []).find(function (c) { return c.barcode === loan.barcode; });
-    if (copy && copy.status === CONST.COPY_STATUS.HELD) copy.status = CONST.COPY_STATUS.AVAILABLE;
-    Store.save(db);
-    return result(true, "Đã từ chối yêu cầu " + loan.id + ".", null);
-  }
-
-  /* Bạn đọc đến quầy nhận sách: Đã duyệt -> Đang mượn, hạn trả = hôm nay + 30 ngày (23:59) */
-  function handOverLoan(loanId) {
-    var staff = deskUser();
-    if (!staff) return result(false, "Chỉ thủ thư mới giao sách được.", null);
-    var db = sweepHolds(Store.load());
-    var loan = findLoan(db, loanId, CONST.LOAN_STATUS.APPROVED);
-    if (!loan) return result(false, "Yêu cầu không còn chờ nhận sách (có thể đã quá hạn giữ).", null);
-    var now = new Date();
-    loan.status = CONST.LOAN_STATUS.BORROWING;
-    loan.borrowDate = now.toISOString();
-    loan.dueDate = endOfDay(new Date(now.getTime() + Number(db.settings.loanDays) * DAY)).toISOString();
-    loan.handedBy = staff.id;
-    var copy = (db.copies || []).find(function (c) { return c.barcode === loan.barcode; });
-    if (copy) copy.status = CONST.COPY_STATUS.BORROWED;
-    Store.save(db);
-    return result(true, "Đã giao sách " + loan.barcode + ". Hạn trả " + Store.fmtDate(loan.dueDate) + ".", null);
-  }
-
-  function decideRenewal(renewalId, approve, reason) {
-    var staff = deskUser();
-    if (!staff) return result(false, "Chỉ thủ thư mới duyệt được gia hạn.", null);
-    var db = Store.load();
-    var renewal = (db.renewals || []).find(function (r) { return r.id === renewalId && r.status === CONST.LOAN_STATUS.PENDING; });
-    if (!renewal) return result(false, "Đơn gia hạn không còn chờ duyệt.", null);
-    var loan = (db.loans || []).find(function (l) { return l.id === renewal.loanId && l.status === CONST.LOAN_STATUS.BORROWING; });
-    renewal.decidedAt = new Date().toISOString();
-    renewal.processedBy = staff.id;
-    if (!approve || !loan) {
-      var why = String(reason || "").trim();
-      if (approve && !loan) why = "Phiếu mượn không còn ở trạng thái đang mượn";
-      if (!why) return result(false, "Vui lòng nhập lý do từ chối.", null);
-      renewal.status = CONST.LOAN_STATUS.REJECTED;
-      renewal.rejectReason = why;
-      Store.save(db);
-      return result(true, "Đã từ chối đơn gia hạn " + renewal.id + ".", null);
-    }
-    renewal.status = CONST.LOAN_STATUS.APPROVED;
-    applyRenewal(db, loan, renewal);
-    Store.save(db);
-    return result(true, "Đã duyệt gia hạn " + renewal.id + ". Hạn trả mới " + Store.fmtDate(loan.dueDate) + ".", null);
+  async function deskAction(name, args, okMsg) {
+    var res = await call(name, args);
+    if (!res.ok) return result(false, res.msg, null);
+    return result(true, typeof okMsg === "function" ? okMsg(res.data) : okMsg, res.data);
   }
 
   window.LibraryServices = {
+    loadCatalog: loadCatalog,
+    catalogSource: function () { return catalogSource; },
     searchBooks: searchBooks,
     getTitleDetail: getTitleDetail,
     requestBorrow: requestBorrow,
     getMyLoans: getMyLoans,
-    getMyViolations: getMyViolations,
     cancelBorrowRequest: cancelBorrowRequest,
     requestRenewal: requestRenewal,
     getLoanDesk: getLoanDesk,
-    approveLoan: approveLoan,
-    rejectLoan: rejectLoan,
-    handOverLoan: handOverLoan,
-    approveRenewal: function (id) { return decideRenewal(id, true); },
-    rejectRenewal: function (id, reason) { return decideRenewal(id, false, reason); }
+    approveLoan: function (id) {
+      return deskAction("loan_approve", { p_id: id }, "Đã duyệt yêu cầu " + id + ". Bản sách được giữ 48 giờ để bạn đọc đến nhận.");
+    },
+    rejectLoan: function (id, reason) {
+      if (!String(reason || "").trim()) return Promise.resolve(result(false, "Vui lòng nhập lý do từ chối.", null));
+      return deskAction("loan_reject", { p_id: id, p_reason: reason }, "Đã từ chối yêu cầu " + id + ".");
+    },
+    handOverLoan: function (id) {
+      return deskAction("loan_handover", { p_id: id }, function (l) {
+        return "Đã giao sách " + l.barcode + ". Hạn trả " + Store.fmtDate(l.dueDate) + ".";
+      });
+    },
+    approveRenewal: function (id) {
+      return deskAction("renewal_decide", { p_id: id, p_approve: true, p_reason: null }, function (r) {
+        return r.status === CONST.LOAN_STATUS.APPROVED
+          ? "Đã duyệt gia hạn " + id + ". Hạn trả mới " + Store.fmtDate(r.newDueDate) + "."
+          : "Không duyệt được: " + (r.rejectReason || "") + ".";
+      });
+    },
+    rejectRenewal: function (id, reason) {
+      if (!String(reason || "").trim()) return Promise.resolve(result(false, "Vui lòng nhập lý do từ chối.", null));
+      return deskAction("renewal_decide", { p_id: id, p_approve: false, p_reason: reason }, "Đã từ chối đơn gia hạn " + id + ".");
+    },
+    /* Quản lý sách */
+    createTitle: function (f) {
+      return deskAction("title_create", {
+        p_title: f.title, p_authors: f.authors, p_publisher: f.publisher, p_year: Number(f.year) || null, p_isbn: f.isbn,
+        p_category: f.category, p_price: Number(f.price) || 0, p_summary: f.summary, p_digital_url: f.digitalUrl || "",
+        p_copies: Number(f.copies) || 0, p_shelf: f.shelf
+      }, function (d) { return "Đã thêm đầu sách " + d.id + "."; });
+    },
+    addCopies: function (titleId, count, shelf) {
+      return deskAction("copy_add", { p_title_id: titleId, p_count: Number(count) || 0, p_shelf: shelf },
+        function (d) { return "Đã thêm bản sách " + (d.barcodes || []).join(", ") + "."; });
+    },
+    setCopyStatus: function (barcode, status) {
+      return deskAction("copy_set_status", { p_barcode: barcode, p_status: status }, "Đã đổi " + barcode + " sang \"" + status + "\".");
+    },
+    deleteTitle: function (id) {
+      return deskAction("title_delete", { p_id: id }, "Đã xóa đầu sách " + id + ".");
+    },
+    /* Tin tức */
+    listAnnouncements: async function () {
+      try { return result(true, "", await window.Supabase.rpcPublic("announcement_list")); }
+      catch (error) { return result(false, "Không tải được tin tức từ Supabase.", null); }
+    },
+    saveAnnouncement: function (f) {
+      return deskAction("announcement_save", { p_id: f.id || null, p_title: f.title, p_category: f.category, p_content: f.content },
+        f.id ? "Đã lưu thay đổi." : "Đã đăng thông báo.");
+    },
+    deleteAnnouncement: function (id) {
+      return deskAction("announcement_delete", { p_id: id }, "Đã xóa tin.");
+    }
   };
 })();

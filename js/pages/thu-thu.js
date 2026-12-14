@@ -1,5 +1,5 @@
 /* Trang thu-thu.html: trang làm việc của thủ thư.
-   Số liệu thẻ lấy từ Supabase (js/services/the-thu-vien.js); số liệu vi phạm từ js/services/vi-pham.js; số liệu mượn trả lấy từ dữ liệu mẫu (Store). */
+   Số liệu thẻ lấy từ Supabase (js/services/the-thu-vien.js); số liệu vi phạm từ js/services/vi-pham.js; số liệu mượn trả từ js/services.js (Supabase). */
 (function () {
   "use strict";
 
@@ -22,12 +22,11 @@
     setNum("st-card-locked", counts[C.CARD_STATUS.LOCKED] || 0);
   }
 
-  function loadSampleStats() {
-    var db = window.Store.load();
-    var loans = db.loans || [];
-    setNum("st-loan-pending", loans.filter(function (l) { return l.status === C.LOAN_STATUS.PENDING; }).length +
-      (db.renewals || []).filter(function (r) { return r.status === C.LOAN_STATUS.PENDING; }).length);
-    setNum("st-overdue", loans.filter(function (l) { return window.Store.isOverdue(l); }).length);
+  async function loadLoanStats() {
+    var res = await window.LibraryServices.getLoanDesk();
+    if (!res.ok) return;
+    setNum("st-loan-pending", res.data.flaggedLoans.length + res.data.flaggedRenewals.length);
+    setNum("st-overdue", res.data.overdueCount);
   }
 
   async function loadViolationStats() {
@@ -43,7 +42,7 @@
     if (!ok) { $("tth-denied").hidden = false; return; }
     $("tth-title").textContent = "Xin chào, " + user.name;
     $("tth-root").hidden = false;
-    loadSampleStats();
+    loadLoanStats();
     loadCardStats();
     loadViolationStats();
   }

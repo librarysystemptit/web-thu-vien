@@ -44,8 +44,8 @@
     $(emptyId).hidden = rows.length > 0;
   }
 
-  function render() {
-    var res = LS.getLoanDesk();
+  async function render() {
+    var res = await LS.getLoanDesk();
     if (!res.ok) { alertBox("error", res.msg); return; }
     var d = res.data;
     $("dm-n-loans").textContent = d.flaggedLoans.length;
@@ -80,11 +80,11 @@
     $("dm-auto-empty").hidden = d.recentAuto.length > 0;
   }
 
-  function act(type, id) {
+  async function act(type, id) {
     var res;
-    if (type === "approve-loan") res = LS.approveLoan(id);
-    else if (type === "approve-renew") res = LS.approveRenewal(id);
-    else if (type === "handover") res = LS.handOverLoan(id);
+    if (type === "approve-loan") res = await LS.approveLoan(id);
+    else if (type === "approve-renew") res = await LS.approveRenewal(id);
+    else if (type === "handover") res = await LS.handOverLoan(id);
     else if (type === "reject-loan" || type === "reject-renew") {
       pendingReject = { type: type, id: id };
       $("dm-reject-title").textContent = type === "reject-loan" ? "Từ chối yêu cầu mượn" : "Từ chối đơn gia hạn";
@@ -107,11 +107,11 @@
       var b = e.target.closest("[data-act]");
       if (b) act(b.getAttribute("data-act"), b.getAttribute("data-id"));
     });
-    $("dm-reject-form").addEventListener("submit", function (e) {
+    $("dm-reject-form").addEventListener("submit", async function (e) {
       e.preventDefault();
       var why = $("dm-reject-reason").value.trim();
       if (!why) { $("dm-reject-reason-error").textContent = "Vui lòng nhập lý do."; $("dm-reject-reason").focus(); return; }
-      var res = pendingReject.type === "reject-loan" ? LS.rejectLoan(pendingReject.id, why) : LS.rejectRenewal(pendingReject.id, why);
+      var res = pendingReject.type === "reject-loan" ? await LS.rejectLoan(pendingReject.id, why) : await LS.rejectRenewal(pendingReject.id, why);
       modal.hide();
       alertBox(res.ok ? "ok" : "error", res.msg);
       render();
