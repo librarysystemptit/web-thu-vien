@@ -114,8 +114,8 @@
   }
   function render() { renderStats(); renderTable(); }
 
-  function load() {
-    var res = window.TheThuVien.list();
+  async function load() {
+    var res = await window.TheThuVien.list();
     if (!res.ok) { showAlert("error", res.msg); return false; }
     state.cards = res.data.cards;
     state.counts = res.data.counts;
@@ -138,15 +138,19 @@
   function who(c) { return c.id + " · " + c.holder.name + (c.holder.studentCode ? " (" + c.holder.studentCode + ")" : ""); }
 
   /* ----- Thao tác trên từng dòng ----- */
-  $("qlt-body").addEventListener("click", function (e) {
+  $("qlt-body").addEventListener("click", async function (e) {
     var b = e.target.closest("button[data-act]");
     if (!b) return;
     var card = findCard(b.getAttribute("data-id"));
     if (!card) return;
     hideAlert();
     var act = b.getAttribute("data-act");
-    if (act === "approve") return void done(window.TheThuVien.approve(card.id));
-    if (act === "unlock") return void done(window.TheThuVien.unlock(card.id));
+    if (act === "approve" || act === "unlock") {
+      b.disabled = true;
+      done(await window.TheThuVien[act](card.id));
+      b.disabled = false;
+      return;
+    }
     pending = { type: act, card: card };
     if (act === "reject" || act === "lock") {
       $("qlt-reason-title").textContent = act === "reject" ? "Từ chối yêu cầu thẻ" : "Khóa quyền mượn";
@@ -167,29 +171,29 @@
     }
   });
 
-  $("qlt-reason-form").addEventListener("submit", function (e) {
+  $("qlt-reason-form").addEventListener("submit", async function (e) {
     e.preventDefault();
     if (!pending) return;
     var svc = window.TheThuVien;
-    var res = pending.type === "reject" ? svc.reject(pending.card.id, $("qlt-reason").value) : svc.lock(pending.card.id, $("qlt-reason").value);
+    var res = pending.type === "reject" ? await svc.reject(pending.card.id, $("qlt-reason").value) : await svc.lock(pending.card.id, $("qlt-reason").value);
     if (!res.ok && res.data && res.data.errors) { setErr("qlt-reason", res.data.errors.reason); return; }
     modals.reason.hide();
     done(res);
   });
-  $("qlt-pickup-form").addEventListener("submit", function (e) {
+  $("qlt-pickup-form").addEventListener("submit", async function (e) {
     e.preventDefault();
     if (!pending) return;
-    var res = window.TheThuVien.confirmPickup(pending.card.id, { idChecked: $("qlt-pickup-id").checked, feePaid: $("qlt-pickup-fee").checked });
+    var res = await window.TheThuVien.confirmPickup(pending.card.id, { idChecked: $("qlt-pickup-id").checked, feePaid: $("qlt-pickup-fee").checked });
     if (!res.ok && res.data && res.data.errors) {
       setErr("qlt-pickup-id", res.data.errors.idChecked); setErr("qlt-pickup-fee", res.data.errors.feePaid); return;
     }
     modals.pickup.hide();
     done(res);
   });
-  $("qlt-reissue-form").addEventListener("submit", function (e) {
+  $("qlt-reissue-form").addEventListener("submit", async function (e) {
     e.preventDefault();
     if (!pending) return;
-    var res = window.TheThuVien.reissue(pending.card.id, { reason: $("qlt-reissue-reason").value, feePaid: $("qlt-reissue-fee").checked });
+    var res = await window.TheThuVien.reissue(pending.card.id, { reason: $("qlt-reissue-reason").value, feePaid: $("qlt-reissue-fee").checked });
     if (!res.ok && res.data && res.data.errors) {
       setErr("qlt-reissue-reason", res.data.errors.reason); setErr("qlt-reissue-fee", res.data.errors.feePaid); return;
     }
@@ -205,10 +209,10 @@
     RG.forEach(function (n) { setErr("rg-" + n, ""); });
     modals.register.show();
   });
-  $("qlt-register-form").addEventListener("submit", function (e) {
+  $("qlt-register-form").addEventListener("submit", async function (e) {
     e.preventDefault();
     RG.forEach(function (n) { setErr("rg-" + n, ""); });
-    var res = window.TheThuVien.registerAtCounter({
+    var res = await window.TheThuVien.registerAtCounter({
       name: $("rg-name").value, phone: $("rg-phone").value, email: $("rg-email").value,
       studentCode: $("rg-studentCode").value, readerType: $("rg-readerType").value,
       idChecked: $("rg-idChecked").checked, feePaid: $("rg-feePaid").checked

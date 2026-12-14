@@ -115,7 +115,10 @@
     }
 
     var now = new Date();
-    var card = db.cards.find(function (item) { return item.userId === user.id; });
+    // Thẻ thật lấy từ Supabase (Auth gắn vào user.card); chỉ dùng dữ liệu mẫu khi chưa tải được
+    var card = user.card !== undefined
+      ? user.card
+      : (db.cards || []).find(function (item) { return item.userId === user.id; });
     if (!card) {
       return result(false, "Bạn chưa có thẻ thư viện.", null);
     }

@@ -127,6 +127,10 @@
       return true;
     },
     getSession: getSession,
+    /* Gọi hàm RPC trong Supabase (supabase/migrations/202612140001_library_cards.sql) */
+    rpc: function (name, args) {
+      return withSession("/rest/v1/rpc/" + encodeURIComponent(name), { method: "POST", body: args || {} });
+    },
     getCurrentProfile: async function () {
       var session = await getSession();
       if (!session) return null;

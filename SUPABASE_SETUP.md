@@ -27,6 +27,24 @@ Migration tạo:
 - Bucket private `reader-card-photos`, chỉ chủ sở hữu mới đọc/tải ảnh trong thư mục UUID của họ.
 - Bảng OTP trong schema `private` và RPC chỉ cấp quyền thực thi cho `service_role`.
 
+Sau đó chạy tiếp (theo đúng thứ tự):
+
+`supabase/migrations/202612140001_library_cards.sql`
+
+Migration này đưa thẻ thư viện lên Supabase để mọi trình duyệt, mọi máy thấy cùng một dữ liệu:
+
+- `public.library_cards`: thẻ và yêu cầu thẻ (Chờ duyệt, Chờ nhận thẻ, Hoạt động, Hết hạn, Đã khóa). Mỗi tài khoản chỉ có một thẻ còn hiệu lực.
+- `public.notifications`: thông báo gửi bạn đọc (duyệt, kích hoạt, khóa, cấp lại, tự hủy).
+- `public.activity_logs`: nhật ký thao tác, chỉ thủ thư/admin đọc được.
+- `public.app_settings`: phí làm thẻ, phí cấp lại, số ngày nhận thẻ, thời hạn thẻ.
+- RPC: `card_my`, `card_request`, `log_my_activity` (bạn đọc); `card_list`, `card_approve`, `card_reject`, `card_confirm_pickup`, `card_lock`, `card_unlock`, `card_reissue`, `card_register_counter` (thủ thư). Trình duyệt không ghi thẳng vào bảng; mọi thay đổi đi qua các hàm này, hàm tự kiểm tra vai trò và trạng thái thẻ.
+
+Để có tài khoản thủ thư, đăng ký như bạn đọc rồi đổi role trong SQL Editor:
+
+```sql
+update public.profiles set role = 'thuthu' where email = 'email-thu-thu@school.edu.vn';
+```
+
 Không cấp quyền `UPDATE role/status`, `INSERT` hoặc `DELETE` trên `profiles` cho `anon`/`authenticated`. Để cấp admin ban đầu, xác minh UUID trong `auth.users`, rồi chạy thao tác quản trị qua SQL Editor (không từ trình duyệt), ví dụ:
 
 ```sql

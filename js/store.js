@@ -83,6 +83,18 @@
     };
   }
 
+  /* Gắn thẻ thư viện (lưu trên Supabase) vào bạn đọc đang đăng nhập để các trang mượn sách đọc được.
+     user.card = null nghĩa là chưa có thẻ; undefined nghĩa là chưa tải được. */
+  async function loadCard(user) {
+    if (!user || user.role !== C.ROLE.READER) return;
+    try {
+      var res = await window.Supabase.rpc("card_my");
+      user.card = res && res.card ? res.card : null;
+    } catch (error) {
+      console.error("Không tải được thẻ thư viện từ Supabase:", error);
+    }
+  }
+
   function authError(error) {
     var message = String(error && error.message || "");
     var normalized = message.toLowerCase();
@@ -108,11 +120,20 @@
     refresh: async function () {
       var profile = await window.Supabase.getCurrentProfile();
       currentUser = profileForApp(profile);
+      await loadCard(currentUser);
       return currentUser;
     },
     updateCurrent: function (profile) {
+      var previous = currentUser;
       currentUser = profileForApp(profile);
+      if (currentUser && previous && previous.id === currentUser.id && previous.card !== undefined) {
+        currentUser.card = previous.card;
+      }
       return currentUser;
+    },
+    reloadCard: async function () {
+      await loadCard(currentUser);
+      return currentUser ? currentUser.card : null;
     },
     getInitializationError: function () { return initializationError; },
     login: async function (email, password) {
