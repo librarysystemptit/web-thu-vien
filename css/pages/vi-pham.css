@@ -36,6 +36,7 @@
 .vp-transfer dt { font-weight: 500; color: var(--ink-3); font-size: .9rem; }
 .vp-transfer dd { margin: 0; font-weight: 700; }
 .vp-demo-note { font-size: .85rem; color: #7a5410; background: #f7ecd2; border: 1px solid #e6d2a0; border-radius: var(--radius-sm); padding: .5rem .75rem; }
+.vp-paid { margin: 0 0 1.5rem; padding: .8rem 1rem; border-radius: var(--radius-sm); background: var(--sage-tint); color: var(--sage-2); border: 1px solid #c9d6bd; font-weight: 600; }
 .vp-reported { margin: .5rem 0 0; color: var(--sage-2); font-weight: 600; }
 
 .vp-rules { padding: 1.1rem 1.25rem; border: 1px dashed var(--line-2, var(--line)); border-radius: var(--radius); }

@@ -18,14 +18,15 @@
     }
     var counts = res.data.counts || {};
     setNum("st-card-review", counts[C.CARD_STATUS.REVIEW] || 0);
-    setNum("st-card-pickup", counts[C.CARD_STATUS.PICKUP] || 0);
+    setNum("st-card-pickup", (counts[C.CARD_STATUS.PAYMENT] || 0) + (counts[C.CARD_STATUS.PICKUP] || 0));
     setNum("st-card-locked", counts[C.CARD_STATUS.LOCKED] || 0);
   }
 
   function loadSampleStats() {
     var db = window.Store.load();
     var loans = db.loans || [];
-    setNum("st-loan-pending", loans.filter(function (l) { return l.status === C.LOAN_STATUS.PENDING; }).length);
+    setNum("st-loan-pending", loans.filter(function (l) { return l.status === C.LOAN_STATUS.PENDING; }).length +
+      (db.renewals || []).filter(function (r) { return r.status === C.LOAN_STATUS.PENDING; }).length);
     setNum("st-overdue", loans.filter(function (l) { return window.Store.isOverdue(l); }).length);
   }
 

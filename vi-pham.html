@@ -150,9 +150,11 @@
             </table>
           </div>
 
+          <p class="vp-paid" data-paid-msg role="status" tabindex="-1" hidden></p>
+
           <section class="vp-pay" data-pay-panel hidden aria-labelledby="vp-pay-title" tabindex="-1">
             <h2 class="h4 mb-1" id="vp-pay-title">Nộp phạt khoản <span data-pay-id></span></h2>
-            <p class="vp-box-note mb-3">Chọn một trong hai cách. Thủ thư kiểm tra đã nhận đủ tiền rồi mới chuyển khoản phạt sang "Đã nộp".</p>
+            <p class="vp-box-note mb-3">Chọn một trong hai cách. Chuyển khoản QR được hệ thống tự xác nhận; nộp tiền mặt thì thủ thư xác nhận tại quầy.</p>
             <div class="vp-pay-grid">
               <div class="vp-pay-way">
                 <h3 class="h6">Cách 1: Chuyển khoản bằng mã QR</h3>
@@ -170,8 +172,8 @@
                     <dt>Hạn nộp</dt><dd data-pay-due></dd>
                   </dl>
                 </div>
-                <p class="vp-demo-note">Bản demo của đồ án: mã QR chỉ minh họa, không chuyển tiền thật. Hệ thống thật dùng mã VietQR của tài khoản thư viện.</p>
-                <button type="button" class="btn btn-primary" data-report-paid>Tôi đã chuyển khoản</button>
+                <p class="vp-demo-note"><strong>Chế độ demo:</strong> đồ án không kết nối ngân hàng thật. Bấm nút bên dưới để giả lập ngân hàng báo đã nhận tiền; hệ thống tự chuyển khoản phạt sang "Đã nộp". Bản thật dùng mã VietQR và dịch vụ báo biến động số dư (SePay, Casso).</p>
+                <button type="button" class="btn btn-primary" data-report-paid>Thanh toán (giả lập)</button>
                 <p class="vp-reported" data-reported-msg hidden></p>
               </div>
               <div class="vp-pay-way">

@@ -40,6 +40,7 @@
     (staff
       ? '<li><a class="dropdown-item" href="thu-thu.html"' + current("thu-thu.html") + ">Trang thủ thư</a></li>" +
         '<li><a class="dropdown-item" href="quan-ly-the.html"' + current("quan-ly-the.html") + ">Quản lý thẻ</a></li>" +
+        '<li><a class="dropdown-item" href="duyet-muon.html"' + current("duyet-muon.html") + ">Mượn và gia hạn</a></li>" +
         '<li><a class="dropdown-item" href="quan-ly-sach.html"' + current("quan-ly-sach.html") + ">Quản lý sách</a></li>" +
         '<li><a class="dropdown-item" href="quan-ly-vi-pham.html"' + current("quan-ly-vi-pham.html") + ">Vi phạm và tiền phạt</a></li>" +
         '<li><a class="dropdown-item" href="dang-thong-bao.html"' + current("dang-thong-bao.html") + ">Đăng thông báo</a></li>" +

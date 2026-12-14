@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<script>document.documentElement.classList.add('js')</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Duyệt mượn và gia hạn – Thư viện số</title>
+<meta name="description" content="Dành cho thủ thư: duyệt các yêu cầu mượn và gia hạn hệ thống chưa tự duyệt được, giao sách cho bạn đọc.">
+<meta name="theme-color" content="#f5eee1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wdth,wght@75..100,400..700&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/vendor/bootstrap.min.css">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/pages/quan-ly-the.css">
+<link rel="stylesheet" href="css/pages/vi-pham.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Chuyển đến nội dung chính</a>
+<header class="site-header" data-header>
+    <nav class="navbar navbar-expand-lg" aria-label="Điều hướng chính">
+      <div class="container">
+        <a class="brand" href="index.html" aria-label="Thư viện số, trang chủ">
+          <svg class="brand-mark" viewBox="0 0 44 44" aria-hidden="true">
+            <rect width="44" height="44" rx="12" fill="#7b1e2c"/>
+            <g fill="none" stroke="#f5eee1" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M8 26.5c4.6-2 9.3-1.8 14 .8 4.7-2.6 9.4-2.8 14-.8v7c-4.6-2-9.3-1.8-14 .8-4.7-2.6-9.4-2.8-14-.8Z"/>
+              <path d="M22 27.3v7"/>
+              <path d="M22 26.6c-.2-6.2 1-11.6 4-16.4"/>
+            </g>
+            <g fill="#a9bb9c">
+              <ellipse cx="19.1" cy="21.6" rx="3.1" ry="1.25" transform="rotate(-28 19.1 21.6)"/>
+              <ellipse cx="25.6" cy="20.2" rx="3.1" ry="1.25" transform="rotate(22 25.6 20.2)"/>
+              <ellipse cx="20.4" cy="16.9" rx="2.7" ry="1.1" transform="rotate(-34 20.4 16.9)"/>
+              <ellipse cx="26.4" cy="15.4" rx="2.5" ry="1.05" transform="rotate(18 26.4 15.4)"/>
+              <ellipse cx="22.6" cy="12.6" rx="2.1" ry=".95" transform="rotate(-40 22.6 12.6)"/>
+            </g>
+          </svg>
+          <span>
+            <span class="brand-name">Thư viện số</span>
+            <span class="brand-sub">Thư viện</span>
+          </span>
+        </a>
+
+        <div class="header-actions order-lg-last">
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#main-nav" aria-controls="main-nav" aria-expanded="false" aria-label="Mở hoặc đóng menu">
+            <span class="toggler-bar"></span>
+            <span class="toggler-bar"></span>
+            <span class="toggler-bar"></span>
+          </button>
+        </div>
+
+        <div class="collapse navbar-collapse" id="main-nav">
+          <ul class="navbar-nav mx-lg-auto">
+            <li class="nav-item"><a class="nav-link" href="shop.html">Tra cứu</a></li>
+            <li class="nav-item dropdown">
+              <button class="nav-link dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">Dịch vụ</button>
+              <ul class="dropdown-menu">
+                <li><a class="dropdown-item" href="dang-ky-the.html">Thẻ thư viện</a></li>
+                <li><a class="dropdown-item" href="shop.html">Mượn và trả sách</a></li>
+                <li><a class="dropdown-item" href="sach-dang-muon.html">Gia hạn và đặt trước</a></li>
+                <li><a class="dropdown-item" href="vi-pham.html">Vi phạm và tiền phạt</a></li>
+              </ul>
+            </li>
+            <li class="nav-item dropdown">
+              <button class="nav-link dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">Tin tức và sự kiện</button>
+              <ul class="dropdown-menu">
+                <li><a class="dropdown-item" href="index.html#events">Danh sách tin</a></li>
+                <li><a class="dropdown-item" href="index.html#events">Bài viết</a></li>
+              </ul>
+            </li>
+            <li class="nav-item dropdown">
+              <button class="nav-link dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">Hướng dẫn</button>
+              <ul class="dropdown-menu">
+                <li><a class="dropdown-item" href="shop.html">Hướng dẫn sử dụng</a></li>
+                <li><a class="dropdown-item" href="noi-quy.html">Nội quy thư viện</a></li>
+                <li><a class="dropdown-item" href="index.html#visit">Hỏi đáp thường gặp</a></li>
+              </ul>
+            </li>
+            <li class="nav-item dropdown">
+              <button class="nav-link dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">Về chúng tôi</button>
+              <ul class="dropdown-menu">
+                <li><a class="dropdown-item" href="ve-chung-toi.html">Về thư viện</a></li>
+                <li><a class="dropdown-item" href="index.html#visit">Giờ mở cửa, vị trí</a></li>
+                <li><a class="dropdown-item" href="index.html#visit">Liên hệ</a></li>
+              </ul>
+            </li>
+          </ul>
+          <div class="header-auth" aria-label="Tài khoản">
+            <a class="header-auth-link" href="dang-nhap.html?mode=register">Đăng ký</a>
+            <a class="header-auth-link header-auth-link--primary" href="dang-nhap.html">Đăng nhập</a>
+          </div>
+        </div>
+      </div>
+    </nav>
+  </header>
+<main id="main" class="qlt-page">
+  <div class="container">
+    <div class="qlt-shell">
+      <nav class="qlt-side" aria-label="Menu thủ thư">
+        <p class="qlt-side-title">Thủ thư</p>
+        <ul>
+          <li><a href="thu-thu.html">Tổng quan</a></li>
+          <li><a href="quan-ly-the.html">Quản lý thẻ</a></li>
+          <li><a href="duyet-muon.html" aria-current="page">Mượn và gia hạn</a></li>
+          <li><a href="quan-ly-sach.html">Quản lý sách</a></li>
+          <li><a href="quan-ly-vi-pham.html">Vi phạm và tiền phạt</a></li>
+          <li><a href="dang-thong-bao.html">Đăng thông báo</a></li>
+          <li><a href="nhat-ky.html">Nhật ký thao tác</a></li>
+        </ul>
+      </nav>
+
+      <div id="dm-root" hidden>
+        <header>
+          <span class="qlt-eyebrow">Nghiệp vụ thủ thư</span>
+          <h1 class="qlt-title">Mượn sách và gia hạn</h1>
+          <p class="qlt-lead">Yêu cầu mượn online và đơn gia hạn đạt đủ điều kiện được hệ thống <strong>tự duyệt</strong>. Trang này chỉ hiện những yêu cầu hệ thống chưa tự duyệt được (kèm lý do) để thủ thư quyết định, và danh sách bạn đọc chờ đến quầy nhận sách.</p>
+        </header>
+        <div class="qlt-alert" id="dm-alert" role="status" hidden></div>
+
+        <div class="dm-stats">
+          <div class="dm-stat"><span class="qlt-stat-num" id="dm-n-loans">0</span><span class="qlt-stat-label">Yêu cầu mượn cần duyệt</span></div>
+          <div class="dm-stat"><span class="qlt-stat-num" id="dm-n-renew">0</span><span class="qlt-stat-label">Đơn gia hạn cần duyệt</span></div>
+          <div class="dm-stat"><span class="qlt-stat-num" id="dm-n-pickup">0</span><span class="qlt-stat-label">Chờ bạn đọc nhận sách</span></div>
+          <div class="dm-stat dm-stat--auto"><span class="qlt-stat-num" id="dm-n-auto">0</span><span class="qlt-stat-label">Yêu cầu hệ thống đã tự duyệt</span></div>
+        </div>
+
+        <section class="qlt-card mb-4" aria-labelledby="dm-loans-title">
+          <h2 class="qlvp-h2" id="dm-loans-title">Yêu cầu mượn cần thủ thư duyệt</h2>
+          <div class="qlt-table-wrap"><table class="qlt-table">
+            <thead><tr><th scope="col">Mã</th><th scope="col">Bạn đọc</th><th scope="col">Sách</th><th scope="col">Lý do chưa tự duyệt</th><th scope="col">Giữ sách đến</th><th scope="col">Thao tác</th></tr></thead>
+            <tbody id="dm-loans"></tbody>
+          </table></div>
+          <div class="qlt-empty" id="dm-loans-empty" hidden>Không có yêu cầu nào cần duyệt. Các yêu cầu đạt điều kiện đã được hệ thống tự duyệt.</div>
+        </section>
+
+        <section class="qlt-card mb-4" aria-labelledby="dm-renew-title">
+          <h2 class="qlvp-h2" id="dm-renew-title">Đơn gia hạn cần thủ thư duyệt</h2>
+          <div class="qlt-table-wrap"><table class="qlt-table">
+            <thead><tr><th scope="col">Mã</th><th scope="col">Bạn đọc</th><th scope="col">Sách</th><th scope="col">Lý do chưa tự duyệt</th><th scope="col">Hạn trả hiện tại</th><th scope="col">Thao tác</th></tr></thead>
+            <tbody id="dm-renew"></tbody>
+          </table></div>
+          <div class="qlt-empty" id="dm-renew-empty" hidden>Không có đơn gia hạn nào cần duyệt.</div>
+        </section>
+
+        <section class="qlt-card mb-4" aria-labelledby="dm-pickup-title">
+          <h2 class="qlvp-h2" id="dm-pickup-title">Chờ bạn đọc đến quầy nhận sách</h2>
+          <p class="qlt-count">Bạn đọc đưa thẻ hoặc mã QR, thủ thư lấy sách đúng kệ rồi bấm "Giao sách". Hạn trả tự tính 30 ngày. Quá 48 giờ không nhận thì hệ thống tự hủy và trả sách về kệ.</p>
+          <div class="qlt-table-wrap"><table class="qlt-table">
+            <thead><tr><th scope="col">Mã</th><th scope="col">Bạn đọc</th><th scope="col">Sách</th><th scope="col">Duyệt bởi</th><th scope="col">Giữ đến</th><th scope="col">Thao tác</th></tr></thead>
+            <tbody id="dm-pickup"></tbody>
+          </table></div>
+          <div class="qlt-empty" id="dm-pickup-empty" hidden>Không có sách nào đang chờ bạn đọc đến nhận.</div>
+        </section>
+
+        <section class="qlt-card" aria-labelledby="dm-auto-title">
+          <h2 class="qlvp-h2" id="dm-auto-title">Hệ thống tự duyệt gần đây</h2>
+          <ul class="dm-auto" id="dm-auto"></ul>
+          <div class="qlt-empty" id="dm-auto-empty" hidden>Chưa có yêu cầu nào được tự duyệt.</div>
+        </section>
+        <p class="qlt-count mt-3">Dữ liệu sách và phiếu mượn của bản demo đang lưu trên trình duyệt: hãy demo bạn đọc và thủ thư trên cùng một trình duyệt (hai thẻ tab).</p>
+      </div>
+
+      <div class="qlt-denied" id="dm-denied" hidden>
+        <h1 class="qlt-title">Chỉ dành cho thủ thư</h1>
+        <p class="qlt-lead">Vui lòng đăng nhập bằng tài khoản thủ thư.</p>
+        <a class="btn btn-primary" href="dang-nhap.html?next=duyet-muon.html">Đăng nhập</a>
+      </div>
+    </div>
+  </div>
+</main>
+
+<div class="modal fade qlt-modal" id="dm-reject-modal" tabindex="-1" aria-labelledby="dm-reject-title" aria-hidden="true">
+  <div class="modal-dialog"><div class="modal-content">
+    <form id="dm-reject-form" novalidate>
+      <div class="modal-header"><h2 class="modal-title h5" id="dm-reject-title">Từ chối</h2><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Đóng"></button></div>
+      <div class="modal-body">
+        <p class="qlt-modal-info" id="dm-reject-info"></p>
+        <label class="form-label" for="dm-reject-reason">Lý do (bạn đọc sẽ thấy)</label>
+        <textarea class="form-control" id="dm-reject-reason" rows="3" maxlength="300" aria-describedby="dm-reject-reason-error"></textarea>
+        <span class="form-error" id="dm-reject-reason-error"></span>
+      </div>
+      <div class="modal-footer"><button type="button" class="btn btn-outline-ink" data-bs-dismiss="modal">Hủy</button><button type="submit" class="btn btn-primary">Từ chối</button></div>
+    </form>
+  </div></div>
+</div>
+
+<footer class="site-footer">
+    <div class="footer-shelf" aria-hidden="true">
+      <div class="spines" data-spines></div>
+    </div>
+    <div class="footer-main">
+      <div class="container">
+        <div class="footer-grid" id="visit">
+          <div>
+            <a class="brand" href="index.html" aria-label="Thư viện số, trang chủ">
+              <svg class="brand-mark" viewBox="0 0 44 44" aria-hidden="true">
+            <rect width="44" height="44" rx="12" fill="#7b1e2c"/>
+            <g fill="none" stroke="#f5eee1" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M8 26.5c4.6-2 9.3-1.8 14 .8 4.7-2.6 9.4-2.8 14-.8v7c-4.6-2-9.3-1.8-14 .8-4.7-2.6-9.4-2.8-14-.8Z"/>
+              <path d="M22 27.3v7"/>
+              <path d="M22 26.6c-.2-6.2 1-11.6 4-16.4"/>
+            </g>
+            <g fill="#a9bb9c">
+              <ellipse cx="19.1" cy="21.6" rx="3.1" ry="1.25" transform="rotate(-28 19.1 21.6)"/>
+              <ellipse cx="25.6" cy="20.2" rx="3.1" ry="1.25" transform="rotate(22 25.6 20.2)"/>
+              <ellipse cx="20.4" cy="16.9" rx="2.7" ry="1.1" transform="rotate(-34 20.4 16.9)"/>
+              <ellipse cx="26.4" cy="15.4" rx="2.5" ry="1.05" transform="rotate(18 26.4 15.4)"/>
+              <ellipse cx="22.6" cy="12.6" rx="2.1" ry=".95" transform="rotate(-40 22.6 12.6)"/>
+            </g>
+          </svg>
+              <span>
+                <span class="brand-name">Thư viện số</span>
+                <span class="brand-sub">Thư viện</span>
+              </span>
+            </a>
+          </div>
+          <div class="footer-col">
+            <h2>Thư viện</h2>
+            <ul class="footer-links">
+              <li><a href="index.html#events">Tin tức & Sự kiện</a></li>
+              <li><a href="ve-chung-toi.html">Về chúng tôi</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h2>Giờ hoạt động</h2>
+            <table class="footer-hours">
+              <tbody>
+                <tr><th scope="row">Thứ 2</th><td>9:00 – 19:00</td></tr>
+                <tr><th scope="row">Thứ 3</th><td>9:00 – 19:00</td></tr>
+                <tr><th scope="row">Thứ 4</th><td>9:00 – 19:00</td></tr>
+                <tr><th scope="row">Thứ 5</th><td>9:00 – 19:00</td></tr>
+                <tr><th scope="row">Thứ 6</th><td>9:00 – 19:00</td></tr>
+                <tr><th scope="row">Thứ 7</th><td>9:00 – 19:00</td></tr>
+                <tr><th scope="row">Chủ nhật</th><td>11:00 – 17:00</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="footer-col">
+            <h2>Liên hệ chúng tôi</h2>
+            <address class="footer-address">
+              Thư viện số<br>
+              <a href="tel:+15550142270">(555) 014-2270</a><br>
+              <a href="mailto:hello@example.com">hello@example.com</a>
+            </address>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <p class="m-0">&copy; <span data-year>2026</span> Thư viện số. Bản quyền thuộc thư viện.</p>
+        </div>
+      </div>
+    </div>
+  </footer>
+<script src="js/vendor/bootstrap.bundle.min.js"></script>
+<script src="js/supabase-config.js"></script>
+<script src="js/supabase.js"></script>
+<script src="js/data.js"></script>
+<script src="js/store.js"></script>
+<script src="js/services/vi-pham.js"></script>
+<script src="js/services.js"></script>
+<script src="js/main.js"></script>
+<script src="js/account-nav.js"></script>
+<script src="js/pages/duyet-muon.js"></script>
+</body>
+</html>

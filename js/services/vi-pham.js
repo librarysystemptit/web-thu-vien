@@ -39,6 +39,8 @@
     previewFine: previewFine,
     my: function () { return call("violation_my"); },
     reportPaid: function (id) { return call("violation_report_paid", { p_id: id }); },
+    /* Bản demo: giả lập ngân hàng báo đã nhận tiền phạt, hệ thống tự xác nhận (violation_pay_demo) */
+    payDemo: function (id) { return call("violation_pay_demo", { p_id: id }); },
     list: function () { return call("violation_list"); },
     create: function (form) {
       return call("violation_create", {

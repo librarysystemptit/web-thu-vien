@@ -132,6 +132,8 @@
     var msg = q("[data-reported-msg]");
     var btn = q("[data-report-paid]");
     btn.hidden = !!current.reportedAt;
+    btn.textContent = "Thanh toán " + money(current.fineAmount) + " (giả lập)";
+    q("[data-paid-msg]").hidden = true;
     msg.hidden = !current.reportedAt;
     msg.textContent = current.reportedAt
       ? "Bạn đã báo chuyển khoản ngày " + date(current.reportedAt) + ". Thủ thư sẽ kiểm tra và xác nhận." : "";
@@ -144,12 +146,17 @@
     if (!current) return;
     var btn = q("[data-report-paid]");
     btn.disabled = true;
-    var res = await VP.reportPaid(current.id);
+    btn.textContent = "Đang xử lý thanh toán…";
+    var res = await VP.payDemo(current.id);
     btn.disabled = false;
-    if (!res.ok) { window.alert(res.msg); return; }
+    if (!res.ok) { btn.textContent = "Thử thanh toán lại"; window.alert(res.msg); return; }
     var id = current.id;
     await load();
-    openPay(id);
+    q("[data-pay-panel]").hidden = true;
+    var box = q("[data-paid-msg]");
+    box.textContent = "Thanh toán thành công khoản " + id + " (" + money(res.data.fineAmount) + "). Khoản phạt đã chuyển sang Đã nộp.";
+    box.hidden = false;
+    box.focus();
   }
 
   async function load() {

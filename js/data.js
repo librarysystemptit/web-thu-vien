@@ -13,7 +13,7 @@
   window.CONST = {
     ROLE: { READER: "bandoc", LIBRARIAN: "thuthu", ADMIN: "admin" },
     USER_STATUS: { PENDING: "Chờ kích hoạt", ACTIVE: "Hoạt động", LOCKED: "Đã khóa", DELETED: "Đã xóa" },
-    CARD_STATUS: { REVIEW: "Chờ duyệt", PICKUP: "Chờ nhận thẻ", ACTIVE: "Hoạt động", EXPIRED: "Hết hạn", LOCKED: "Đã khóa" },
+    CARD_STATUS: { REVIEW: "Chờ duyệt", PAYMENT: "Chờ thanh toán", PICKUP: "Chờ nhận thẻ", ACTIVE: "Hoạt động", EXPIRED: "Hết hạn", LOCKED: "Đã khóa" },
     COPY_STATUS: { AVAILABLE: "Có sẵn", HELD: "Đã giữ", BORROWED: "Đang mượn", DAMAGED: "Hỏng", LOST: "Mất", REFERENCE: "Chỉ đọc tại chỗ", MAINTENANCE: "Bảo trì" },
     LOAN_STATUS: { PENDING: "Chờ duyệt", APPROVED: "Đã duyệt", BORROWING: "Đang mượn", RETURNED: "Đã trả", REJECTED: "Từ chối", CANCELLED: "Đã hủy" },
     FINE_STATUS: { UNPAID: "Chưa nộp", PAID: "Đã nộp" },

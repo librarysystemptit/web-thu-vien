@@ -2245,3 +2245,7 @@ form.is-sent .form-fields { display: none; }
   .js .reveal { opacity: 1; transform: none; }
   .js .scribble path { animation: none; }
 }
+
+/* Thông báo sau khi gửi yêu cầu mượn (book.html) */
+.borrow-msg--ok { color: var(--sage-2); font-weight: 600; }
+.borrow-msg--warn { color: #7a5410; background: #f7ecd2; border: 1px solid #e6d2a0; border-radius: var(--radius-sm); padding: .6rem .8rem; font-weight: 600; }

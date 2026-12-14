@@ -80,19 +80,19 @@
         '<a class="btn btn-primary" href="dang-ky-the.html">Đăng ký thẻ thư viện</a>';
       return;
     }
-    var tone = c.status === "Hoạt động" ? "ok" : c.status === "Chờ duyệt" ? "review" : c.status === "Chờ nhận thẻ" ? "wait" : "bad";
+    var tone = c.status === "Hoạt động" ? "ok" : c.status === "Chờ duyệt" ? "review" : c.status === "Chờ nhận thẻ" || c.status === "Chờ thanh toán" ? "wait" : "bad";
     var lines = "<dt>Mã thẻ</dt><dd>" + esc(c.id) + "</dd>" +
       '<dt>Trạng thái</dt><dd><span class="card-badge card-badge--' + tone + '">' + esc(c.status) + "</span></dd>";
     if (c.issuedAt) lines += "<dt>Ngày cấp</dt><dd>" + Store.fmtDate(c.issuedAt) + "</dd>";
     lines += "<dt>Hạn sử dụng</dt><dd>" + (c.expiresAt ? Store.fmtDate(c.expiresAt) : "Chưa có (thẻ chưa được kích hoạt)") + "</dd>";
-    if (c.pickupUntil) lines += "<dt>Nhận thẻ trước ngày</dt><dd>" + Store.fmtDate(c.pickupUntil) + "</dd>";
+    if (c.pickupUntil) lines += "<dt>Thanh toán trước ngày</dt><dd>" + Store.fmtDate(c.pickupUntil) + "</dd>";
 
     box.innerHTML =
       '<div class="card-view">' +
       (c.hasQr ? '<div class="card-qr">' + fakeQr(c.id) + '<span class="card-qr-note">Mã QR minh họa</span></div>' : "") +
       '<dl class="account-dl">' + lines + "</dl></div>" +
       '<p class="account-note">' + esc(c.meaning) + "</p>" +
-      (c.status === "Chờ duyệt" || c.status === "Chờ nhận thẻ" ? '<a class="btn btn-outline-ink" href="dang-ky-the.html">Xem trạng thái yêu cầu</a>' : "");
+      (c.status === "Chờ duyệt" || c.status === "Chờ nhận thẻ" || c.status === "Chờ thanh toán" ? '<a class="btn btn-primary" href="dang-ky-the.html">' + (c.status === "Chờ duyệt" ? "Xem trạng thái yêu cầu" : "Thanh toán phí thẻ") + "</a>" : "");
   }
 
   async function load() {
