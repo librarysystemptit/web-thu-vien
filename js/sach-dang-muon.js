@@ -70,9 +70,10 @@
         renewalButton.setAttribute("aria-label", "Gia hạn: " + reason);
         addDetail(body, "Không thể gia hạn", reason, "small text-muted mb-2");
       }
-      renewalButton.addEventListener("click", function () {
+      if (item.renewalNote) addDetail(body, "Gia hạn", item.renewalNote, "small text-muted mb-2");
+      renewalButton.addEventListener("click", async function () {
         renewalButton.disabled = true;
-        var response = window.LibraryServices.requestRenewal(item.loanId);
+        var response = await window.LibraryServices.requestRenewal(item.loanId);
         if (response.data && response.data.needLogin) {
           window.location.href = "dang-nhap.html?next=" +
             encodeURIComponent("sach-dang-muon.html");
@@ -98,9 +99,17 @@
       var body = card.body;
       addDetail(body, "Ngày gửi", dateText(item.requestedAt));
       var statusText = item.status === CONST.LOAN_STATUS.APPROVED
-        ? "Đã duyệt"
-        : "Chờ duyệt";
+        ? (item.autoApproved ? "Đã duyệt tự động, chờ bạn đến nhận" : "Thủ thư đã duyệt, chờ bạn đến nhận")
+        : item.status === CONST.LOAN_STATUS.REJECTED ? "Bị từ chối" : "Chờ thủ thư duyệt";
       addDetail(body, "Trạng thái", statusText);
+      if (item.status === CONST.LOAN_STATUS.PENDING && item.reasons && item.reasons.length) {
+        addDetail(body, "Lý do chưa tự duyệt", item.reasons.join("; "), "small text-danger mb-2");
+      }
+      if (item.status === CONST.LOAN_STATUS.REJECTED) {
+        addDetail(body, "Lý do từ chối", item.rejectReason, "small text-danger mb-2");
+        list.appendChild(card.column);
+        return;
+      }
       if (item.status === CONST.LOAN_STATUS.APPROVED || item.holdUntil) {
         addDetail(body, "Hạn nhận sách", dateTimeText(item.holdUntil));
         if (item.expired) {
@@ -113,11 +122,11 @@
 
       var cancelButton = element("button", "btn btn-outline-secondary", "Hủy yêu cầu");
       cancelButton.type = "button";
-      cancelButton.addEventListener("click", function () {
+      cancelButton.addEventListener("click", async function () {
         if (!window.confirm("Bạn có chắc muốn hủy yêu cầu mượn \"" +
             (item.title || "sách này") + "\" không?")) return;
         cancelButton.disabled = true;
-        var response = window.LibraryServices.cancelBorrowRequest(item.loanId);
+        var response = await window.LibraryServices.cancelBorrowRequest(item.loanId);
         if (response.data && response.data.needLogin) {
           window.location.href = "dang-nhap.html?next=" +
             encodeURIComponent("sach-dang-muon.html");
@@ -160,8 +169,8 @@
     renderHistory(data.history);
   }
 
-  function refreshLoans() {
-    var response = window.LibraryServices.getMyLoans();
+  async function refreshLoans() {
+    var response = await window.LibraryServices.getMyLoans();
     if (!response.ok || !response.data) {
       document.querySelector("[data-page-message]").textContent = response.msg;
       return;
@@ -213,7 +222,7 @@
     if (!user) return;
 
     setupTabs();
-    var response = window.LibraryServices.getMyLoans();
+    var response = await window.LibraryServices.getMyLoans();
     if (!response.ok || !response.data) {
       document.querySelector("[data-page-message]").textContent = response.msg;
       return;

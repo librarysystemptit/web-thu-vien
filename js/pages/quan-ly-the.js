@@ -18,14 +18,15 @@
 
   var ORDER = [
     { key: "all", label: "Tất cả" },
-    { key: C.CARD_STATUS.REVIEW, label: "Chờ duyệt" },
-    { key: C.CARD_STATUS.PICKUP, label: "Chờ nhận thẻ" },
+    { key: C.CARD_STATUS.REVIEW, label: "Cần thủ thư duyệt" },
+    { key: C.CARD_STATUS.PAYMENT, label: "Chờ thanh toán" },
     { key: C.CARD_STATUS.ACTIVE, label: "Hoạt động" },
     { key: C.CARD_STATUS.LOCKED, label: "Đã khóa" }
   ];
   var TONE = {};
   TONE[C.CARD_STATUS.REVIEW] = "review";
   TONE[C.CARD_STATUS.PICKUP] = "wait";
+  TONE[C.CARD_STATUS.PAYMENT] = "wait";
   TONE[C.CARD_STATUS.ACTIVE] = "ok";
   TONE[C.CARD_STATUS.LOCKED] = "bad";
   TONE[C.CARD_STATUS.EXPIRED] = "gray";
@@ -61,14 +62,21 @@
   }
   function dateCell(c) {
     var s = C.CARD_STATUS;
-    if (c.status === s.REVIEW) return '<span class="qlt-sub">Gửi ngày ' + Store.fmtDate(c.requestedAt) + "</span>";
-    if (c.status === s.PICKUP) return '<span class="qlt-sub">Nhận trước ngày</span><strong>' + Store.fmtDate(c.pickupUntil) + "</strong>";
+    if (c.status === s.REVIEW) {
+      return '<span class="qlt-sub">Gửi ngày ' + Store.fmtDate(c.requestedAt) + "</span>" +
+        (c.reviewNote ? '<span class="qlt-flag">Cần xem: ' + esc(c.reviewNote) + "</span>" : "");
+    }
+    if (c.status === s.PAYMENT || c.status === s.PICKUP) {
+      return '<span class="qlt-sub">' + (c.autoApproved ? "Hệ thống tự duyệt" : "Thủ thư đã duyệt") + "</span>" +
+        '<span class="qlt-sub">Thanh toán trước ngày</span><strong>' + Store.fmtDate(c.pickupUntil) + "</strong>";
+    }
     var out = "";
     if (c.issuedAt) out += '<span class="qlt-sub">Cấp ngày ' + Store.fmtDate(c.issuedAt) + "</span>";
     if (c.expiresAt) out += "<strong>Hết hạn " + Store.fmtDate(c.expiresAt) + "</strong>";
     if (c.status === s.LOCKED && c.lockReason) out += '<span class="qlt-sub">Lý do: ' + esc(c.lockReason) + "</span>";
     if (c.reissueOf) out += '<span class="qlt-sub">Cấp lại thay ' + esc(c.reissueOf) + "</span>";
     if (c.atCounter && !c.reissueOf) out += '<span class="qlt-sub">Đăng ký tại quầy</span>';
+    else if (c.autoApproved && c.paidMethod) out += '<span class="qlt-sub">Tự duyệt · ' + esc(c.paidMethod) + "</span>";
     return out || "—";
   }
   function actionsCell(c) {
@@ -78,7 +86,7 @@
       return '<button type="button" class="btn ' + cls + '" data-act="' + act + '" data-id="' + id + '" aria-label="' + esc(label + " thẻ " + c.id + " của " + c.holder.name) + '">' + label + "</button>";
     };
     if (c.status === s.REVIEW) return btn("approve", "Duyệt", "btn-primary") + btn("reject", "Từ chối", "btn-outline-ink");
-    if (c.status === s.PICKUP) return btn("pickup", "Xác nhận nhận thẻ", "btn-primary") + btn("reject", "Hủy yêu cầu", "btn-outline-ink");
+    if (c.status === s.PAYMENT || c.status === s.PICKUP) return btn("pickup", "Thu phí tại quầy", "btn-outline-ink") + btn("reject", "Hủy yêu cầu", "btn-outline-ink");
     if (c.status === s.ACTIVE) return btn("lock", "Khóa", "btn-outline-ink") + btn("reissue", "Cấp lại", "btn-outline-ink");
     if (c.status === s.LOCKED) return btn("unlock", "Mở khóa", "btn-primary") + btn("reissue", "Cấp lại", "btn-outline-ink");
     if (c.status === s.EXPIRED) return btn("reissue", "Cấp lại", "btn-primary");
@@ -124,7 +132,7 @@
     $("qlt-reissue-fee-label").textContent = "Đã thu phí cấp lại " + Store.fmtMoney(state.settings.cardReissueFee);
     $("rg-fee-label").textContent = "Đã thu phí làm thẻ " + Store.fmtMoney(state.settings.cardFee);
     render();
-    if (res.data.swept) showAlert("ok", "Đã tự hủy " + res.data.swept + " yêu cầu quá " + state.settings.cardPickupDays + " ngày chưa nhận thẻ.");
+    if (res.data.swept) showAlert("ok", "Đã tự hủy " + res.data.swept +  " yêu cầu quá " + state.settings.cardPickupDays + " ngày chưa thanh toán phí.");
     return true;
   }
   function done(res) {

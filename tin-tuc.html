@@ -55,8 +55,8 @@
               <ul class="dropdown-menu">
                 <li><a class="dropdown-item" href="dang-ky-the.html">Thẻ thư viện</a></li>
                 <li><a class="dropdown-item" href="shop.html">Mượn và trả sách</a></li>
-                <li><a class="dropdown-item" href="dang-nhap.html">Gia hạn và đặt trước</a></li>
-                <li><a class="dropdown-item" href="dang-nhap.html">Thanh toán phạt</a></li>
+                <li><a class="dropdown-item" href="sach-dang-muon.html">Gia hạn và đặt trước</a></li>
+                <li><a class="dropdown-item" href="vi-pham.html">Vi phạm và tiền phạt</a></li>
               </ul>
             </li>
             <li class="nav-item dropdown">
@@ -98,7 +98,7 @@
         <span class="tt-eyebrow">Cập nhật thư viện</span>
         <h1 id="tt-title" class="tt-title">Tin tức &amp; Thông báo mới nhất</h1>
         <p class="tt-lead">
-          Theo dõi các thông báo chung, đầu sách mới nhập kho, sự kiện đọc sách và lịch bảo trì hệ thống của Thư viện số (dữ liệu mẫu).
+          Theo dõi các thông báo chung, đầu sách mới nhập kho, sự kiện đọc sách và lịch bảo trì hệ thống của Thư viện số.
         </p>
       </section>
 
@@ -110,50 +110,8 @@
         <button class="tt-filter-btn" type="button" data-filter="bao-tri">Bảo trì</button>
       </div>
 
-      <section class="tt-list" id="tt-list" aria-label="Danh sách tin tức và thông báo">
-        <article class="tt-card" data-category="thong-bao">
-          <div class="tt-meta">
-            <span class="tt-badge">Thông báo</span>
-            <time class="tt-date" datetime="2026-12-05">05/12/2026</time>
-          </div>
-          <h2 class="tt-card-title">Lịch phục vụ thư viện tuần thi học kỳ I</h2>
-          <p class="tt-card-desc">
-            Phòng đọc mở cửa tăng cường từ 07:30 đến 19:00 các ngày trong tuần để phục vụ bạn đọc ôn tập.
-          </p>
-        </article>
-
-        <article class="tt-card" data-category="sach-moi">
-          <div class="tt-meta">
-            <span class="tt-badge">Sách mới</span>
-            <time class="tt-date" datetime="2026-12-03">03/12/2026</time>
-          </div>
-          <h2 class="tt-card-title">Bổ sung 45 đầu sách Công nghệ thông tin &amp; Kỹ năng mềm</h2>
-          <p class="tt-card-desc">
-            Các đầu sách mới đã được cập nhật trên hệ thống tra cứu và sẵn sàng cho bạn đọc đăng ký mượn.
-          </p>
-        </article>
-
-        <article class="tt-card" data-category="su-kien">
-          <div class="tt-meta">
-            <span class="tt-badge">Sự kiện</span>
-            <time class="tt-date" datetime="2026-12-01">01/12/2026</time>
-          </div>
-          <h2 class="tt-card-title">Ngày hội Đọc sách &amp; Giao lưu Tác giả trẻ</h2>
-          <p class="tt-card-desc">
-            Chương trình diễn ra tại sảnh chính thư viện vào sáng thứ Bảy tuần này, mở cửa tự do cho toàn thể bạn đọc.
-          </p>
-        </article>
-
-        <article class="tt-card" data-category="bao-tri">
-          <div class="tt-meta">
-            <span class="tt-badge">Bảo trì</span>
-            <time class="tt-date" datetime="2026-11-28">28/11/2026</time>
-          </div>
-          <h2 class="tt-card-title">Bảo trì hệ thống tra cứu trực tuyến định kỳ</h2>
-          <p class="tt-card-desc">
-            Hệ thống tạm ngưng truy cập từ 22:00 đến 23:30 Chủ nhật để nâng cấp cơ sở dữ liệu và sao lưu.
-          </p>
-        </article>
+      <section class="tt-list" id="tt-list" aria-label="Danh sách tin tức và thông báo" aria-busy="true">
+        <p class="text-muted">Đang tải tin tức…</p>
       </section>
 
       <p id="tt-empty" class="tt-empty" hidden>Không có thông báo nào thuộc danh mục đã chọn.</p>
@@ -233,63 +191,53 @@
   <script src="js/main.js"></script>
   <script src="js/account-nav.js"></script>
   <script src="js/page-gate.js"></script>
+  <script src="js/services.js"></script>
   <script>
+    /* Tin tức lấy từ Supabase (announcement_list), lọc theo loại tin */
     (function () {
-      var STORAGE_KEY = 'tvs_news_posts';
-      var LABELS = {
-        'thong-bao': 'Thông báo',
-        'sach-moi': 'Sách mới',
-        'su-kien': 'Sự kiện',
-        'bao-tri': 'Bảo trì'
-      };
+      var LABELS = { 'thong-bao': 'Thông báo', 'sach-moi': 'Sách mới', 'su-kien': 'Sự kiện', 'bao-tri': 'Bảo trì' };
       var listEl = document.getElementById('tt-list');
-      if (listEl) {
-        try {
-          var saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
-          saved.slice().reverse().forEach(function (post) {
-            var card = document.createElement('article');
-            card.className = 'tt-card';
-            card.setAttribute('data-category', post.category || 'thong-bao');
-            card.innerHTML =
-              '<div class="tt-meta">' +
-              '<span class="tt-badge"></span>' +
-              '<time class="tt-date"></time>' +
-              '</div>' +
-              '<h2 class="tt-card-title"></h2>' +
-              '<p class="tt-card-desc"></p>';
-            card.querySelector('.tt-badge').textContent = LABELS[post.category] || 'Thông báo';
-            card.querySelector('.tt-date').textContent = post.date || '';
-            card.querySelector('.tt-card-title').textContent = post.title || '';
-            card.querySelector('.tt-card-desc').textContent = post.content || '';
-            listEl.prepend(card);
-          });
-        } catch (e) {}
-      }
-
-      var buttons = document.querySelectorAll('.tt-filter-btn');
-      var cards = document.querySelectorAll('#tt-list .tt-card');
       var empty = document.getElementById('tt-empty');
-      if (!buttons.length || !cards.length) return;
+      var buttons = document.querySelectorAll('.tt-filter-btn');
+      var filter = 'all';
+
+      function apply() {
+        var visible = 0;
+        listEl.querySelectorAll('.tt-card').forEach(function (card) {
+          var match = filter === 'all' || card.getAttribute('data-category') === filter;
+          card.hidden = !match;
+          if (match) visible += 1;
+        });
+        if (empty) empty.hidden = visible > 0;
+      }
 
       buttons.forEach(function (btn) {
         btn.addEventListener('click', function () {
-          var filter = btn.getAttribute('data-filter');
-          var visibleCount = 0;
-
-          buttons.forEach(function (item) {
-            item.classList.toggle('is-active', item === btn);
-          });
-
-          cards.forEach(function (card) {
-            var match = filter === 'all' || card.getAttribute('data-category') === filter;
-            card.hidden = !match;
-            if (match) visibleCount += 1;
-          });
-
-          if (empty) {
-            empty.hidden = visibleCount > 0;
-          }
+          filter = btn.getAttribute('data-filter');
+          buttons.forEach(function (item) { item.classList.toggle('is-active', item === btn); });
+          apply();
         });
+      });
+
+      window.LibraryServices.listAnnouncements().then(function (res) {
+        listEl.innerHTML = '';
+        listEl.removeAttribute('aria-busy');
+        if (!res.ok) { listEl.innerHTML = '<p class="text-danger"></p>'; listEl.firstChild.textContent = res.msg; return; }
+        (res.data || []).forEach(function (post) {
+          var card = document.createElement('article');
+          card.className = 'tt-card';
+          card.setAttribute('data-category', post.category || 'thong-bao');
+          card.innerHTML = '<div class="tt-meta"><span class="tt-badge"></span><time class="tt-date"></time></div>' +
+            '<h2 class="tt-card-title"></h2><p class="tt-card-desc"></p>';
+          card.querySelector('.tt-badge').textContent = LABELS[post.category] || 'Thông báo';
+          var t = card.querySelector('.tt-date');
+          t.textContent = window.Store.fmtDate(post.createdAt);
+          t.setAttribute('datetime', String(post.createdAt).slice(0, 10));
+          card.querySelector('.tt-card-title').textContent = post.title || '';
+          card.querySelector('.tt-card-desc').textContent = post.content || '';
+          listEl.appendChild(card);
+        });
+        apply();
       });
     })();
   </script>

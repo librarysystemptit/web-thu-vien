@@ -53,10 +53,15 @@
 
   /* ----- Khối trạng thái yêu cầu thẻ ----- */
   var STEPS = [
-    { key: "Chờ duyệt", note: "Đã gửi yêu cầu, chưa xử lý" },
-    { key: "Chờ nhận thẻ", note: "Đã duyệt, đến nhận thẻ tại quầy" },
-    { key: "Hoạt động", note: "Thẻ đã được kích hoạt" }
+    { key: "Chờ duyệt", note: "Hệ thống tự kiểm tra; chỉ yêu cầu có vướng mắc mới chờ thủ thư" },
+    { key: "Chờ thanh toán", note: "Đã duyệt, thanh toán phí bằng QR hoặc tại quầy" },
+    { key: "Hoạt động", note: "Thẻ kích hoạt ngay sau khi thanh toán" }
   ];
+  function stepIndex(status) {
+    if (status === "Chờ nhận thẻ") status = "Chờ thanh toán";
+    return STEPS.map(function (s) { return s.key; }).indexOf(status);
+  }
+  function isPayment(status) { return status === "Chờ thanh toán" || status === "Chờ nhận thẻ"; }
 
   function renderStatus(card) {
     if (!card) {
@@ -64,7 +69,7 @@
       statusOpen.hidden = true;
       return;
     }
-    var idx = STEPS.map(function (s) { return s.key; }).indexOf(card.status);
+    var idx = stepIndex(card.status);
     var steps = STEPS.map(function (s, i) {
       var cls = i < idx ? "is-done" : i === idx ? "is-current" : "";
       return '<li class="' + cls + '"' + (i === idx ? ' aria-current="step"' : "") + '><span class="card-step-name">' +
@@ -74,13 +79,13 @@
     var lines = [];
     lines.push("<dt>Mã thẻ</dt><dd>" + esc(card.id) + "</dd>");
     if (card.requestedAt) lines.push("<dt>Ngày gửi yêu cầu</dt><dd>" + Store.fmtDate(card.requestedAt) + "</dd>");
-    if (card.pickupUntil) lines.push("<dt>Nhận thẻ trước ngày</dt><dd>" + Store.fmtDate(card.pickupUntil) + "</dd>");
+    if (card.pickupUntil) lines.push("<dt>Thanh toán trước ngày</dt><dd>" + Store.fmtDate(card.pickupUntil) + "</dd>");
     if (card.issuedAt) lines.push("<dt>Ngày cấp</dt><dd>" + Store.fmtDate(card.issuedAt) + "</dd>");
     if (card.expiresAt) lines.push("<dt>Hạn sử dụng</dt><dd>" + Store.fmtDate(card.expiresAt) + "</dd>");
-    lines.push("<dt>Phí làm thẻ</dt><dd>" + Store.fmtMoney(card.fee) + " (nộp khi nhận thẻ)</dd>");
+    lines.push("<dt>Phí làm thẻ</dt><dd>" + Store.fmtMoney(card.fee) + "</dd>");
 
     var tone = card.status === "Hoạt động" ? "ok" :
-      card.status === "Chờ nhận thẻ" ? "wait" :
+      isPayment(card.status) ? "wait" :
       card.status === "Chờ duyệt" ? "review" : "bad";
     statusBox.innerHTML =
       '<p class="account-badge-row"><span class="card-badge card-badge--' + tone + '">' + esc(card.status) + "</span></p>" +
@@ -124,8 +129,8 @@
   /* ----- Đã có thẻ: hiện thông tin thẻ thay cho form đăng ký ----- */
   function renderCard(card, settings) {
     var box = $("ct-card");
-    var pending = card.status === "Chờ duyệt" || card.status === "Chờ nhận thẻ";
-    var tone = card.status === "Hoạt động" ? "ok" : card.status === "Chờ nhận thẻ" ? "wait" :
+    var pending = card.status === "Chờ duyệt" || isPayment(card.status);
+    var tone = card.status === "Hoạt động" ? "ok" : isPayment(card.status) ? "wait" :
       card.status === "Chờ duyệt" ? "review" : "bad";
     var h = card.holder || {};
     var lines = "<dt>Mã thẻ</dt><dd>" + esc(card.id) + "</dd>" +
@@ -134,16 +139,18 @@
     if (h.readerType) lines += "<dt>Loại bạn đọc</dt><dd>" + esc(h.readerType) + "</dd>";
     if (h.studentCode) lines += "<dt>Mã sinh viên / giảng viên</dt><dd>" + esc(h.studentCode) + "</dd>";
     if (pending && card.requestedAt) lines += "<dt>Ngày gửi yêu cầu</dt><dd>" + Store.fmtDate(card.requestedAt) + "</dd>";
-    if (card.pickupUntil) lines += "<dt>Nhận thẻ trước ngày</dt><dd>" + Store.fmtDate(card.pickupUntil) + "</dd>";
+    if (card.pickupUntil) lines += "<dt>Thanh toán trước ngày</dt><dd>" + Store.fmtDate(card.pickupUntil) + "</dd>";
     if (card.issuedAt) lines += "<dt>Ngày cấp</dt><dd>" + Store.fmtDate(card.issuedAt) + "</dd>";
     if (card.expiresAt) lines += "<dt>Hạn sử dụng</dt><dd>" + Store.fmtDate(card.expiresAt) + "</dd>";
     if (card.lockReason) lines += "<dt>Lý do khóa</dt><dd>" + esc(card.lockReason) + "</dd>";
+    if (card.status === "Chờ duyệt" && card.reviewNote) lines += "<dt>Cần thủ thư kiểm tra</dt><dd>" + esc(card.reviewNote) + "</dd>";
+    if (card.status === "Hoạt động" && card.paidMethod) lines += "<dt>Đã nộp phí</dt><dd>" + esc(card.paidMethod) + "</dd>";
     // Phí chỉ nhắc khi thẻ chưa nhận; thẻ đã hoạt động thì không cần
-    if (pending) lines += "<dt>Phí làm thẻ</dt><dd>" + Store.fmtMoney(card.fee || settings.cardFee) + " (nộp khi nhận thẻ tại quầy)</dd>";
+    if (pending) lines += "<dt>Phí làm thẻ</dt><dd>" + Store.fmtMoney(card.fee || settings.cardFee) + "</dd>";
 
     var steps = "";
     if (pending) {
-      var idx = STEPS.map(function (s) { return s.key; }).indexOf(card.status);
+      var idx = stepIndex(card.status);
       steps = '<ol class="card-steps" aria-label="Các bước làm thẻ">' + STEPS.map(function (s, i) {
         var cls = i < idx ? "is-done" : i === idx ? "is-current" : "";
         return '<li class="' + cls + '"' + (i === idx ? ' aria-current="step"' : "") + '><span class="card-step-name">' +
@@ -154,7 +161,44 @@
       '<div class="card-view">' +
       (card.hasQr ? '<div class="card-qr">' + fakeQr(card.id) + '<span class="card-qr-note">Mã QR minh họa, đưa thủ thư quét khi mượn sách</span></div>' : "") +
       '<dl class="account-dl">' + lines + "</dl></div>" +
-      '<p class="account-note">' + esc(card.meaning) + "</p>";
+      '<p class="account-note">' + esc(card.meaning) + "</p>" +
+      (isPayment(card.status) ? payPanel(card, settings) : "");
+    var payBtn = $("ct-pay-btn");
+    if (payBtn) payBtn.addEventListener("click", function () { pay(card.id, payBtn); });
+  }
+
+  /* ----- Thanh toán phí thẻ (bản demo: giả lập ngân hàng báo đã nhận tiền) ----- */
+  function payPanel(card, settings) {
+    var fee = Store.fmtMoney(card.fee || settings.cardFee);
+    return '<section class="ct-pay" aria-labelledby="ct-pay-title">' +
+      '<h3 class="ct-pay-title" id="ct-pay-title">Thanh toán phí làm thẻ</h3>' +
+      '<div class="ct-pay-body">' + '<div class="card-qr">' + fakeQr("PAY-" + card.id) + "</div>" +
+      '<dl class="account-dl">' +
+      "<dt>Số tiền</dt><dd><strong>" + fee + "</strong></dd>" +
+      '<dt>Nội dung chuyển khoản</dt><dd><code>PHITHE ' + esc(card.id) + "</code></dd>" +
+      (card.pickupUntil ? "<dt>Hạn thanh toán</dt><dd>" + Store.fmtDate(card.pickupUntil) + "</dd>" : "") +
+      "</dl></div>" +
+      '<p class="ct-pay-demo"><strong>Chế độ demo:</strong> đồ án không kết nối ngân hàng thật. Bấm nút bên dưới để giả lập ' +
+      "ngân hàng báo đã nhận tiền; hệ thống sẽ tự kích hoạt thẻ. Bản thật dùng mã VietQR và dịch vụ báo biến động số dư " +
+      "(SePay, Casso) để tự xác nhận.</p>" +
+      '<button type="button" class="btn btn-primary" id="ct-pay-btn">Thanh toán ' + fee + " (giả lập)</button>" +
+      '<p class="account-note mt-2">Hoặc nộp tiền mặt tại quầy thư viện, thủ thư thu phí và kích hoạt thẻ ngay.</p>' +
+      "</section>";
+  }
+
+  async function pay(cardId, btn) {
+    btn.disabled = true;
+    btn.textContent = "Đang xử lý thanh toán…";
+    var res = await window.HoSo.payCardDemo(cardId);
+    if (!res.ok) {
+      btn.disabled = false;
+      btn.textContent = "Thử thanh toán lại";
+      showAlert("error", res.msg);
+      return;
+    }
+    await refresh();
+    showAlert("success", res.msg);
+    window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
   async function refresh() {

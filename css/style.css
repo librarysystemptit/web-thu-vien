@@ -2233,3 +2233,56 @@ form.is-sent .form-fields { display: none; }
   .js .reveal { opacity: 1; transform: none; }
   .js .scribble path { animation: none; }
 }
+
+/* Thông báo sau khi gửi yêu cầu mượn (book.html) */
+.borrow-msg--ok { color: var(--sage-2); font-weight: 600; }
+.borrow-msg--warn { color: #7a5410; background: #f7ecd2; border: 1px solid #e6d2a0; border-radius: var(--radius-sm); padding: .6rem .8rem; font-weight: 600; }
+
+/* ===== Ảnh đại diện và menu tài khoản (js/account-nav.js) ===== */
+.acc { position: relative; }
+.acc-btn {
+  display: inline-flex; align-items: center; gap: .55rem; padding: .3rem .55rem .3rem .3rem;
+  border: 1px solid var(--line); border-radius: 999px; background: var(--card); color: var(--ink);
+  font: inherit; font-weight: 600; font-size: .92rem; cursor: pointer; transition: border-color .2s, box-shadow .2s;
+}
+.acc-btn:hover, .acc-btn[aria-expanded="true"] { border-color: var(--primary); box-shadow: 0 6px 16px -10px rgba(31, 26, 23, .45); }
+.acc-btn:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+.acc-name { max-width: 150px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.acc-caret { width: 16px; height: 16px; color: var(--ink-3); }
+.acc-avatar {
+  position: relative; display: inline-grid; place-items: center; width: 34px; height: 34px; border-radius: 50%;
+  color: #fff; font-weight: 700; font-size: .95rem; background: var(--primary); flex: none;
+}
+.acc-avatar--thuthu { background: #4e6245; }
+.acc-avatar--admin { background: #2d3a5a; }
+.acc-avatar--lg { width: 46px; height: 46px; font-size: 1.15rem; }
+.acc-dot { position: absolute; top: -1px; right: -1px; width: 11px; height: 11px; border-radius: 50%; background: #d93025; border: 2px solid var(--card); }
+.site-header .acc-menu {
+  width: 300px; max-width: calc(100vw - 24px); padding: .6rem; margin-top: .5rem !important;
+  border: 1px solid var(--line); border-radius: 18px; background: var(--card);
+  box-shadow: 0 24px 48px -20px rgba(31, 26, 23, .35);
+}
+.acc-head { display: flex; gap: .7rem; align-items: center; padding: .45rem .5rem .75rem; }
+.acc-who { display: flex; flex-direction: column; min-width: 0; line-height: 1.3; }
+.acc-who strong { color: var(--ink); font-size: .98rem; }
+.acc-who span { color: var(--ink-3); font-size: .82rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.acc-who .acc-role { color: var(--primary); font-weight: 600; }
+.acc-list { list-style: none; margin: 0; padding: 0; display: grid; gap: .45rem; }
+.acc-group > ul { list-style: none; margin: 0; padding: .3rem; background: var(--paper-2); border-radius: 12px; }
+.acc-item {
+  display: flex; align-items: center; gap: .65rem; padding: .5rem .6rem; border-radius: 9px;
+  color: var(--ink-2); text-decoration: none; font-size: .92rem;
+}
+.acc-item:hover, .acc-item:focus-visible { background: var(--card); color: var(--ink); box-shadow: 0 1px 0 var(--line); }
+.acc-item[aria-current="page"] { background: var(--card); color: var(--primary); font-weight: 700; }
+.acc-ico { width: 18px; height: 18px; flex: none; }
+.acc-count { margin-left: auto; min-width: 22px; padding: 0 .4rem; border-radius: 999px; background: #d93025; color: #fff; font-size: .75rem; font-weight: 700; text-align: center; line-height: 1.6; }
+.acc-logout {
+  display: flex; align-items: center; gap: .65rem; width: 100%; margin-top: .45rem; padding: .65rem .8rem;
+  border: 0; border-radius: 12px; background: #fdecea; color: #c5221f; font: inherit; font-size: .92rem; font-weight: 600; cursor: pointer;
+}
+.acc-logout:hover { background: #fbd9d6; }
+@media (max-width: 575.98px) {
+  .acc-name, .acc-caret { display: none; }
+  .acc-btn { padding: .2rem; }
+}

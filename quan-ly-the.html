@@ -56,8 +56,8 @@
               <ul class="dropdown-menu">
                 <li><a class="dropdown-item" href="dang-ky-the.html">Thẻ thư viện</a></li>
                 <li><a class="dropdown-item" href="shop.html">Mượn và trả sách</a></li>
-                <li><a class="dropdown-item" href="dang-nhap.html">Gia hạn và đặt trước</a></li>
-                <li><a class="dropdown-item" href="dang-nhap.html">Thanh toán phạt</a></li>
+                <li><a class="dropdown-item" href="sach-dang-muon.html">Gia hạn và đặt trước</a></li>
+                <li><a class="dropdown-item" href="vi-pham.html">Vi phạm và tiền phạt</a></li>
               </ul>
             </li>
             <li class="nav-item dropdown">
@@ -100,9 +100,11 @@
         <ul>
           <li><a href="thu-thu.html">Tổng quan</a></li>
           <li><a href="quan-ly-the.html" aria-current="page">Quản lý thẻ</a></li>
+          <li><a href="duyet-muon.html">Mượn và gia hạn</a></li>
           <li><a href="quan-ly-sach.html">Quản lý sách</a></li>
-          <li><a href="vi-pham.html">Vi phạm</a></li>
+          <li><a href="quan-ly-vi-pham.html">Vi phạm và tiền phạt</a></li>
           <li><a href="dang-thong-bao.html">Đăng thông báo</a></li>
+          <li><a href="nhat-ky.html">Nhật ký thao tác</a></li>
         </ul>
       </nav>
 
@@ -110,7 +112,7 @@
         <header>
           <span class="qlt-eyebrow">Nghiệp vụ thủ thư</span>
           <h1 class="qlt-title" id="qlt-title" tabindex="-1">Quản lý thẻ thư viện</h1>
-          <p class="qlt-lead">Duyệt yêu cầu thẻ của bạn đọc, xác nhận nhận thẻ và thu phí, khóa hoặc mở khóa quyền mượn, cấp lại thẻ, và đăng ký thẻ trực tiếp tại quầy.</p>
+          <p class="qlt-lead">Yêu cầu thẻ đăng ký online được hệ thống tự kiểm tra và tự duyệt; bạn đọc thanh toán QR là thẻ tự kích hoạt. Thủ thư chỉ xử lý yêu cầu bị hệ thống đánh dấu "Cần thủ thư duyệt", thu phí tiền mặt tại quầy, đăng ký thẻ tại quầy, khóa hoặc mở khóa và cấp lại thẻ.</p>
         </header>
 
         <div class="qlt-alert" id="qlt-alert" role="status" hidden></div>
@@ -169,11 +171,11 @@
   </div></div>
 </div>
 
-<!-- Xác nhận nhận thẻ -->
+<!-- Thu phí tại quầy -->
 <div class="modal fade qlt-modal" id="qlt-pickup-modal" tabindex="-1" aria-labelledby="qlt-pickup-title" aria-hidden="true">
   <div class="modal-dialog"><div class="modal-content">
     <form id="qlt-pickup-form" novalidate>
-      <div class="modal-header"><h2 class="modal-title h5" id="qlt-pickup-title">Xác nhận nhận thẻ</h2><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Đóng"></button></div>
+      <div class="modal-header"><h2 class="modal-title h5" id="qlt-pickup-title">Thu phí làm thẻ tại quầy</h2><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Đóng"></button></div>
       <div class="modal-body">
         <p class="qlt-modal-info" id="qlt-pickup-info"></p>
         <label class="qlt-check"><input type="checkbox" id="qlt-pickup-id"> <span>Đã kiểm tra giấy tờ tùy thân của bạn đọc</span></label>
