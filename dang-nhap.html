@@ -136,6 +136,12 @@
 
 <div data-register-activation hidden>
 <p class="auth-lead">Nhập mã 6 chữ số để kích hoạt tài khoản: <strong data-activation-email></strong></p>
+<div class="auth-demo" data-activation-demo role="status" hidden>
+<span class="auth-demo-label">CHẾ ĐỘ DEMO – MÃ KHÔNG ĐƯỢC GỬI QUA EMAIL</span>
+Mã kích hoạt của bạn là:
+<strong class="auth-demo-code" data-activation-code></strong>
+<p class="auth-demo-meta">Đây là tài khoản demo dùng email giả nên mã được hiện tại đây để giảng viên kiểm thử. Trong hệ thống thật, mã gồm 6 chữ số được gửi về email đăng ký và có hiệu lực 10 phút.</p>
+</div>
 <div class="mb-3">
 <label class="form-label" for="register-code">Mã xác thực từ email (6 chữ số)</label>
 <input class="form-control" id="register-code" name="code" type="text" inputmode="numeric" maxlength="6" autocomplete="one-time-code" required aria-describedby="register-code-error">

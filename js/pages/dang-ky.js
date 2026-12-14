@@ -89,8 +89,9 @@
   }
 
   function showDemo(demo) {
-    demoBox.hidden = true;
-    demoCode.textContent = "";
+    if (!demoBox || !demoCode) return;
+    demoBox.hidden = !demo;
+    demoCode.textContent = demo ? demo.code : "";
   }
 
   function startCountdown(seconds) {
@@ -170,7 +171,7 @@
       if (result.data && result.data.wait) startCountdown(result.data.wait);
       return;
     }
-    showDemo(null);
+    showDemo(result.data.demo);
     startCountdown(result.data.wait);
     showAlert("success", result.msg);
   });
@@ -217,10 +218,19 @@
       alertBox.hidden = false;
     }
     function clearAlert() { alertBox.hidden = true; alertBox.textContent = ""; }
-    function showActivation(value) {
+    var demoBox = document.getElementById("ac-demo");
+    var demoCode = document.getElementById("ac-demo-code");
+    function showDemo(demo) {
+      if (!demoBox || !demoCode) return;
+      demoBox.hidden = !demo;
+      demoCode.textContent = demo ? demo.code : "";
+    }
+    function showActivation(value, demo) {
       pendingEmail = value;
-      document.getElementById("ac-sent").textContent =
-        "Mã xác thực đã được gửi đến " + pendingEmail + ". Hãy kiểm tra hộp thư và nhập mã 6 chữ số.";
+      document.getElementById("ac-sent").textContent = demo
+        ? "Tài khoản demo " + pendingEmail + ": nhập mã 6 chữ số hiện bên dưới để kích hoạt."
+        : "Mã xác thực đã được gửi đến " + pendingEmail + ". Hãy kiểm tra hộp thư và nhập mã 6 chữ số.";
+      showDemo(demo || null);
       activationForm.hidden = false;
       sendForm.hidden = true;
       form.hidden = true;
@@ -275,7 +285,7 @@
         activationEmail.focus();
         return;
       }
-      showActivation(activationEmail.value.trim().toLowerCase());
+      showActivation(activationEmail.value.trim().toLowerCase(), result.data.demo);
       startCountdown(result.data.wait);
     });
 
@@ -290,6 +300,7 @@
         return;
       }
       window.clearInterval(timer);
+      showDemo(null);
       activationForm.hidden = true;
       done.hidden = false;
     });
@@ -301,6 +312,7 @@
         alert("error", result.msg);
         return;
       }
+      showDemo(result.data.demo);
       startCountdown(result.data.wait);
       alert("success", result.msg);
     });
@@ -311,6 +323,17 @@
       sendForm.hidden = false;
       activationEmail.focus();
     });
+    var activateParam = new URLSearchParams(window.location.search).get("kich-hoat");
+    if (activateParam) {
+      form.hidden = true;
+      activationForm.hidden = true;
+      sendForm.hidden = false;
+      activationEmail.value = activateParam;
+      if (TaiKhoan.isDemoEmail(activateParam)) {
+        if (sendForm.requestSubmit) sendForm.requestSubmit();
+        else sendForm.dispatchEvent(new Event("submit", { cancelable: true }));
+      } else activationEmail.focus();
+    }
     document.getElementById("ac-back-register").addEventListener("click", function () {
       sendForm.hidden = true;
       form.hidden = false;
@@ -318,6 +341,7 @@
     });
     document.getElementById("ac-back").addEventListener("click", function () {
       window.clearInterval(timer);
+      showDemo(null);
       activationForm.hidden = true;
       sendForm.hidden = false;
       activationEmail.value = pendingEmail;

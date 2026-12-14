@@ -39,6 +39,10 @@ Migration này đưa thẻ thư viện lên Supabase để mọi trình duyệt,
 - `public.app_settings`: phí làm thẻ, phí cấp lại, số ngày nhận thẻ, thời hạn thẻ.
 - RPC: `card_my`, `card_request`, `log_my_activity` (bạn đọc); `card_list`, `card_approve`, `card_reject`, `card_confirm_pickup`, `card_lock`, `card_unlock`, `card_reissue`, `card_register_counter` (thủ thư). Trình duyệt không ghi thẳng vào bảng; mọi thay đổi đi qua các hàm này, hàm tự kiểm tra vai trò và trạng thái thẻ.
 
+Tiếp theo chạy `supabase/migrations/202612140002_demo_otp.sql`: tài khoản demo (email `@school.edu.vn`, `@student.school.edu.vn`) không nhận được email, nên mã kích hoạt và mã quên mật khẩu được hiện ngay trên màn hình kèm dòng cảnh báo "chế độ demo". Tài khoản email thật vẫn nhận mã qua email như bình thường. Danh sách tên miền demo nằm ở `private.demo_email_domains` và `demoEmailDomains` trong `js/supabase-config.js`, hai nơi phải giống nhau.
+
+Cuối cùng chạy `supabase/seed/demo_accounts.sql` để tạo sẵn 6 tài khoản demo (bạn đọc, thủ thư, quản trị viên). Chạy lại file này bất cứ lúc nào để đưa các tài khoản demo về trạng thái ban đầu (ví dụ tài khoản `d.vt` quay lại "Chờ kích hoạt").
+
 Để có tài khoản thủ thư, đăng ký như bạn đọc rồi đổi role trong SQL Editor:
 
 ```sql

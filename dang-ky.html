@@ -173,6 +173,12 @@
 <!-- Bước 2: nhập mã kích hoạt -->
 <form id="ac-verify" novalidate hidden aria-labelledby="rg-title" onsubmit="if(!window.__registerReady){event.preventDefault();alert('Chưa tải được các tệp script của trang (js/data.js, js/store.js, js/pages). Hãy kiểm tra đường dẫn thư mục và mở trang bằng Live Server.');}">
 <p class="auth-lead" id="ac-sent"></p>
+<div class="auth-demo" id="ac-demo" role="status" hidden>
+<span class="auth-demo-label">CHẾ ĐỘ DEMO – MÃ KHÔNG ĐƯỢC GỬI QUA EMAIL</span>
+Mã kích hoạt của bạn là:
+<strong class="auth-demo-code" id="ac-demo-code"></strong>
+<p class="auth-demo-meta">Đây là tài khoản demo dùng email giả nên mã được hiện tại đây để giảng viên kiểm thử. Trong hệ thống thật, mã gồm 6 chữ số được gửi về email đăng ký và có hiệu lực 10 phút.</p>
+</div>
 <div class="mb-3">
 <label class="form-label" for="ac-code">Mã xác thực từ email (6 chữ số)</label>
 <input class="form-control" id="ac-code" name="code" type="text" inputmode="numeric" maxlength="6" autocomplete="one-time-code" required aria-describedby="ac-code-error">

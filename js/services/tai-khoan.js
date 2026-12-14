@@ -17,6 +17,23 @@
   function validPassword(password) {
     return typeof password === "string" && password.length >= 8 && /[A-Za-zÀ-ỹ]/.test(password) && /\d/.test(password);
   }
+  /* Tài khoản demo: email thuộc tên miền giả, mã OTP hiện trên màn hình thay vì gửi email */
+  function isDemoEmail(value) {
+    var email = String(value || "").trim().toLowerCase();
+    if (!isEmail(email)) return false;
+    var domain = email.slice(email.lastIndexOf("@") + 1);
+    var domains = (window.SUPABASE_CONFIG && window.SUPABASE_CONFIG.demoEmailDomains) || [];
+    return domains.some(function (item) { return String(item).toLowerCase() === domain; });
+  }
+  function demoError(error) {
+    var message = String(error && error.message || "");
+    if (/fetch|network/i.test(message)) return "Không kết nối được Supabase. Vui lòng kiểm tra mạng và cấu hình project.";
+    if (/demo_otp_request|demo_activate|demo_verify_reset|demo_reset_password|PGRST202|schema cache/i.test(message)) {
+      return "Chưa cài chức năng mã demo trên Supabase. Hãy chạy supabase/migrations/202612140002_demo_otp.sql trong SQL Editor.";
+    }
+    return message || "Không thể xử lý mã demo. Vui lòng thử lại.";
+  }
+
   function isInvalidEmailError(error) {
     return /email address .+ is invalid|invalid email/i.test(String(error && error.message || ""));
   }
@@ -38,6 +55,7 @@
 
   var TaiKhoan = {
     validPassword: validPassword,
+    isDemoEmail: isDemoEmail,
 
     register: async function (name, email, password, confirm, studentCode) {
       name = text(name);
@@ -53,6 +71,9 @@
       var domain = email.slice(email.lastIndexOf("@") + 1);
       if (!domains.some(function (allowed) { return String(allowed).toLowerCase() === domain; })) {
         return result(false, "Vui lòng sử dụng email thuộc tên miền của trường.", null, "email");
+      }
+      if (isDemoEmail(email)) {
+        return result(false, "Tên miền này chỉ dành cho các tài khoản demo có sẵn. Để tạo tài khoản mới, hãy dùng email thật.", null, "email");
       }
       if (!validPassword(password)) {
         return result(false, "Mật khẩu phải có ít nhất 8 ký tự, gồm cả chữ và số.", null, "password");
@@ -89,6 +110,14 @@
       email = text(email).toLowerCase();
       code = text(code);
       if (!/^\d{6}$/.test(code)) return result(false, "Vui lòng nhập mã gồm 6 chữ số.");
+      if (isDemoEmail(email)) {
+        try {
+          var demo = await window.Supabase.rpcPublic("demo_activate", { p_email: email, p_code: code });
+          return result(!!(demo && demo.ok), demo && demo.msg);
+        } catch (error) {
+          return result(false, demoError(error));
+        }
+      }
       try {
         await window.Supabase.verifySignupCode(email, code);
         var profile = await window.Supabase.getCurrentProfile();
@@ -107,6 +136,18 @@
       purpose = purpose || "reset_password";
       if (!value) return result(false, "Vui lòng nhập email hoặc số điện thoại.");
       if (!isEmail(value) && !isPhone(value)) return result(false, "Email hoặc số điện thoại chưa đúng định dạng.");
+      if (isDemoEmail(value)) {
+        try {
+          var demo = await window.Supabase.rpcPublic("demo_otp_request", {
+            p_email: value.toLowerCase(),
+            p_purpose: purpose === "activate" ? "activate" : "reset"
+          });
+          return result(true, demo.msg, { demo: demo.demo, wait: Number(demo.wait_seconds) || 30 });
+        } catch (error) {
+          var waitMatch = /đợi (\d+) giây/.exec(String(error && error.message || ""));
+          return result(false, demoError(error), waitMatch ? { wait: Number(waitMatch[1]) } : null);
+        }
+      }
       try {
         if (purpose === "activate") {
           if (!isEmail(value)) return result(false, "Vui lòng nhập email đã đăng ký.");
@@ -126,6 +167,15 @@
     verifyCode: async function (identifier, code) {
       code = text(code);
       if (!/^\d{6}$/.test(code)) return result(false, "Vui lòng nhập mã gồm 6 chữ số.");
+      if (isDemoEmail(identifier)) {
+        try {
+          var demo = await window.Supabase.rpcPublic("demo_verify_reset", { p_email: text(identifier).toLowerCase(), p_code: code });
+          if (!demo || !demo.ok) return result(false, demo && demo.msg);
+          return result(true, demo.msg, { ticket: "demo:" + demo.ticket });
+        } catch (error) {
+          return result(false, demoError(error));
+        }
+      }
       try {
         var response = await window.Supabase.verifyPasswordOtp(identifier, code);
         return result(true, response.msg || "Mã xác thực hợp lệ.", { ticket: response.ticket });
@@ -140,6 +190,14 @@
       }
       if (newPassword !== confirm) return result(false, "Xác nhận mật khẩu không khớp.", null, "confirm");
       if (!ticket) return result(false, "Phiên xác thực không hợp lệ hoặc đã hết hạn. Vui lòng thực hiện lại từ đầu.");
+      if (String(ticket).indexOf("demo:") === 0) {
+        try {
+          var demo = await window.Supabase.rpcPublic("demo_reset_password", { p_ticket: String(ticket).slice(5), p_password: newPassword });
+          return result(!!(demo && demo.ok), demo && demo.msg);
+        } catch (error) {
+          return result(false, demoError(error));
+        }
+      }
       try {
         var response = await window.Supabase.resetPasswordWithTicket(ticket, newPassword);
         return result(true, response.msg || "Đã đặt lại mật khẩu. Bạn có thể đăng nhập bằng mật khẩu mới.");
