@@ -1,15 +1,19 @@
 /* Trang noi-quy.html – Nội quy thư viện (nội dung đồng bộ với docs/quy-tac.md) */
 .nq-page { background: var(--paper, #f5eee1); }
-.nq-wrap { max-width: 860px; margin: 0 auto; }
+.nq-layout { max-width: 1120px; margin: 0 auto; display: grid; gap: 1.5rem; grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 992px) {
+  .nq-layout { grid-template-columns: 230px minmax(0, 1fr); align-items: start; }
+  .nq-page .qlt-side { position: sticky; top: 1rem; }
+}
+.nq-page .qlt-side { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow-sm); padding: 1rem; }
+.nq-page .qlt-side-title { margin: 0 0 .6rem; font-size: .75rem; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3); }
+.nq-page .qlt-side ul { margin: 0; padding: 0; list-style: none; display: grid; gap: .2rem; }
+.nq-page .qlt-side a { display: block; padding: .55rem .8rem; border-radius: var(--radius-sm); color: var(--ink-2); text-decoration: none; font-weight: 500; }
+.nq-page .qlt-side a:hover, .nq-page .qlt-side a:focus-visible { background: var(--paper-2); color: var(--ink); }
+.nq-content { min-width: 0; }
 .nq-head { margin-bottom: 2rem; }
 .nq-title { font-family: var(--font-display); font-size: clamp(2rem, 4vw, 2.8rem); margin: .25rem 0 .75rem; color: var(--ink); }
 .nq-lead { color: var(--ink-2, #4a403a); font-size: 1.05rem; max-width: 60ch; }
-.nq-toc { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1.25rem; }
-.nq-toc a {
-  padding: .35rem .8rem; border: 1px solid var(--line); border-radius: 999px;
-  background: #fffaf2; color: var(--ink); font-size: .88rem; text-decoration: none;
-}
-.nq-toc a:hover, .nq-toc a:focus-visible { border-color: var(--primary); color: var(--primary); }
 
 .nq-card {
   margin-bottom: 1.25rem; padding: 1.5rem 1.75rem;
