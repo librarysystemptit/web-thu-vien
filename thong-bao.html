@@ -4,9 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Thông báo bạn đọc — Thư viện số</title>
+  <script>document.documentElement.classList.add('js')</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wdth,wght@75..100,400..700&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/vendor/bootstrap.min.css">
   <link rel="stylesheet" href="css/style.css">
-  <link rel="stylesheet" href="css/pages/thong-bao.css">
+  <link rel="stylesheet" href="css/pages/trang-chung.css">
 </head>
 <body>
   <a class="skip-link" href="#main">Chuyển đến nội dung chính</a>
@@ -95,7 +99,7 @@
         <span class="tb-eyebrow">Tài khoản bạn đọc</span>
         <h1 id="tb-title" class="tb-title">Thông báo của bạn đọc</h1>
         <p class="tb-lead">
-          Theo dõi các thông báo về yêu cầu mượn sách, nhắc hạn trả, đặt trước và trạng thái thẻ thư viện (dữ liệu mẫu).
+          Thông báo từ thư viện về thẻ thư viện, yêu cầu mượn, nhắc hạn trả và vi phạm.
         </p>
       </section>
 
@@ -109,48 +113,8 @@
       </div>
 
       <section id="tb-list" class="tb-list" aria-label="Danh sách thông báo">
-        <article class="tb-item is-unread" data-id="tb-1" data-read="false">
-          <div class="tb-item-body">
-            <div class="tb-meta">
-              <span class="tb-status-badge">Chưa đọc</span>
-              <time class="tb-date" datetime="2026-12-06">06/12/2026</time>
-            </div>
-            <h2 class="tb-item-title">Yêu cầu mượn sách đã được duyệt</h2>
-            <p class="tb-item-desc">
-              Cuốn "Cấu trúc dữ liệu và Giải thuật" đã sẵn sàng tại quầy. Vui lòng đến nhận trong vòng 48 giờ.
-            </p>
-          </div>
-          <button class="tb-read-btn" type="button">Đánh dấu đã đọc</button>
-        </article>
-
-        <article class="tb-item is-unread" data-id="tb-2" data-read="false">
-          <div class="tb-item-body">
-            <div class="tb-meta">
-              <span class="tb-status-badge">Chưa đọc</span>
-              <time class="tb-date" datetime="2026-12-05">05/12/2026</time>
-            </div>
-            <h2 class="tb-item-title">Nhắc hạn trả sách sắp tới</h2>
-            <p class="tb-item-desc">
-              Bạn có 1 cuốn sách sắp đến hạn trả vào ngày 08/12/2026. Hãy gia hạn hoặc trả đúng hạn để tránh phí phạt.
-            </p>
-          </div>
-          <button class="tb-read-btn" type="button">Đánh dấu đã đọc</button>
-        </article>
-
-        <article class="tb-item" data-id="tb-3" data-read="true">
-          <div class="tb-item-body">
-            <div class="tb-meta">
-              <span class="tb-status-badge">Đã đọc</span>
-              <time class="tb-date" datetime="2026-12-01">01/12/2026</time>
-            </div>
-            <h2 class="tb-item-title">Thẻ thư viện đã được kích hoạt</h2>
-            <p class="tb-item-desc">
-              Thẻ bạn đọc của bạn đã được thủ thư duyệt và kích hoạt thành công.
-            </p>
-          </div>
-          <button class="tb-read-btn" type="button" disabled>Đã đọc</button>
-        </article>
-      </section>
+<p class="tb-empty">Đang tải thông báo…</p>
+</section>
 
       <p id="tb-empty" class="tb-empty" hidden>Không có thông báo nào trong mục này.</p>
     </div>
@@ -222,86 +186,15 @@
       </div>
     </div>
   </footer>
+
   <script src="js/vendor/bootstrap.bundle.min.js"></script>
+  <script src="js/supabase-config.js"></script>
+  <script src="js/supabase.js"></script>
   <script src="js/data.js"></script>
   <script src="js/store.js"></script>
-  <script src="js/account-nav.js"></script>
   <script src="js/main.js"></script>
-  <script>
-    (function () {
-      var filterButtons = document.querySelectorAll('.tb-filter-btn');
-      var items = Array.prototype.slice.call(document.querySelectorAll('#tb-list .tb-item'));
-      var empty = document.getElementById('tb-empty');
-      var markAllBtn = document.getElementById('tb-mark-all');
-      var activeFilter = 'all';
-
-      function syncView() {
-        var unreadCount = 0;
-        var readCount = 0;
-        var visibleCount = 0;
-
-        items.forEach(function (item) {
-          var isRead = item.getAttribute('data-read') === 'true';
-          if (isRead) readCount += 1;
-          else unreadCount += 1;
-
-          var badge = item.querySelector('.tb-status-badge');
-          var btn = item.querySelector('.tb-read-btn');
-          item.classList.toggle('is-unread', !isRead);
-          if (badge) badge.textContent = isRead ? 'Đã đọc' : 'Chưa đọc';
-          if (btn) {
-            btn.disabled = isRead;
-            btn.textContent = isRead ? 'Đã đọc' : 'Đánh dấu đã đọc';
-          }
-
-          var match =
-            activeFilter === 'all' ||
-            (activeFilter === 'unread' && !isRead) ||
-            (activeFilter === 'read' && isRead);
-          item.hidden = !match;
-          if (match) visibleCount += 1;
-        });
-
-        var allEl = document.querySelector('[data-count="all"]');
-        var unreadEl = document.querySelector('[data-count="unread"]');
-        var readEl = document.querySelector('[data-count="read"]');
-        if (allEl) allEl.textContent = items.length;
-        if (unreadEl) unreadEl.textContent = unreadCount;
-        if (readEl) readEl.textContent = readCount;
-        if (empty) empty.hidden = visibleCount > 0;
-        if (markAllBtn) markAllBtn.disabled = unreadCount === 0;
-      }
-
-      items.forEach(function (item) {
-        var btn = item.querySelector('.tb-read-btn');
-        if (!btn) return;
-        btn.addEventListener('click', function () {
-          item.setAttribute('data-read', 'true');
-          syncView();
-        });
-      });
-
-      filterButtons.forEach(function (btn) {
-        btn.addEventListener('click', function () {
-          activeFilter = btn.getAttribute('data-filter') || 'all';
-          filterButtons.forEach(function (b) {
-            b.classList.toggle('is-active', b === btn);
-          });
-          syncView();
-        });
-      });
-
-      if (markAllBtn) {
-        markAllBtn.addEventListener('click', function () {
-          items.forEach(function (item) {
-            item.setAttribute('data-read', 'true');
-          });
-          syncView();
-        });
-      }
-
-      syncView();
-    })();
-  </script>
+  <script src="js/account-nav.js"></script>
+  <script src="js/page-gate.js"></script>
+  <script src="js/pages/thong-bao.js"></script>
 </body>
 </html>

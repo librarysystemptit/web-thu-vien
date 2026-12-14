@@ -4,9 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Nhật ký hệ thống — Thư viện số</title>
+  <script>document.documentElement.classList.add('js')</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wdth,wght@75..100,400..700&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/vendor/bootstrap.min.css">
   <link rel="stylesheet" href="css/style.css">
-  <link rel="stylesheet" href="css/pages/nhat-ky.css">
+  <link rel="stylesheet" href="css/pages/trang-chung.css">
 </head>
 <body>
   <a class="skip-link" href="#main">Chuyển đến nội dung chính</a>
@@ -92,10 +96,10 @@
   <main id="main" class="nk-page">
     <div class="container">
       <section class="nk-hero" aria-labelledby="nk-title">
-        <span class="nk-eyebrow">Quản trị hệ thống (Bản mô phỏng)</span>
+        <span class="nk-eyebrow">Quản trị hệ thống</span>
         <h1 id="nk-title" class="nk-title">Nhật ký thao tác</h1>
         <p class="nk-lead">
-          Admin xem lịch sử thao tác trên hệ thống (chỉ xem, không được chỉnh sửa hoặc xóa). Dữ liệu hiển thị là dữ liệu mẫu phía frontend.
+          Xem lịch sử thao tác trên hệ thống: duyệt, kích hoạt, khóa, cấp lại thẻ, cập nhật hồ sơ, đổi mật khẩu… Nhật ký chỉ để xem, không sửa hoặc xóa được.
         </p>
       </section>
 
@@ -146,52 +150,12 @@
             </tr>
           </thead>
           <tbody id="nk-tbody">
-            <tr data-date="2026-12-06" data-user="nguyenvana@school.edu.vn" data-role="Bạn đọc" data-action="Đăng nhập">
-              <td>2026-12-06 08:15</td>
-              <td>nguyenvana@school.edu.vn</td>
-              <td>Bạn đọc</td>
-              <td><span class="nk-badge">Đăng nhập</span></td>
-              <td>Đăng nhập thành công vào cổng bạn đọc</td>
-            </tr>
-            <tr data-date="2026-12-06" data-user="thuthu01@school.edu.vn" data-role="Thủ thư" data-action="Mượn sách">
-              <td>2026-12-06 09:05</td>
-              <td>thuthu01@school.edu.vn</td>
-              <td>Thủ thư</td>
-              <td><span class="nk-badge">Mượn sách</span></td>
-              <td>Xác nhận giao sách mã BK-0142 cho bạn đọc SV0012</td>
-            </tr>
-            <tr data-date="2026-12-05" data-user="thuthu01@school.edu.vn" data-role="Thủ thư" data-action="Trả sách">
-              <td>2026-12-05 15:40</td>
-              <td>thuthu01@school.edu.vn</td>
-              <td>Thủ thư</td>
-              <td><span class="nk-badge">Trả sách</span></td>
-              <td>Tiếp nhận trả sách mã BK-0089, tình trạng: Tốt</td>
-            </tr>
-            <tr data-date="2026-12-05" data-user="thuthu02@school.edu.vn" data-role="Thủ thư" data-action="Duyệt thẻ">
-              <td>2026-12-05 11:20</td>
-              <td>thuthu02@school.edu.vn</td>
-              <td>Thủ thư</td>
-              <td><span class="nk-badge">Duyệt thẻ</span></td>
-              <td>Duyệt đăng ký thẻ thư viện cho bạn đọc SV0045</td>
-            </tr>
-            <tr data-date="2026-12-04" data-user="admin@school.edu.vn" data-role="Quản trị viên" data-action="Khóa tài khoản">
-              <td>2026-12-04 16:10</td>
-              <td>admin@school.edu.vn</td>
-              <td>Quản trị viên</td>
-              <td><span class="nk-badge">Khóa tài khoản</span></td>
-              <td>Khóa tài khoản SV0031 do đủ 3 lỗi vi phạm</td>
-            </tr>
-            <tr data-date="2026-12-03" data-user="admin@school.edu.vn" data-role="Quản trị viên" data-action="Thay đổi tham số">
-              <td>2026-12-03 10:00</td>
-              <td>admin@school.edu.vn</td>
-              <td>Quản trị viên</td>
-              <td><span class="nk-badge">Thay đổi tham số</span></td>
-              <td>Cập nhật thời hạn mượn mặc định thành 30 ngày</td>
-            </tr>
-          </tbody>
+<tr><td colspan="5">Đang tải nhật ký…</td></tr>
+</tbody>
         </table>
         <p id="nk-empty" class="nk-empty" hidden>Không có bản ghi nhật ký nào khớp bộ lọc.</p>
-      </section>
+      <p class="nk-count" id="nk-count" role="status"></p>
+</section>
     </div>
   </main>
 
@@ -261,52 +225,15 @@
       </div>
     </div>
   </footer>
+
   <script src="js/vendor/bootstrap.bundle.min.js"></script>
+  <script src="js/supabase-config.js"></script>
+  <script src="js/supabase.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/store.js"></script>
   <script src="js/main.js"></script>
-  <script>
-    (function () {
-      var dateEl = document.getElementById('nk-date');
-      var userEl = document.getElementById('nk-user');
-      var roleEl = document.getElementById('nk-role');
-      var actionEl = document.getElementById('nk-action');
-      var resetEl = document.getElementById('nk-reset');
-      var rows = Array.prototype.slice.call(document.querySelectorAll('#nk-tbody tr'));
-      var emptyEl = document.getElementById('nk-empty');
-
-      function applyFilter() {
-        var d = dateEl.value;
-        var u = userEl.value.trim().toLowerCase();
-        var r = roleEl.value;
-        var a = actionEl.value;
-        var visible = 0;
-
-        rows.forEach(function (row) {
-          var matchDate = !d || row.getAttribute('data-date') === d;
-          var matchUser = !u || row.getAttribute('data-user').toLowerCase().indexOf(u) !== -1;
-          var matchRole = !r || row.getAttribute('data-role') === r;
-          var matchAction = !a || row.getAttribute('data-action') === a;
-          var ok = matchDate && matchUser && matchRole && matchAction;
-          row.hidden = !ok;
-          if (ok) visible += 1;
-        });
-
-        if (emptyEl) emptyEl.hidden = visible > 0;
-      }
-
-      [dateEl, roleEl, actionEl].forEach(function (el) {
-        if (el) el.addEventListener('change', applyFilter);
-      });
-      if (userEl) userEl.addEventListener('input', applyFilter);
-      if (resetEl) {
-        resetEl.addEventListener('click', function () {
-          dateEl.value = '';
-          userEl.value = '';
-          roleEl.value = '';
-          actionEl.value = '';
-          applyFilter();
-        });
-      }
-    })();
-  </script>
+  <script src="js/account-nav.js"></script>
+  <script src="js/page-gate.js"></script>
+  <script src="js/pages/nhat-ky.js"></script>
 </body>
 </html>

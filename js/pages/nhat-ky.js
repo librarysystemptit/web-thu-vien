@@ -1,0 +1,94 @@
+/* Trang nhat-ky.html: nhật ký thao tác thật trên Supabase (bảng activity_logs, hàm activity_log_list).
+   Chỉ thủ thư và quản trị viên xem được; chỉ xem, không sửa hoặc xóa. */
+(function () {
+  "use strict";
+
+  var ROLE_LABEL = { bandoc: "Bạn đọc", thuthu: "Thủ thư", admin: "Quản trị viên" };
+  var $ = function (id) { return document.getElementById(id); };
+  var rows = [];
+
+  function pad(n) { return String(n).padStart(2, "0"); }
+  function localDate(d) { return d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate()); }
+  function cell(text) { var td = document.createElement("td"); td.textContent = text; return td; }
+
+  function render(logs) {
+    var tbody = $("nk-tbody");
+    tbody.innerHTML = "";
+    logs.forEach(function (log) {
+      var at = new Date(log.at);
+      var who = log.actorName ? log.actorName + (log.actorEmail ? " (" + log.actorEmail + ")" : "") : "Hệ thống (tự động)";
+      var role = ROLE_LABEL[log.actorRole] || (log.actorName ? "" : "Hệ thống");
+      var tr = document.createElement("tr");
+      tr.setAttribute("data-date", localDate(at));
+      tr.setAttribute("data-user", [log.actorName, log.actorEmail, log.userName, log.userEmail].join(" "));
+      tr.setAttribute("data-role", role);
+      tr.setAttribute("data-action", log.action);
+      tr.appendChild(cell(localDate(at) + " " + pad(at.getHours()) + ":" + pad(at.getMinutes())));
+      tr.appendChild(cell(who));
+      tr.appendChild(cell(role));
+      var tdAction = document.createElement("td");
+      var badge = document.createElement("span");
+      badge.className = "nk-badge";
+      badge.textContent = log.action;
+      tdAction.appendChild(badge);
+      tr.appendChild(tdAction);
+      var detail = log.detail || "";
+      if (log.userName && log.userName !== log.actorName) detail += (detail ? " · " : "") + "Bạn đọc: " + log.userName;
+      tr.appendChild(cell(detail));
+      tbody.appendChild(tr);
+    });
+    rows = Array.prototype.slice.call(tbody.querySelectorAll("tr"));
+
+    // Danh sách loại thao tác lấy theo dữ liệu thật
+    var select = $("nk-action");
+    var actions = logs.map(function (l) { return l.action; }).filter(function (a, i, all) { return all.indexOf(a) === i; }).sort();
+    select.innerHTML = '<option value="">Tất cả thao tác</option>' + actions.map(function (a) {
+      var o = document.createElement("option"); o.value = a; o.textContent = a; return o.outerHTML;
+    }).join("");
+    if (!$("nk-role").querySelector('option[value="Hệ thống"]')) {
+      var o = document.createElement("option"); o.value = "Hệ thống"; o.textContent = "Hệ thống (tự động)";
+      $("nk-role").appendChild(o);
+    }
+    applyFilter();
+  }
+
+  function applyFilter() {
+    var d = $("nk-date").value;
+    var u = $("nk-user").value.trim().toLowerCase();
+    var r = $("nk-role").value;
+    var a = $("nk-action").value;
+    var visible = 0;
+    rows.forEach(function (row) {
+      var ok = (!d || row.getAttribute("data-date") === d) &&
+        (!u || row.getAttribute("data-user").toLowerCase().indexOf(u) !== -1) &&
+        (!r || row.getAttribute("data-role") === r) &&
+        (!a || row.getAttribute("data-action") === a);
+      row.hidden = !ok;
+      if (ok) visible += 1;
+    });
+    $("nk-empty").hidden = visible > 0;
+    $("nk-count").textContent = "Hiển thị " + visible + " trên " + rows.length + " thao tác.";
+  }
+
+  ["nk-date", "nk-role", "nk-action"].forEach(function (id) { $(id).addEventListener("change", applyFilter); });
+  $("nk-user").addEventListener("input", applyFilter);
+  $("nk-reset").addEventListener("click", function () {
+    $("nk-date").value = ""; $("nk-user").value = ""; $("nk-role").value = ""; $("nk-action").value = "";
+    applyFilter();
+  });
+
+  window.PageGate.require(["thuthu", "admin"], "thủ thư và quản trị viên").then(async function (user) {
+    if (!user) return;
+    try {
+      render(await window.Supabase.rpc("activity_log_list", { p_limit: 300 }) || []);
+    } catch (error) {
+      var msg = String(error && error.message || "");
+      if (/activity_log_list|PGRST202|schema cache/i.test(msg)) {
+        msg = "Chưa cài hàm nhật ký trên Supabase. Hãy chạy supabase/migrations/202612140003_activity_log_list.sql.";
+      }
+      $("nk-tbody").innerHTML = "";
+      $("nk-empty").textContent = "Không tải được nhật ký: " + msg;
+      $("nk-empty").hidden = false;
+    }
+  });
+})();

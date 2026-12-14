@@ -131,6 +131,13 @@
     rpc: function (name, args) {
       return withSession("/rest/v1/rpc/" + encodeURIComponent(name), { method: "POST", body: args || {} });
     },
+    /* Đọc / sửa bảng qua REST khi đã đăng nhập (RLS của Supabase quyết định được thấy dòng nào) */
+    select: function (pathAndQuery) {
+      return withSession("/rest/v1/" + pathAndQuery);
+    },
+    patch: function (pathAndQuery, body) {
+      return withSession("/rest/v1/" + pathAndQuery, { method: "PATCH", headers: { Prefer: "return=minimal" }, body: body });
+    },
     /* Gọi RPC khi chưa đăng nhập (chỉ các hàm cấp quyền cho anon, ví dụ mã OTP demo) */
     rpcPublic: function (name, args) {
       return request("/rest/v1/rpc/" + encodeURIComponent(name), { method: "POST", body: args || {} });

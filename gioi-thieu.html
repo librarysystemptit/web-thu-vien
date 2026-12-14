@@ -4,9 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Giới thiệu — Thư viện số</title>
+  <script>document.documentElement.classList.add('js')</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wdth,wght@75..100,400..700&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/vendor/bootstrap.min.css">
   <link rel="stylesheet" href="css/style.css">
-  <link rel="stylesheet" href="css/pages/gioi-thieu.css">
+  <link rel="stylesheet" href="css/pages/trang-chung.css">
 </head>
 <body>
   <a class="skip-link" href="#main">Chuyển đến nội dung chính</a>
@@ -132,7 +136,7 @@
             <div class="gt-card-label">Quá hạn &amp; hư hỏng</div>
             <h3 class="gt-card-value">Quy định tiền phạt</h3>
             <p class="gt-card-desc">
-              Phạt quá hạn mặc định 2.000 VNĐ/cuốn/ngày. Sách bị hư hỏng hoặc mất sẽ xử lý bồi thường theo quy định thư viện.
+              Phạt trả trễ 1.000đ/cuốn/ngày, không vượt giá bìa. Sách hỏng nhẹ phạt 30–50% giá bìa; hỏng nặng hoặc mất phạt 100% giá bìa.
             </p>
           </article>
 
@@ -144,7 +148,8 @@
             </p>
           </article>
         </div>
-      </section>
+      <p class="gt-more"><a class="btn btn-outline-ink" href="noi-quy.html">Xem toàn bộ nội quy thư viện</a></p>
+</section>
 
       <section class="gt-section" aria-labelledby="gt-hours-title">
         <h2 id="gt-hours-title" class="gt-section-title">Giờ mở cửa (dữ liệu mẫu)</h2>
@@ -267,7 +272,13 @@
       </div>
     </div>
   </footer>
+
   <script src="js/vendor/bootstrap.bundle.min.js"></script>
+  <script src="js/supabase-config.js"></script>
+  <script src="js/supabase.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/store.js"></script>
   <script src="js/main.js"></script>
-</body>
+  <script src="js/account-nav.js"></script>
+  <script src="js/page-gate.js"></script></body>
 </html>
