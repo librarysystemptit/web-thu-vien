@@ -1,4 +1,4 @@
-/* Hồ sơ lưu trong Supabase; trạng thái thẻ vẫn là dữ liệu nghiệp vụ thư viện. */
+/* Hồ sơ, thẻ thư viện và nhật ký của bạn đọc đều lưu trên Supabase. */
 (function () {
   "use strict";
 
@@ -28,42 +28,21 @@
   function hasErrors(errors) {
     return Object.keys(errors).some(function (key) { return !!errors[key]; });
   }
-  function addLog(db, userId, action, detail) {
-    db.logs = db.logs || [];
-    db.logs.push({
-      id: Store.nextId(db.logs, "LG", 5),
-      at: new Date().toISOString(),
-      userId: userId,
-      action: action,
-      detail: detail || ""
-    });
+  /* Ghi nhật ký lên Supabase; lỗi ghi nhật ký không làm hỏng thao tác chính */
+  async function logActivity(action, detail) {
+    try { await window.Supabase.rpc("log_my_activity", { p_action: action, p_detail: detail || "" }); }
+    catch (error) { console.error("Không ghi được nhật ký:", error); }
   }
-  function addNotice(db, userId, message) {
-    db.notifications = db.notifications || [];
-    db.notifications.push({
-      id: Store.nextId(db.notifications, "TB", 3),
-      userId: userId,
-      message: message,
-      createdAt: new Date().toISOString(),
-      read: false
-    });
-  }
-  function cardOf(db, userId) {
-    var mine = (db.cards || []).filter(function (card) { return card.userId === userId; });
-    return mine.length ? mine[mine.length - 1] : null;
-  }
-  function sweepPickup(db, userId) {
-    var card = cardOf(db, userId);
-    var days = (db.settings && db.settings.cardPickupDays) || 7;
-    if (card && card.status === C.CARD_STATUS.PICKUP && card.approvedAt &&
-        Date.now() > new Date(card.approvedAt).getTime() + days * DAY) {
-      db.cards = db.cards.filter(function (item) { return item !== card; });
-      addLog(db, userId, "Hủy yêu cầu thẻ", "Quá " + days + " ngày không nhận thẻ " + card.id);
-      addNotice(db, userId, "Yêu cầu thẻ " + card.id + " đã bị hủy vì quá " + days + " ngày chưa nhận. Bạn có thể đăng ký lại.");
-      Store.save(db);
-      return true;
+  /* Thẻ của bạn đọc lưu trên Supabase (bảng library_cards, hàm card_my) */
+  async function fetchMyCard() {
+    var res = await window.Supabase.rpc("card_my");
+    var card = res && res.card ? res.card : null;
+    if (card && card.status === C.CARD_STATUS.ACTIVE && card.expiresAt && new Date(card.expiresAt) < new Date()) {
+      card.status = C.CARD_STATUS.EXPIRED;
     }
-    return false;
+    var current = Auth.current();
+    if (current) current.card = card;
+    return { card: card, settings: (res && res.settings) || {} };
   }
   function describeCard(card, settings) {
     if (!card) return null;
@@ -115,6 +94,7 @@
   }
   function remoteError(error) {
     var message = String(error && error.message || "");
+    if (/library_cards_one_live_per_user/i.test(message)) return "Bạn đã có thẻ hoặc đang có yêu cầu thẻ chưa xử lý xong.";
     if (/profiles_phone_unique|duplicate key/i.test(message)) return "Số điện thoại này đã được dùng cho tài khoản khác.";
     return message || "Không thể cập nhật dữ liệu Supabase. Vui lòng thử lại.";
   }
@@ -127,14 +107,16 @@
     getProfile: async function () {
       var user = currentReader();
       if (!user) return result(false, "Vui lòng đăng nhập bằng tài khoản bạn đọc.");
-      var db = Store.load();
-      sweepPickup(db, user.id);
-      db = Store.load();
-      return result(true, "", {
-        user: user,
-        card: describeCard(cardOf(db, user.id), db.settings),
-        settings: { cardFee: db.settings.cardFee, cardPickupDays: db.settings.cardPickupDays }
-      });
+      try {
+        var mine = await fetchMyCard();
+        return result(true, "", {
+          user: user,
+          card: describeCard(mine.card, mine.settings),
+          settings: { cardFee: mine.settings.cardFee, cardPickupDays: mine.settings.cardPickupDays }
+        });
+      } catch (error) {
+        return result(false, remoteError(error));
+      }
     },
 
     getCardState: async function () {
@@ -201,10 +183,9 @@
       if (hasErrors(errors)) return fail("Vui lòng kiểm tra lại thông tin.", errors);
       if (user.status !== C.USER_STATUS.ACTIVE) return fail("Tài khoản chưa ở trạng thái Hoạt động nên chưa đăng ký thẻ được.");
 
-      var db = Store.load();
-      sweepPickup(db, user.id);
-      db = Store.load();
-      var existing = cardOf(db, user.id);
+      var existing;
+      try { existing = (await fetchMyCard()).card; }
+      catch (error) { return fail(remoteError(error)); }
       if (existing) {
         var message = existing.status === C.CARD_STATUS.REVIEW || existing.status === C.CARD_STATUS.PICKUP
           ? "Yêu cầu của bạn đang được xử lý, không thể gửi thêm."
@@ -230,23 +211,18 @@
         return fail(remoteError(error), error && /phone_unique|duplicate key/i.test(error.message) ? { phone: remoteError(error) } : null);
       }
 
-      var card = {
-        id: Store.nextId(db.cards || [], "TH", 4),
-        userId: user.id,
-        // Bản chụp thông tin người đăng ký để thủ thư thấy họ tên khi duyệt (tài khoản thật nằm ở Supabase)
-        holder: { name: name, email: user.email || "", phone: phone, studentCode: studentCode, readerType: readerType },
-        status: C.CARD_STATUS.REVIEW,
-        requestedAt: new Date().toISOString(),
-        approvedAt: null,
-        issuedAt: null,
-        expiresAt: null,
-        fee: db.settings.cardFee
-      };
-      db.cards = db.cards || [];
-      db.cards.push(card);
-      addLog(db, user.id, "Đăng ký thẻ thư viện", "Gửi yêu cầu " + card.id);
-      Store.save(db);
-      return result(true, "Đã gửi yêu cầu. Thẻ đang ở trạng thái Chờ duyệt.", { card: describeCard(card, db.settings) });
+      try {
+        var card = await window.Supabase.rpc("card_request", {
+          p_name: name,
+          p_phone: phone,
+          p_student_code: studentCode,
+          p_reader_type: readerType
+        });
+        var mine = await fetchMyCard();
+        return result(true, "Đã gửi yêu cầu. Thẻ đang ở trạng thái Chờ duyệt.", { card: describeCard(mine.card || card, mine.settings) });
+      } catch (error) {
+        return fail(remoteError(error));
+      }
     },
 
     updateProfile: async function (form) {
@@ -264,9 +240,7 @@
       try {
         var profile = await window.Supabase.updateProfile({ full_name: name, phone: phone || null });
         var updated = Auth.updateCurrent(profile);
-        var db = Store.load();
-        addLog(db, user.id, "Cập nhật hồ sơ", "Sửa họ tên, số điện thoại");
-        Store.save(db);
+        await logActivity("Cập nhật hồ sơ", "Sửa họ tên, số điện thoại");
         return result(true, "Đã lưu thông tin cá nhân.", { name: updated.name, phone: updated.phone });
       } catch (error) {
         var message = remoteError(error);
@@ -297,9 +271,7 @@
       }
       try {
         await window.Supabase.updatePassword(next);
-        var db = Store.load();
-        addLog(db, user.id, "Đổi mật khẩu", "Bạn đọc tự đổi mật khẩu");
-        Store.save(db);
+        await logActivity("Đổi mật khẩu", "Bạn đọc tự đổi mật khẩu");
         return result(true, "Đã đổi mật khẩu.");
       } catch (error) {
         return fail(remoteError(error));
