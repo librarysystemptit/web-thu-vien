@@ -30,15 +30,21 @@
   var here = (location.pathname.split("/").pop() || "index.html");
   function current(href) { return href === here ? ' aria-current="page"' : ""; }
 
+  var staff = user.role === "thuthu" || user.role === "admin";
   var li = document.createElement("li");
   li.className = "nav-item dropdown ms-lg-3";
   li.innerHTML =
     '<button class="nav-link dropdown-toggle" type="button" data-user-name data-bs-toggle="dropdown" aria-expanded="false">' +
     esc(user.name) + "</button>" +
     '<ul class="dropdown-menu dropdown-menu-end">' +
-    '<li><a class="dropdown-item" href="ho-so.html"' + current("ho-so.html") + ">Hồ sơ cá nhân</a></li>" +
-    '<li><a class="dropdown-item" href="doi-mat-khau.html"' + current("doi-mat-khau.html") + ">Đổi mật khẩu</a></li>" +
-    '<li><a class="dropdown-item" href="dang-ky-the.html"' + current("dang-ky-the.html") + ">Thẻ thư viện của tôi</a></li>" +
+    (staff
+      ? '<li><a class="dropdown-item" href="thu-thu.html"' + current("thu-thu.html") + ">Trang thủ thư</a></li>" +
+        '<li><a class="dropdown-item" href="quan-ly-the.html"' + current("quan-ly-the.html") + ">Quản lý thẻ</a></li>" +
+        '<li><a class="dropdown-item" href="quan-ly-sach.html"' + current("quan-ly-sach.html") + ">Quản lý sách</a></li>" +
+        '<li><a class="dropdown-item" href="dang-thong-bao.html"' + current("dang-thong-bao.html") + ">Đăng thông báo</a></li>"
+      : '<li><a class="dropdown-item" href="ho-so.html"' + current("ho-so.html") + ">Hồ sơ cá nhân</a></li>" +
+        '<li><a class="dropdown-item" href="doi-mat-khau.html"' + current("doi-mat-khau.html") + ">Đổi mật khẩu</a></li>" +
+        '<li><a class="dropdown-item" href="dang-ky-the.html"' + current("dang-ky-the.html") + ">Thẻ thư viện của tôi</a></li>") +
     '<li><hr class="dropdown-divider"></li>' +
     '<li><button class="dropdown-item" type="button" data-logout>Đăng xuất</button></li>' +
     "</ul>";

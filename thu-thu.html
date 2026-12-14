@@ -1,17 +1,22 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Tổng quan Thủ thư — Thư viện số</title>
-  <link rel="stylesheet" href="css/vendor/bootstrap.min.css">
-  <link rel="stylesheet" href="css/style.css">
-  <link rel="stylesheet" href="css/pages/thu-thu.css">
+<script>document.documentElement.classList.add('js')</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trang thủ thư – Thư viện số</title>
+<meta name="description" content="Trang làm việc của thủ thư: việc cần xử lý và các nghiệp vụ quản lý thẻ, sách, thông báo.">
+<meta name="theme-color" content="#f5eee1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wdth,wght@75..100,400..700&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/vendor/bootstrap.min.css">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/pages/thu-thu.css">
 </head>
 <body>
-  <a class="skip-link" href="#main">Chuyển đến nội dung chính</a>
-
-  <header class="site-header" data-header>
+<a class="skip-link" href="#main">Chuyển đến nội dung chính</a>
+<header class="site-header" data-header>
     <nav class="navbar navbar-expand-lg" aria-label="Điều hướng chính">
       <div class="container">
         <a class="brand" href="index.html" aria-label="Thư viện số, trang chủ">
@@ -67,7 +72,7 @@
               <button class="nav-link dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">Hướng dẫn</button>
               <ul class="dropdown-menu">
                 <li><a class="dropdown-item" href="shop.html">Hướng dẫn sử dụng</a></li>
-                <li><a class="dropdown-item" href="docs/quy-tac.md">Nội quy thư viện</a></li>
+                <li><a class="dropdown-item" href="noi-quy.html">Nội quy thư viện</a></li>
                 <li><a class="dropdown-item" href="index.html#visit">Hỏi đáp thường gặp</a></li>
               </ul>
             </li>
@@ -88,68 +93,55 @@
       </div>
     </nav>
   </header>
+<main id="main" class="tth-page">
+<section class="section">
+<div class="container">
+<header class="tth-hero">
+<p class="eyebrow">Khu vực thủ thư</p>
+<h1 class="tth-title" id="tth-title">Trang làm việc của thủ thư</h1>
+<p class="tth-lead" id="tth-lead">Theo dõi các việc cần xử lý trong ngày và mở nhanh từng nghiệp vụ.</p>
+</header>
 
-  <main id="main" class="tth-page">
-    <div class="container">
-      <section class="tth-hero" aria-labelledby="tth-title">
-        <span class="tth-eyebrow">Khu vực Thủ thư (Dữ liệu mẫu)</span>
-        <h1 id="tth-title" class="tth-title">Tổng quan vận hành thư viện</h1>
-        <p class="tth-lead">
-          Theo dõi nhanh các chỉ số cần xử lý trong ngày và truy cập trực tiếp các nghiệp vụ thủ thư.
-        </p>
-      </section>
+<div class="tth-denied" id="tth-denied" role="alert" hidden>
+<p><strong>Trang này chỉ dành cho thủ thư.</strong> Vui lòng đăng nhập bằng tài khoản thủ thư để tiếp tục.</p>
+<a class="btn btn-primary" href="dang-nhap.html?next=thu-thu.html">Đăng nhập</a>
+</div>
 
-      <section aria-labelledby="tth-stats-title">
-        <h2 id="tth-stats-title" class="tth-section-title">Số liệu cần xử lý</h2>
-        <div class="tth-stats">
-          <article class="tth-stat-card">
-            <div class="tth-stat-label">Yêu cầu mượn đang chờ duyệt</div>
-            <p class="tth-stat-value">12</p>
-          </article>
-          <article class="tth-stat-card">
-            <div class="tth-stat-label">Sách quá hạn</div>
-            <p class="tth-stat-value">7</p>
-          </article>
-          <article class="tth-stat-card">
-            <div class="tth-stat-label">Thẻ đang chờ duyệt</div>
-            <p class="tth-stat-value">5</p>
-          </article>
-        </div>
-      </section>
+<div id="tth-root" hidden>
+<section aria-labelledby="tth-stats-title" class="tth-block">
+<h2 class="tth-h2" id="tth-stats-title">Việc cần xử lý</h2>
+<div class="tth-alert" id="tth-alert" role="alert" hidden></div>
+<div class="tth-stats">
+<a class="tth-stat" href="quan-ly-the.html"><span class="tth-stat-num" id="st-card-review">–</span><span class="tth-stat-label">Yêu cầu thẻ chờ duyệt</span></a>
+<a class="tth-stat" href="quan-ly-the.html"><span class="tth-stat-num" id="st-card-pickup">–</span><span class="tth-stat-label">Thẻ chờ bạn đọc đến nhận</span></a>
+<a class="tth-stat" href="quan-ly-the.html"><span class="tth-stat-num" id="st-card-locked">–</span><span class="tth-stat-label">Thẻ đang bị khóa</span></a>
+<div class="tth-stat"><span class="tth-stat-num" id="st-loan-pending">–</span><span class="tth-stat-label">Yêu cầu mượn chờ duyệt</span><span class="tth-tag">Dữ liệu mẫu</span></div>
+<div class="tth-stat"><span class="tth-stat-num" id="st-overdue">–</span><span class="tth-stat-label">Sách đang quá hạn</span><span class="tth-tag">Dữ liệu mẫu</span></div>
+<div class="tth-stat"><span class="tth-stat-num" id="st-unpaid">–</span><span class="tth-stat-label">Khoản phạt chưa nộp</span><span class="tth-tag">Dữ liệu mẫu</span></div>
+</div>
+<p class="tth-note">Số liệu thẻ lấy trực tiếp từ hệ thống. Số liệu mượn trả và vi phạm đang là dữ liệu mẫu cho tới khi hoàn thiện phân hệ mượn trả.</p>
+</section>
 
-      <section aria-labelledby="tth-actions-title">
-        <h2 id="tth-actions-title" class="tth-section-title">Truy cập nhanh</h2>
-        <div class="tth-actions">
-          <a class="tth-action-btn" href="shop.html">
-            <span>Duyệt yêu cầu</span>
-            <span class="tth-action-sub">Xem và xử lý yêu cầu mượn sách</span>
-          </a>
-          <a class="tth-action-btn" href="shop.html">
-            <span>Mượn tại quầy</span>
-            <span class="tth-action-sub">Quét thẻ bạn đọc và mã sách</span>
-          </a>
-          <a class="tth-action-btn" href="shop.html">
-            <span>Trả sách</span>
-            <span class="tth-action-sub">Tiếp nhận sách trả và ghi nhận tình trạng</span>
-          </a>
-          <a class="tth-action-btn" href="dang-ky-the.html">
-            <span>Quản lý thẻ</span>
-            <span class="tth-action-sub">Duyệt và cấp thẻ bạn đọc</span>
-          </a>
-          <a class="tth-action-btn" href="quan-ly-sach.html">
-            <span>Quản lý sách</span>
-            <span class="tth-action-sub">Đầu sách, mã vạch và trạng thái bản sách</span>
-          </a>
-          <a class="tth-action-btn" href="dang-thong-bao.html">
-            <span>Đăng thông báo</span>
-            <span class="tth-action-sub">Soạn, sửa, xóa tin tức thư viện</span>
-          </a>
-        </div>
-      </section>
-    </div>
-  </main>
+<section aria-labelledby="tth-func-title" class="tth-block">
+<h2 class="tth-h2" id="tth-func-title">Chức năng của thủ thư</h2>
+<div class="tth-grid">
+<a class="tth-func" href="quan-ly-the.html"><span class="tth-func-num">1</span><span class="tth-func-name">Khóa / mở thẻ thư viện</span><span class="tth-func-desc">Khóa quyền mượn của bạn đọc vi phạm (bắt buộc nhập lý do) và mở lại khi đã xử lý.</span></a>
+<a class="tth-func" href="quan-ly-the.html"><span class="tth-func-num">2</span><span class="tth-func-name">Cấp lại thẻ thư viện</span><span class="tth-func-desc">Cấp thẻ mới khi bạn đọc mất, hỏng hoặc thẻ hết hạn; thu phí cấp lại 20.000đ.</span></a>
+<a class="tth-func" href="quan-ly-the.html"><span class="tth-func-num">3</span><span class="tth-func-name">Kiểm tra thông tin bạn đọc</span><span class="tth-func-desc">Tra cứu theo mã thẻ, họ tên, mã sinh viên; duyệt yêu cầu thẻ, xác nhận nhận thẻ, đăng ký tại quầy.</span></a>
+<div class="tth-func is-soon" aria-disabled="true"><span class="tth-func-num">4</span><span class="tth-func-name">Duyệt yêu cầu mượn, trả sách</span><span class="tth-func-desc">Duyệt yêu cầu mượn trên web, mượn tại quầy, nhận sách trả và ghi nhận tình trạng.</span><span class="tth-soon">Đang phát triển</span></div>
+<a class="tth-func" href="quan-ly-sach.html"><span class="tth-func-num">5</span><span class="tth-func-name">Cập nhật sách mới</span><span class="tth-func-desc">Thêm đầu sách, bản sách, mã vạch và vị trí kệ.</span></a>
+<a class="tth-func" href="quan-ly-sach.html"><span class="tth-func-num">6</span><span class="tth-func-name">Phân loại sách</span><span class="tth-func-desc">Gán thể loại, nhà xuất bản, tác giả cho đầu sách.</span></a>
+<a class="tth-func" href="quan-ly-sach.html"><span class="tth-func-num">7</span><span class="tth-func-name">Thống kê và kiểm tra sách</span><span class="tth-func-desc">Theo dõi trạng thái bản sách: có sẵn, đang mượn, hỏng, mất, bảo trì.</span></a>
+<a class="tth-func" href="dang-thong-bao.html"><span class="tth-func-num">8</span><span class="tth-func-name">Đăng thông báo, tin tức</span><span class="tth-func-desc">Soạn, sửa, xóa tin tức và thông báo của thư viện.</span></a>
+<div class="tth-func is-soon" aria-disabled="true"><span class="tth-func-num">9</span><span class="tth-func-name">Tổng hợp báo cáo</span><span class="tth-func-desc">Tổng hợp vi phạm hằng tuần và lập báo cáo tháng gửi quản trị viên.</span><span class="tth-soon">Đang phát triển</span></div>
+</div>
+</section>
+</div>
+</div>
+</section>
+</main>
 
-  <footer class="site-footer">
+<footer class="site-footer">
     <div class="footer-shelf" aria-hidden="true">
       <div class="spines" data-spines></div>
     </div>
@@ -159,20 +151,20 @@
           <div>
             <a class="brand" href="index.html" aria-label="Thư viện số, trang chủ">
               <svg class="brand-mark" viewBox="0 0 44 44" aria-hidden="true">
-                <rect width="44" height="44" rx="12" fill="#7b1e2c"/>
-                <g fill="none" stroke="#f5eee1" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M8 26.5c4.6-2 9.3-1.8 14 .8 4.7-2.6 9.4-2.8 14-.8v7c-4.6-2-9.3-1.8-14 .8-4.7-2.6-9.4-2.8-14-.8Z"/>
-                  <path d="M22 27.3v7"/>
-                  <path d="M22 26.6c-.2-6.2 1-11.6 4-16.4"/>
-                </g>
-                <g fill="#a9bb9c">
-                  <ellipse cx="19.1" cy="21.6" rx="3.1" ry="1.25" transform="rotate(-28 19.1 21.6)"/>
-                  <ellipse cx="25.6" cy="20.2" rx="3.1" ry="1.25" transform="rotate(22 25.6 20.2)"/>
-                  <ellipse cx="20.4" cy="16.9" rx="2.7" ry="1.1" transform="rotate(-34 20.4 16.9)"/>
-                  <ellipse cx="26.4" cy="15.4" rx="2.5" ry="1.05" transform="rotate(18 26.4 15.4)"/>
-                  <ellipse cx="22.6" cy="12.6" rx="2.1" ry=".95" transform="rotate(-40 22.6 12.6)"/>
-                </g>
-              </svg>
+            <rect width="44" height="44" rx="12" fill="#7b1e2c"/>
+            <g fill="none" stroke="#f5eee1" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M8 26.5c4.6-2 9.3-1.8 14 .8 4.7-2.6 9.4-2.8 14-.8v7c-4.6-2-9.3-1.8-14 .8-4.7-2.6-9.4-2.8-14-.8Z"/>
+              <path d="M22 27.3v7"/>
+              <path d="M22 26.6c-.2-6.2 1-11.6 4-16.4"/>
+            </g>
+            <g fill="#a9bb9c">
+              <ellipse cx="19.1" cy="21.6" rx="3.1" ry="1.25" transform="rotate(-28 19.1 21.6)"/>
+              <ellipse cx="25.6" cy="20.2" rx="3.1" ry="1.25" transform="rotate(22 25.6 20.2)"/>
+              <ellipse cx="20.4" cy="16.9" rx="2.7" ry="1.1" transform="rotate(-34 20.4 16.9)"/>
+              <ellipse cx="26.4" cy="15.4" rx="2.5" ry="1.05" transform="rotate(18 26.4 15.4)"/>
+              <ellipse cx="22.6" cy="12.6" rx="2.1" ry=".95" transform="rotate(-40 22.6 12.6)"/>
+            </g>
+          </svg>
               <span>
                 <span class="brand-name">Thư viện số</span>
                 <span class="brand-sub">Thư viện</span>
@@ -182,7 +174,7 @@
           <div class="footer-col">
             <h2>Thư viện</h2>
             <ul class="footer-links">
-              <li><a href="index.html#events">Tin tức &amp; Sự kiện</a></li>
+              <li><a href="index.html#events">Tin tức & Sự kiện</a></li>
               <li><a href="ve-chung-toi.html">Về chúng tôi</a></li>
             </ul>
           </div>
@@ -215,7 +207,14 @@
       </div>
     </div>
   </footer>
-  <script src="js/vendor/bootstrap.bundle.min.js"></script>
-  <script src="js/main.js"></script>
+<script src="js/vendor/bootstrap.bundle.min.js"></script>
+<script src="js/supabase-config.js"></script>
+<script src="js/supabase.js"></script>
+<script src="js/data.js"></script>
+<script src="js/store.js"></script>
+<script src="js/services/the-thu-vien.js"></script>
+<script src="js/main.js"></script>
+<script src="js/account-nav.js"></script>
+<script src="js/pages/thu-thu.js"></script>
 </body>
 </html>

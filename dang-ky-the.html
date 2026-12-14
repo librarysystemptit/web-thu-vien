@@ -75,7 +75,7 @@
               <button class="nav-link dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">Hướng dẫn</button>
               <ul class="dropdown-menu">
                 <li><a class="dropdown-item" href="shop.html">Hướng dẫn sử dụng</a></li>
-                <li><a class="dropdown-item" href="docs/quy-tac.md">Nội quy thư viện</a></li>
+                <li><a class="dropdown-item" href="noi-quy.html">Nội quy thư viện</a></li>
                 <li><a class="dropdown-item" href="index.html#visit">Hỏi đáp thường gặp</a></li>
               </ul>
             </li>
@@ -102,8 +102,8 @@
 <div class="account-wrap account-wrap--wide">
 <div class="account-head">
 <p class="eyebrow">Thẻ thư viện</p>
-<h1 class="account-title" tabindex="-1">Đăng ký thẻ thư viện</h1>
-<p class="account-lead">Cần có thẻ đang hoạt động để mượn sách. Gửi yêu cầu tại đây, thủ thư duyệt rồi bạn đến quầy nhận thẻ.</p>
+<h1 class="account-title" id="ct-title" tabindex="-1">Đăng ký thẻ thư viện</h1>
+<p class="account-lead" id="ct-lead">Cần có thẻ đang hoạt động để mượn sách. Gửi yêu cầu tại đây, thủ thư duyệt rồi bạn đến quầy nhận thẻ.</p>
 </div>
 
 <div class="auth-alert" id="ct-alert" role="alert" hidden></div>
@@ -111,7 +111,8 @@
 <div class="account-grid">
 <section class="account-card card-application" aria-labelledby="ct-form-title">
 <h2 class="account-h2" id="ct-form-title">Thông tin đăng ký</h2>
-<p class="account-fee">Phí làm thẻ: <span id="ct-fee">20.000đ</span>, nộp khi nhận thẻ tại quầy.</p>
+<p class="account-fee" id="ct-fee-row">Phí làm thẻ: <span id="ct-fee">20.000đ</span>, nộp khi nhận thẻ tại quầy.</p>
+<div id="ct-card" hidden></div>
 <p class="locked-note" id="ct-locked" role="status" hidden></p>
 <button class="btn btn-outline-ink mb-3" id="ct-status-open" type="button" data-bs-toggle="modal" data-bs-target="#ct-status-modal" hidden>Xem trạng thái thẻ</button>
 

@@ -102,22 +102,84 @@
     $("ct-birthDate").max = new Date().toISOString().slice(0, 10);
   }
 
-  function lockForm(reason) {
-    Array.prototype.forEach.call(form.elements, function (el) { el.disabled = true; });
-    form.classList.add("is-locked");
-    $("ct-locked").textContent = reason;
-    $("ct-locked").hidden = false;
+  /* ----- Mã QR minh họa (giống trang hồ sơ) ----- */
+  function fakeQr(seed) {
+    var n = 21, size = 8, h = 2166136261;
+    for (var i = 0; i < seed.length; i++) { h ^= seed.charCodeAt(i); h = Math.imul(h, 16777619) >>> 0; }
+    function rnd() { h ^= h << 13; h >>>= 0; h ^= h >>> 17; h ^= h << 5; h >>>= 0; return h / 4294967296; }
+    function finder(x, y) { return x < 7 && y < 7 || x >= n - 7 && y < 7 || x < 7 && y >= n - 7; }
+    function finderOn(x, y) {
+      var fx = x >= n - 7 ? x - (n - 7) : x, fy = y >= n - 7 ? y - (n - 7) : y;
+      return fx === 0 || fx === 6 || fy === 0 || fy === 6 || (fx >= 2 && fx <= 4 && fy >= 2 && fy <= 4);
+    }
+    var cells = "";
+    for (var y = 0; y < n; y++) {
+      for (var x = 0; x < n; x++) {
+        if (finder(x, y) ? finderOn(x, y) : rnd() > 0.52) cells += '<rect x="' + x * size + '" y="' + y * size + '" width="' + size + '" height="' + size + '"/>';
+      }
+    }
+    return '<svg class="qr" viewBox="0 0 ' + n * size + " " + n * size + '" role="img" aria-label="Mã QR minh họa của thẻ ' + esc(seed) + '" fill="currentColor">' + cells + "</svg>";
+  }
+
+  /* ----- Đã có thẻ: hiện thông tin thẻ thay cho form đăng ký ----- */
+  function renderCard(card, settings) {
+    var box = $("ct-card");
+    var pending = card.status === "Chờ duyệt" || card.status === "Chờ nhận thẻ";
+    var tone = card.status === "Hoạt động" ? "ok" : card.status === "Chờ nhận thẻ" ? "wait" :
+      card.status === "Chờ duyệt" ? "review" : "bad";
+    var h = card.holder || {};
+    var lines = "<dt>Mã thẻ</dt><dd>" + esc(card.id) + "</dd>" +
+      '<dt>Trạng thái</dt><dd><span class="card-badge card-badge--' + tone + '">' + esc(card.status) + "</span></dd>";
+    if (h.name) lines += "<dt>Chủ thẻ</dt><dd>" + esc(h.name) + "</dd>";
+    if (h.readerType) lines += "<dt>Loại bạn đọc</dt><dd>" + esc(h.readerType) + "</dd>";
+    if (h.studentCode) lines += "<dt>Mã sinh viên / giảng viên</dt><dd>" + esc(h.studentCode) + "</dd>";
+    if (pending && card.requestedAt) lines += "<dt>Ngày gửi yêu cầu</dt><dd>" + Store.fmtDate(card.requestedAt) + "</dd>";
+    if (card.pickupUntil) lines += "<dt>Nhận thẻ trước ngày</dt><dd>" + Store.fmtDate(card.pickupUntil) + "</dd>";
+    if (card.issuedAt) lines += "<dt>Ngày cấp</dt><dd>" + Store.fmtDate(card.issuedAt) + "</dd>";
+    if (card.expiresAt) lines += "<dt>Hạn sử dụng</dt><dd>" + Store.fmtDate(card.expiresAt) + "</dd>";
+    if (card.lockReason) lines += "<dt>Lý do khóa</dt><dd>" + esc(card.lockReason) + "</dd>";
+    // Phí chỉ nhắc khi thẻ chưa nhận; thẻ đã hoạt động thì không cần
+    if (pending) lines += "<dt>Phí làm thẻ</dt><dd>" + Store.fmtMoney(card.fee || settings.cardFee) + " (nộp khi nhận thẻ tại quầy)</dd>";
+
+    var steps = "";
+    if (pending) {
+      var idx = STEPS.map(function (s) { return s.key; }).indexOf(card.status);
+      steps = '<ol class="card-steps" aria-label="Các bước làm thẻ">' + STEPS.map(function (s, i) {
+        var cls = i < idx ? "is-done" : i === idx ? "is-current" : "";
+        return '<li class="' + cls + '"' + (i === idx ? ' aria-current="step"' : "") + '><span class="card-step-name">' +
+          esc(s.key) + '</span><span class="card-step-note">' + esc(s.note) + "</span></li>";
+      }).join("") + "</ol>";
+    }
+    box.innerHTML = steps +
+      '<div class="card-view">' +
+      (card.hasQr ? '<div class="card-qr">' + fakeQr(card.id) + '<span class="card-qr-note">Mã QR minh họa, đưa thủ thư quét khi mượn sách</span></div>' : "") +
+      '<dl class="account-dl">' + lines + "</dl></div>" +
+      '<p class="account-note">' + esc(card.meaning) + "</p>";
   }
 
   async function refresh() {
     var st = await window.HoSo.getCardState();
     if (!st.ok) { showAlert("error", st.msg); return; }
+    var card = st.data.card;
     $("ct-fee").textContent = Store.fmtMoney(st.data.settings.cardFee);
-    renderStatus(st.data.card);
-    if (st.data.canRegister) {
-      prefill(st.data.user);
+    renderStatus(card);
+    statusOpen.hidden = true; // thông tin thẻ đã hiện ngay trên trang
+    if (card) {
+      $("ct-title").textContent = "Thẻ thư viện của tôi";
+      $("ct-lead").textContent = card.status === "Hoạt động"
+        ? "Thẻ đang hoạt động. Mang thẻ hoặc mã QR đến quầy khi mượn, trả sách."
+        : "Theo dõi trạng thái yêu cầu thẻ của bạn.";
+      $("ct-form-title").textContent = "Thông tin thẻ";
+      $("ct-fee-row").hidden = true;
+      $("ct-locked").hidden = true;
+      form.hidden = true;
+      renderCard(card, st.data.settings);
+      $("ct-card").hidden = false;
     } else {
-      lockForm(st.data.reason);
+      $("ct-card").hidden = true;
+      $("ct-fee-row").hidden = false;
+      form.hidden = false;
+      prefill(st.data.user);
     }
   }
 
@@ -171,9 +233,9 @@
       window.scrollTo({ top: 0, behavior: "smooth" });
       return;
     }
-    refresh();
+    await refresh();
     showAlert("success", res.msg);
-    bootstrap.Modal.getOrCreateInstance(statusModal).show();
+    window.scrollTo({ top: 0, behavior: "smooth" });
   });
 
   refresh();

@@ -57,6 +57,8 @@
       approvedAt: card.approvedAt || null,
       pickupUntil: null,
       fee: card.fee,
+      holder: card.holder || null,
+      lockReason: card.lockReason || "",
       hasQr: card.status === status.PICKUP || card.status === status.ACTIVE ||
         card.status === status.EXPIRED || card.status === status.LOCKED,
       meaning: ""
