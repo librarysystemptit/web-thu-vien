@@ -160,6 +160,46 @@
     empty.hidden = items.length > 0;
   }
 
+  /* Tab Đặt trước */
+  async function refreshReservations() {
+    var res = await window.LibraryServices.myReservations();
+    var items = res.ok && Array.isArray(res.data) ? res.data : [];
+    var list = document.querySelector('[data-loan-list="reserve"]');
+    var empty = document.querySelector('[data-loan-empty="reserve"]');
+    var status = document.querySelector('[data-loan-status="reserve"]');
+    document.querySelector('[data-count="reserve"]').textContent = items.filter(function (r) { return r.status === "Đang chờ"; }).length;
+    list.replaceChildren();
+    if (!res.ok) { status.textContent = res.msg; return; }
+    items.forEach(function (r) {
+      var col = element("div", "col-12 col-md-6 col-lg-4");
+      var card = element("article", "card h-100");
+      var body = element("div", "card-body");
+      var link = element("a", "", r.title);
+      link.href = "book.html?id=" + encodeURIComponent(r.titleId);
+      var h = element("h3", "h6 card-title");
+      h.appendChild(link);
+      body.appendChild(h);
+      addDetail(body, "Ngày đặt", dateText(r.createdAt));
+      addDetail(body, "Trạng thái", r.status + (r.status === "Đang chờ" ? " (vị trí " + r.position + ")" : ""));
+      if (r.status === "Đã giữ sách" && r.holdUntil) addDetail(body, "Nhận sách trước", dateText(r.holdUntil));
+      if (r.status === "Đang chờ") {
+        var btn = element("button", "btn btn-outline-secondary btn-sm", "Hủy đặt trước");
+        btn.type = "button";
+        btn.addEventListener("click", async function () {
+          btn.disabled = true;
+          var out = await window.LibraryServices.cancelReservation(r.id);
+          status.textContent = out.msg;
+          if (out.ok) refreshReservations(); else btn.disabled = false;
+        });
+        body.appendChild(btn);
+      }
+      card.appendChild(body);
+      col.appendChild(card);
+      list.appendChild(col);
+    });
+    empty.hidden = items.length > 0;
+  }
+
   function renderLoans(data) {
     document.querySelector('[data-count="borrowing"]').textContent = data.borrowing.length;
     document.querySelector('[data-count="pending"]').textContent = data.pending.length;
@@ -228,6 +268,8 @@
       return;
     }
     renderLoans(response.data);
+    refreshReservations();
+    if (location.hash === "#dat-truoc") document.getElementById("tab-reserve").click();
   }
 
   if (document.readyState === "loading") {

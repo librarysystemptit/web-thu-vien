@@ -8,7 +8,9 @@ alter table public.loans add column if not exists received_by uuid references pu
 alter table public.violations add column if not exists loan_id text references public.loans (id) on delete set null;
 
 insert into public.app_settings (key, value, description) values
-  ('remind_days_before', 3, 'Nhắc hạn trả trước số ngày này')
+  ('remind_days_before', 3, 'Nhắc hạn trả trước số ngày này'),
+  ('damage_light_min', 30, 'Phạt hỏng nhẹ thấp nhất (% giá bìa)'),
+  ('damage_light_max', 50, 'Phạt hỏng nhẹ cao nhất (% giá bìa)')
 on conflict (key) do nothing;
 
 -- ---------------------------------------------------------------------------
@@ -169,6 +171,7 @@ declare
   v_seen text[] := '{}';
   v_id text;
 begin
+  perform private.require_staff();
   info := public.counter_lookup(p_code);
   if jsonb_array_length(info->'blocks') > 0 then
     raise exception 'Bạn đọc chưa đủ điều kiện mượn: %.', (select string_agg(x, '; ') from jsonb_array_elements_text(info->'blocks') x);
@@ -254,7 +257,9 @@ begin
     'strikes', private.strike_count(l.user_id),
     'maxStrikes', private.setting('max_strikes'),
     'finePerDay', private.setting('fine_per_day'),
-    'lateAsLostDays', private.setting('late_as_lost_days')
+    'lateAsLostDays', private.setting('late_as_lost_days'),
+    'damageMin', private.setting('damage_light_min'),
+    'damageMax', private.setting('damage_light_max')
   );
 end;
 $$;
@@ -297,7 +302,9 @@ begin
     v_cond := coalesce(it->>'condition', 'Tốt');
     if v_cond not in ('Tốt', 'Hỏng nhẹ', 'Hỏng nặng', 'Mất') then raise exception 'Tình trạng sách không hợp lệ: %.', v_cond; end if;
     v_pct := coalesce((it->>'pct')::integer, 0);
-    if v_cond = 'Hỏng nhẹ' and v_pct not in (30, 40, 50) then raise exception 'Hỏng nhẹ phạt 30%%, 40%% hoặc 50%% giá bìa.'; end if;
+    if v_cond = 'Hỏng nhẹ' and (v_pct < private.setting('damage_light_min') or v_pct > private.setting('damage_light_max')) then
+      raise exception '%', format('Hỏng nhẹ phạt từ %s%% đến %s%% giá bìa.', private.setting('damage_light_min'), private.setting('damage_light_max'));
+    end if;
     select t.title, t.price into v_title, v_price from public.copies c join public.titles t on t.id = c.title_id where c.barcode = l.barcode;
     v_days := private.days_late(l.due_date, now());
     v_vio := '[]'::jsonb;
@@ -334,7 +341,7 @@ begin
     perform private.add_log(l.user_id, 'Nhận sách trả', l.id || ' (' || l.barcode || '): ' || v_cond ||
       case when v_days > 0 then ', trễ ' || v_days || ' ngày' else '' end);
     v_results := v_results || jsonb_build_object('barcode', l.barcode, 'title', v_title, 'ok', true, 'loanId', l.id,
-      'daysLate', v_days, 'condition', v_cond, 'copyStatus', v_new_status, 'violations', v_vio);
+      'daysLate', v_days, 'condition', v_cond, 'copyStatus', (select status from public.copies where barcode = l.barcode), 'violations', v_vio);
   end loop;
 
   -- Thông báo và tự khóa khi đủ 3 lỗi

@@ -33,7 +33,7 @@
       tdAction.appendChild(badge);
       tr.appendChild(tdAction);
       var detail = log.detail || "";
-      if (log.userName && log.userName !== log.actorName) detail += (detail ? " · " : "") + "Bạn đọc: " + log.userName;
+      if (log.userName && log.userName !== log.actorName) detail += (detail ? " · " : "") + "Tài khoản liên quan: " + log.userName;
       tr.appendChild(cell(detail));
       tbody.appendChild(tr);
     });
@@ -53,13 +53,14 @@
   }
 
   function applyFilter() {
-    var d = $("nk-date").value;
+    var from = $("nk-from").value, to = $("nk-to").value;
     var u = $("nk-user").value.trim().toLowerCase();
     var r = $("nk-role").value;
     var a = $("nk-action").value;
     var visible = 0;
     rows.forEach(function (row) {
-      var ok = (!d || row.getAttribute("data-date") === d) &&
+      var day = row.getAttribute("data-date");
+      var ok = (!from || day >= from) && (!to || day <= to) &&
         (!u || row.getAttribute("data-user").toLowerCase().indexOf(u) !== -1) &&
         (!r || row.getAttribute("data-role") === r) &&
         (!a || row.getAttribute("data-action") === a);
@@ -70,17 +71,17 @@
     $("nk-count").textContent = "Hiển thị " + visible + " trên " + rows.length + " thao tác.";
   }
 
-  ["nk-date", "nk-role", "nk-action"].forEach(function (id) { $(id).addEventListener("change", applyFilter); });
+  ["nk-from", "nk-to", "nk-role", "nk-action"].forEach(function (id) { $(id).addEventListener("change", applyFilter); });
   $("nk-user").addEventListener("input", applyFilter);
   $("nk-reset").addEventListener("click", function () {
-    $("nk-date").value = ""; $("nk-user").value = ""; $("nk-role").value = ""; $("nk-action").value = "";
+    $("nk-from").value = ""; $("nk-to").value = ""; $("nk-user").value = ""; $("nk-role").value = ""; $("nk-action").value = "";
     applyFilter();
   });
 
   window.PageGate.require(["thuthu", "admin"], "thủ thư và quản trị viên").then(async function (user) {
     if (!user) return;
     try {
-      render(await window.Supabase.rpc("activity_log_list", { p_limit: 300 }) || []);
+      render(await window.Supabase.rpc("activity_log_list", { p_limit: 1000 }) || []);
     } catch (error) {
       var msg = String(error && error.message || "");
       if (/activity_log_list|PGRST202|schema cache/i.test(msg)) {

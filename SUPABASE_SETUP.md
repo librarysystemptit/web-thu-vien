@@ -155,3 +155,13 @@ Kiểm tra không làm thay đổi dữ liệu cho thấy Auth endpoint hoạt �
 - Chưa thể xác nhận đồng bộ tài khoản với website deploy; cần áp dụng migration, deploy Edge Function, cấu hình Auth/email/CORS, sau đó chạy đầy đủ các bài kiểm thử ở trên.
 
 Chạy thêm `supabase/migrations/202612140007_counter_return_report.sql` (sau file 006) cho các trang thủ thư: Mượn tại quầy (`muon-tai-quay.html`), Nhận sách trả (`tra-sach.html`, tự tính trễ hạn, tiền phạt, ghi lỗi, khóa khi đủ 3 lỗi), Báo cáo tháng (`bao-cao-thang.html`), sửa đầu sách và chặn trùng ISBN, nhắc hạn trả trước 3 ngày (gửi khi bạn đọc hoặc thủ thư mở các trang mượn trả).
+
+Chạy thêm `supabase/migrations/202612150008_admin_permissions_reservations.sql` (sau file 007) cho phần quản trị viên và đặt trước sách:
+
+- Quản lý tài khoản (`quan-ly-tai-khoan.html`): quản trị viên tạo tài khoản thẳng trong database (không gửi email), cấp mật khẩu tạm và bắt buộc đổi ở lần đăng nhập đầu; khóa, xóa mềm (đặt `banned_until` trong `auth.users` để chặn đăng nhập); đặt lại mật khẩu. Từ nay không cần đổi role thủ thư bằng SQL nữa.
+- Phân quyền (`phan-quyen.html`): bảng `role_permissions`, `user_permissions`. Mọi RPC của thủ thư đi qua `private.require_staff()`, hàm này tra bảng `private.rpc_perms` để biết RPC thuộc mục nào và cần quyền gì, nên đổi quyền có hiệu lực ngay ở máy chủ.
+- Tham số (`tham-so.html`): giá trị trong `app_settings`, giới hạn và mặc định trong `private.setting_meta`.
+- Tổng quan (`admin.html`), báo cáo (`bao-cao.html`), phục hồi dữ liệu (`sao-luu.html`, cần nhập lại mật khẩu quản trị viên), nhật ký đăng nhập/đăng xuất.
+- Đặt trước sách: khi một bản sách trở về "Có sẵn", trigger trên `copies` giữ bản đó cho người đặt sớm nhất (48 giờ) và gửi thông báo.
+
+Lưu ý: file 007 đã được sửa thêm (mức phạt hỏng nhẹ lấy từ tham số, mượn tại quầy kiểm tra quyền). Nếu đã chạy 007 trước đây thì chạy lại 007 rồi mới chạy 008.

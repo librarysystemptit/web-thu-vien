@@ -57,8 +57,8 @@
     try { return { ok: true, data: await window.Supabase.rpc(name, args) }; }
     catch (error) {
       var message = String(error && error.message || "");
-      if (/does not exist|schema cache|loan_|renewal_|catalog_/i.test(message) && /function|schema/i.test(message)) {
-        message = "Supabase chưa có phần mượn sách. Hãy chạy file supabase/migrations/202612140006_library_catalog_loans.sql trong SQL Editor.";
+      if (/could not find the function|schema cache|function .* does not exist/i.test(message)) {
+        message = "Supabase chưa có chức năng này (" + name + "). Hãy chạy các file mới nhất trong supabase/migrations bằng SQL Editor.";
       } else if (/fetch|network/i.test(message)) {
         message = "Không kết nối được Supabase. Vui lòng kiểm tra mạng.";
       }
@@ -364,6 +364,72 @@
     },
     deleteAnnouncement: function (id) {
       return deskAction("announcement_delete", { p_id: id }, "Đã xóa tin.");
+    },
+    /* Đặt trước sách (hàng đợi) */
+    reserve: function (titleId) {
+      return deskAction("reservation_create", { p_title_id: titleId }, function (r) {
+        return "Đã đặt trước. Bạn đang ở vị trí " + r.position + " trong hàng đợi; khi có sách, thư viện giữ cho bạn và gửi thông báo.";
+      });
+    },
+    cancelReservation: function (id) {
+      return deskAction("reservation_cancel", { p_id: id }, "Đã hủy đặt trước.");
+    },
+    myReservations: function () { return deskAction("reservation_my", {}, ""); },
+    reservationQueue: async function (titleId) {
+      try {
+        var fn = window.Auth && window.Auth.current() ? window.Supabase.rpc : window.Supabase.rpcPublic;
+        return result(true, "", await fn("reservation_queue", { p_title_id: titleId }));
+      } catch (error) { return result(false, "", null); }
+    },
+    settings: async function () {
+      try { return result(true, "", await window.Supabase.rpcPublic("settings_get", {})); }
+      catch (error) { return result(false, "Không tải được tham số hệ thống.", null); }
     }
+  };
+
+  /* Các việc của quản trị viên */
+  window.AdminServices = {
+    dashboard: function (from, to) { return deskAction("admin_dashboard", { p_from: from, p_to: to }, ""); },
+    report: function (type, from, to, category) {
+      return deskAction("admin_report", { p_type: type, p_from: from, p_to: to, p_category: category || null }, "");
+    },
+    users: function () { return deskAction("admin_user_list", {}, ""); },
+    createUser: function (f) {
+      return deskAction("admin_user_create", { p_email: f.email, p_full_name: f.name, p_role: f.role, p_phone: f.phone,
+        p_student_code: f.studentCode, p_reader_type: f.readerType }, "Đã tạo tài khoản.");
+    },
+    updateUser: function (id, f) {
+      return deskAction("admin_user_update", { p_id: id, p_full_name: f.name, p_role: f.role, p_phone: f.phone,
+        p_student_code: f.studentCode, p_reader_type: f.readerType }, "Đã lưu thông tin tài khoản.");
+    },
+    lockUser: function (id, reason) {
+      return deskAction("admin_user_set_status", { p_id: id, p_lock: true, p_reason: reason }, "Đã khóa tài khoản.");
+    },
+    unlockUser: function (id) {
+      return deskAction("admin_user_set_status", { p_id: id, p_lock: false, p_reason: null }, "Đã mở khóa tài khoản.");
+    },
+    deleteUser: function (id) { return deskAction("admin_user_delete", { p_id: id }, "Đã xóa tài khoản (xóa mềm, vẫn giữ lịch sử)."); },
+    resetPassword: function (id) { return deskAction("admin_user_reset_password", { p_id: id }, "Đã cấp mật khẩu tạm."); },
+    permissions: function () { return deskAction("permissions_get", {}, ""); },
+    savePermissions: function (role, matrix) {
+      return deskAction("permissions_save", { p_role: role, p_matrix: matrix }, "Đã lưu phân quyền. Thay đổi có hiệu lực ngay ở lần thao tác tiếp theo.");
+    },
+    saveUserPermissions: function (userId, matrix) {
+      return deskAction("permission_user_save", { p_user: userId, p_matrix: matrix },
+        matrix ? "Đã lưu quyền riêng cho tài khoản." : "Đã bỏ điều chỉnh riêng, tài khoản dùng quyền của nhóm.");
+    },
+    resetPermissions: function () { return deskAction("permissions_reset", {}, "Đã khôi phục phân quyền mặc định."); },
+    settings: function () { return window.LibraryServices.settings(); },
+    saveSettings: function (values) {
+      return deskAction("settings_save", { p_values: values }, function (d) {
+        return d.changed ? "Đã áp dụng " + d.changed + " thay đổi. Quy định mới dùng cho các giao dịch từ bây giờ." : "Không có tham số nào thay đổi.";
+      });
+    },
+    resetSettings: function () { return deskAction("settings_reset", {}, "Đã khôi phục giá trị mặc định."); },
+    backup: function () { return deskAction("backup_export", {}, "Đã tạo bản sao lưu."); },
+    restore: function (data, password) {
+      return deskAction("backup_restore", { p_data: data, p_password: password }, "Đã phục hồi dữ liệu từ bản sao lưu.");
+    },
+    resetDemo: function () { return deskAction("demo_reset_library", {}, "Đã đặt lại dữ liệu mẫu."); }
   };
 })();

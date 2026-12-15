@@ -21,6 +21,13 @@
     box.hidden = !text;
   }
 
+  function pctOptions(l) {
+    var out = [];
+    for (var p = Number(l.damageMin || 30); p <= Number(l.damageMax || 50); p += 10) out.push(p);
+    if (out[out.length - 1] !== Number(l.damageMax || 50)) out.push(Number(l.damageMax || 50));
+    return out;
+  }
+
   /* Tiền phạt dự kiến (Supabase tính lại khi xác nhận) */
   function estimate(it) {
     var l = it.loan;
@@ -46,7 +53,7 @@
         ["Tốt", "Hỏng nhẹ", "Hỏng nặng", "Mất"].map(function (c) { return "<option" + (c === it.condition ? " selected" : "") + ">" + c + "</option>"; }).join("") +
         "</select>" +
         (it.condition === "Hỏng nhẹ" ? '<select class="form-select form-select-sm mt-1" data-pct="' + i + '" aria-label="Mức phạt hỏng nhẹ">' +
-          [30, 40, 50].map(function (p) { return "<option value=\"" + p + "\"" + (p === it.pct ? " selected" : "") + ">" + p + "% giá bìa</option>"; }).join("") + "</select>" : "") +
+          pctOptions(l).map(function (p) { return "<option value=\"" + p + "\"" + (p === it.pct ? " selected" : "") + ">" + p + "% giá bìa</option>"; }).join("") + "</select>" : "") +
         "</td>" +
         "<td><strong>" + money(e.total) + "</strong>" +
         (e.late ? '<span class="qlt-sub">Trễ: ' + money(e.late) + "</span>" : "") +
@@ -69,7 +76,7 @@
     if (!res.ok) { alertBox("error", res.msg); return; }
     alertBox("ok", "");
     $("ts-result-card").hidden = true;
-    items.push({ loan: res.data, condition: "Tốt", pct: 30 });
+    items.push({ loan: res.data, condition: "Tốt", pct: Number(res.data.damageMin || 30) });
     render();
     $("ts-barcode").focus();
   }
