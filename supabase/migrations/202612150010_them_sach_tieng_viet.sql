@@ -1,6 +1,6 @@
 -- Thêm 20 đầu sách tiếng Việt và 42 bản sách (dữ liệu nhóm đã soạn ở nhánh nhanh-B, js/data.js).
 -- Trang Tra cứu đọc sách từ Supabase nên sách phải nằm trong bảng titles, copies.
--- An toàn khi chạy lại: bỏ qua sách đã có (trùng ISBN hoặc trùng tên); mã đầu sách hoặc mã vạch đã bị dùng thì lấy mã mới.
+-- An toàn khi chạy lại: bỏ qua sách đã có (trùng ISBN, hoặc trùng cả tên lẫn tác giả); mã đầu sách hoặc mã vạch đã bị dùng thì lấy mã mới.
 -- Chạy SAU các file 001–009.
 
 do $$
@@ -81,7 +81,8 @@ begin
     ('BC0055', 'T028', 'Có sẵn', 'D4-03');
 
   for t in select * from _new_titles order by id loop
-    if exists (select 1 from public.titles where (t.isbn <> '' and isbn = t.isbn) or lower(title) = lower(t.title)) then
+    -- Đã có: trùng ISBN, hoặc trùng cả tên lẫn tác giả (sách khác tác giả mà trùng tên vẫn được thêm)
+    if exists (select 1 from public.titles where (t.isbn <> '' and isbn = t.isbn) or (lower(title) = lower(t.title) and authors = t.authors)) then
       continue;
     end if;
     v_id := case when exists (select 1 from public.titles where id = t.id) then null else t.id end;

@@ -36,6 +36,9 @@
     { id: 'life-skills', name: 'Tâm lý – Kỹ năng sống', kicker: 'Kỹ năng sống' },
     { id: 'economics', name: 'Kinh tế – Quản trị', kicker: 'Kinh tế' },
     { id: 'languages', name: 'Ngoại ngữ', kicker: 'Ngoại ngữ' },
+    { id: 'crime', name: 'Trinh thám', kicker: 'Trinh thám' },
+    { id: 'sff', name: 'Khoa học viễn tưởng', kicker: 'Viễn tưởng' },
+    { id: 'food', name: 'Ẩm thực', kicker: 'Ẩm thực' },
     { id: 'other', name: 'Khác', kicker: 'Khác' }
   ];
 

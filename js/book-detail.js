@@ -11,7 +11,10 @@
     "Tâm lý – Kỹ năng sống": "life-skills",
     "Kinh tế – Quản trị": "economics",
     "Ngoại ngữ": "languages",
+    "Trinh thám": "crime",
+    "Khoa học viễn tưởng": "sff",
     "Thơ": "poetry",
+    "Ẩm thực": "food",
     "Khác": "other"
   };
 
