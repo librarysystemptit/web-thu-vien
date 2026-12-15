@@ -174,3 +174,5 @@ Chạy thêm `supabase/migrations/202612150009_ip_backup_schedule_login_lock.sql
 - Khóa tạm đăng nhập: bảng `private.login_attempts`, tham số `login_max_fail`, `login_lock_minutes` ở trang Tham số.
 
 Nếu chạy file 009 khi chưa bật pg_cron, mọi phần khác vẫn chạy; bật pg_cron rồi chạy lại file 009 để tạo lịch.
+
+Chạy thêm `supabase/migrations/202612150010_them_sach_tieng_viet.sql` (sau file 009) để thêm 20 đầu sách tiếng Việt và 42 bản sách vào danh mục. File bỏ qua sách đã có (trùng ISBN hoặc trùng tên), mã đầu sách hoặc mã vạch đã bị dùng thì tự lấy mã mới, chạy lại không bị thêm trùng. Kết quả hiện trong mục Messages, ví dụ "Đã thêm 20 đầu sách, 42 bản sách."
