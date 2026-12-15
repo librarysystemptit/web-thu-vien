@@ -153,3 +153,5 @@ Kiểm tra không làm thay đổi dữ liệu cho thấy Auth endpoint hoạt �
 - Tài khoản, role, trạng thái xác nhận, hồ sơ và đổi/đặt lại mật khẩu đã đi qua Supabase. Các bản ghi sách, mượn-trả, thẻ và thông báo hiện vẫn là dữ liệu mẫu/cục bộ; chúng chưa được chuyển thành bảng Supabase nên chưa đồng bộ giữa thiết bị.
 - OTP demo không an toàn cho người dùng thật. Cần tắt demo và cấu hình SMTP hoặc Resend trước khi mở chức năng đặt lại mật khẩu công khai.
 - Chưa thể xác nhận đồng bộ tài khoản với website deploy; cần áp dụng migration, deploy Edge Function, cấu hình Auth/email/CORS, sau đó chạy đầy đủ các bài kiểm thử ở trên.
+
+Chạy thêm `supabase/migrations/202612140007_counter_return_report.sql` (sau file 006) cho các trang thủ thư: Mượn tại quầy (`muon-tai-quay.html`), Nhận sách trả (`tra-sach.html`, tự tính trễ hạn, tiền phạt, ghi lỗi, khóa khi đủ 3 lỗi), Báo cáo tháng (`bao-cao-thang.html`), sửa đầu sách và chặn trùng ISBN, nhắc hạn trả trước 3 ngày (gửi khi bạn đọc hoặc thủ thư mở các trang mượn trả).

@@ -239,3 +239,7 @@
   .gt-hours-table th, .gt-hours-table td { padding: .1rem .4rem; border: 0; }
   .gt-hours-table td:last-child { color: var(--ink-3); font-size: .88rem; }
 }
+.qls-btn--ghost { background: transparent; color: var(--primary); border: 1px solid var(--primary); }
+.qls-btn--ghost:hover { background: var(--primary-tint); color: var(--primary-2); filter: none; }
+.qls-add-copy .qls-btn--ghost { margin-left: auto; }
+.qls-add-copy .qls-btn--danger { margin-left: 0; }
