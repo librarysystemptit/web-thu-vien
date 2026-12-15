@@ -165,3 +165,12 @@ Chạy thêm `supabase/migrations/202612150008_admin_permissions_reservations.sq
 - Đặt trước sách: khi một bản sách trở về "Có sẵn", trigger trên `copies` giữ bản đó cho người đặt sớm nhất (48 giờ) và gửi thông báo.
 
 Lưu ý: file 007 đã được sửa thêm (mức phạt hỏng nhẹ lấy từ tham số, mượn tại quầy kiểm tra quyền). Nếu đã chạy 007 trước đây thì chạy lại 007 rồi mới chạy 008.
+
+Chạy thêm `supabase/migrations/202612150009_ip_backup_schedule_login_lock.sql` (sau file 008). Trước khi chạy, vào **Database → Extensions** bật **pg_cron** (gói Free có sẵn). File này:
+
+- Ghi IP (header `cf-connecting-ip` / `x-real-ip` / `x-forwarded-for`) và trình duyệt, hệ điều hành vào `activity_logs`.
+- Tạo 2 lịch pg_cron: `thu-vien-sao-luu` (mỗi giờ kiểm tra, sao lưu đúng giờ đã cấu hình ở `sao-luu.html`) và `thu-vien-viec-dinh-ky` (15 phút một lần: hủy giữ sách quá hạn, nhắc hạn trả, hủy yêu cầu thẻ quá hạn thanh toán). Xem lịch ở **Integrations → Cron** hoặc bảng `cron.job`.
+- Bản sao lưu lưu trong bảng `private.backups` (giữ số bản tự động theo cấu hình, 10 bản thủ công gần nhất).
+- Khóa tạm đăng nhập: bảng `private.login_attempts`, tham số `login_max_fail`, `login_lock_minutes` ở trang Tham số.
+
+Nếu chạy file 009 khi chưa bật pg_cron, mọi phần khác vẫn chạy; bật pg_cron rồi chạy lại file 009 để tạo lịch.

@@ -1,12 +1,11 @@
-/* Trang sao-luu.html (quản trị viên): sao lưu JSON, phục hồi (nhập lại mật khẩu), đặt lại dữ liệu mẫu. */
+/* Trang sao-luu.html (quản trị viên): sao lưu tự động theo lịch, sao lưu ngay, danh sách bản sao lưu lưu trên máy chủ,
+   tải xuống, phục hồi (nhập lại mật khẩu), xóa, phục hồi từ file, đặt lại dữ liệu mẫu. */
 (function () {
   "use strict";
 
   var C = window.CONST;
   var AS = window.AdminServices;
   var $ = function (id) { return document.getElementById(id); };
-  var HISTORY_KEY = "tvs_backup_history";
-  var DATA_KEY = "tvs_backup_data_";
   var fileData = null;
 
   function pad(n) { return String(n).padStart(2, "0"); }
@@ -24,111 +23,90 @@
     box.hidden = !text;
     if (text) box.scrollIntoView({ block: "nearest" });
   }
-  function readHistory() {
-    try { return JSON.parse(localStorage.getItem(HISTORY_KEY) || "[]"); } catch (e) { return []; }
-  }
-  function writeHistory(h) { try { localStorage.setItem(HISTORY_KEY, JSON.stringify(h.slice(0, 20))); } catch (e) { /* bỏ qua */ } }
-  function getData(id) { try { return JSON.parse(localStorage.getItem(DATA_KEY + id) || "null"); } catch (e) { return null; } }
-
-  /* Chấp nhận cả file kiểu cũ { app, exportedBy, data: {...} } và kiểu mới */
-  function unwrap(obj) {
-    if (obj && obj.data && obj.data.titles) return obj.data;
-    return obj;
-  }
-  function summary(data) {
-    var c = data.counts || {};
+  function unwrap(obj) { return obj && obj.data && obj.data.titles ? obj.data : obj; }
+  function summary(c) {
+    c = c || {};
     return (c.titles || 0) + " đầu sách, " + (c.copies || 0) + " bản sách, " + (c.loans || 0) + " phiếu mượn, " + (c.cards || 0) + " thẻ, " +
       (c.violations || 0) + " vi phạm, " + (c.announcements || 0) + " tin";
   }
-
-  function render() {
-    var h = readHistory();
-    $("sl2-last").textContent = h.length ? "Lần sao lưu gần nhất: " + viDate(h.filter(function (x) { return x.kind === "Thủ công"; })[0] ? h.filter(function (x) { return x.kind === "Thủ công"; })[0].at : h[0].at) : "Chưa sao lưu lần nào trên trình duyệt này.";
-    $("sl2-list").innerHTML = h.length ? h.slice(0, 10).map(function (x, i) {
-      var has = x.id && getData(x.id);
-      return "<tr><td>" + (i + 1) + "</td><td>" + esc(viDate(x.at)) + '<span class="qlt-sub">' + esc(x.file || "") + "</span></td><td>" + esc(x.kind) +
-        (x.by ? '<span class="qlt-sub">' + esc(x.by) + "</span>" : "") + "</td><td>" + (x.size ? (x.size / 1024).toFixed(1) + " KB" : "—") + "</td>" +
-        '<td><span class="qlt-badge qlt-badge--' + (x.ok === false ? "bad" : "ok") + '">' + (x.ok === false ? "Thất bại" : "Thành công") + "</span></td>" +
-        '<td><div class="qt-actions">' + (has
-          ? '<button class="btn btn-outline-ink btn-sm" type="button" data-dl="' + x.id + '">Tải xuống</button>' +
-            '<button class="btn btn-outline-ink btn-sm" type="button" data-restore="' + x.id + '">Phục hồi</button>'
-          : "") +
-          '<button class="btn btn-outline-ink btn-sm" type="button" data-del="' + i + '">Xóa</button></div></td></tr>';
-    }).join("") : '<tr><td colspan="6" class="qlt-sub">Chưa có lần sao lưu nào trên trình duyệt này.</td></tr>';
-  }
-
-  function download(text, file) {
+  function download(data, file) {
     var a = document.createElement("a");
-    a.href = URL.createObjectURL(new Blob([text], { type: "application/json" }));
+    a.href = URL.createObjectURL(new Blob([JSON.stringify(data, null, 2)], { type: "application/json" }));
     a.download = file;
     document.body.appendChild(a);
     a.click();
     setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 500);
   }
 
-  async function backup() {
-    var user = window.Auth.current();
-    $("sl2-backup").disabled = true;
-    var res = await AS.backup();
-    $("sl2-backup").disabled = false;
-    var h = readHistory();
-    if (!res.ok) {
-      h.unshift({ at: new Date().toISOString(), kind: "Thủ công", by: user.name, ok: false });
-      writeHistory(h); render();
-      alertBox(false, res.msg);
-      return;
-    }
-    var text = JSON.stringify(res.data, null, 2);
-    var file = "sao-luu-thu-vien-" + stamp(new Date()) + ".json";
-    download(text, file);
-    var id = String(Date.now());
-    // Giữ dữ liệu 3 bản gần nhất trong trình duyệt để phục hồi nhanh
-    h.filter(function (x) { return x.id; }).slice(2).forEach(function (x) { try { localStorage.removeItem(DATA_KEY + x.id); } catch (e) { /* bỏ qua */ } });
-    try { localStorage.setItem(DATA_KEY + id, JSON.stringify(res.data)); } catch (e) { id = null; }
-    h.unshift({ id: id, file: file, at: new Date().toISOString(), size: text.length, kind: "Thủ công", by: user.name, ok: true });
-    writeHistory(h); render();
-    alertBox(true, "Đã tải xuống " + file + ": " + summary(res.data) + ".");
+  function render(o) {
+    var s = o.schedule;
+    $("sl2-enabled").checked = !!s.enabled;
+    $("sl2-every").value = String(Number(s.everyDays));
+    $("sl2-hour").value = String(Number(s.hour));
+    $("sl2-keep").value = Number(s.keep);
+    var last = o.lastAuto;
+    $("sl2-auto-status").innerHTML = (s.enabled
+        ? "Đang bật: " + (Number(s.everyDays) === 7 ? "hằng tuần" : "hằng ngày") + " lúc " + pad(s.hour) + ":00 (giờ Việt Nam), giữ " + Number(s.keep) + " bản gần nhất."
+        : "Đang tắt.") +
+      (last ? " Lần gần nhất: " + esc(viDate(last.at)) + " – " + (last.ok ? '<span class="qlt-badge qlt-badge--ok">Thành công</span>' : '<span class="qlt-badge qlt-badge--bad">Thất bại</span> ' + esc(last.detail)) : " Chưa có lần sao lưu tự động nào.") +
+      (s.cron ? "" : ' <strong class="qt-warn">Supabase chưa bật pg_cron nên lịch chưa chạy: vào Database → Extensions bật pg_cron rồi chạy lại migration 009.</strong>');
+    $("sl2-list").innerHTML = o.items.length ? o.items.map(function (x, i) {
+      return "<tr><td>" + (i + 1) + "</td><td>" + esc(viDate(x.at)) + "</td><td>" + esc(x.kind) + (x.by ? '<span class="qlt-sub">' + esc(x.by) + "</span>" : "") + "</td>" +
+        "<td>" + (x.size / 1024).toFixed(1) + " KB</td><td><span class=\"qlt-sub\">" + esc(summary(x.counts)) + "</span></td>" +
+        '<td><div class="qt-actions">' +
+        '<button class="btn btn-outline-ink btn-sm" type="button" data-dl="' + x.id + '" data-at="' + esc(x.at) + '">Tải xuống</button>' +
+        '<button class="btn btn-outline-ink btn-sm" type="button" data-restore="' + x.id + '" data-at="' + esc(x.at) + '">Phục hồi</button>' +
+        '<button class="btn btn-outline-ink btn-sm" type="button" data-del="' + x.id + '" data-at="' + esc(x.at) + '">Xóa</button></div></td></tr>';
+    }).join("") : '<tr><td colspan="6" class="qlt-sub">Chưa có bản sao lưu nào.</td></tr>';
   }
 
-  function askPassword(text) {
+  async function reload() {
+    var res = await AS.backupOverview();
+    if (!res.ok) { alertBox(false, res.msg); return; }
+    render(res.data);
+  }
+
+  /* Hộp xác nhận; needPass: hỏi mật khẩu quản trị viên */
+  function ask(text, needPass) {
     return new Promise(function (resolve) {
       var dlg = $("sl2-dialog");
       $("sl2-dialog-text").textContent = text;
+      $("sl2-pass-wrap").hidden = !needPass;
       $("sl2-pass").value = "";
       function onClose() { dlg.removeEventListener("close", onClose); resolve(dlg.returnValue === "ok" ? $("sl2-pass").value : null); }
       dlg.addEventListener("close", onClose);
-      if (typeof dlg.showModal === "function") { dlg.showModal(); $("sl2-pass").focus(); }
-      else resolve(window.prompt(text + " Nhập mật khẩu quản trị viên:"));
+      if (typeof dlg.showModal === "function") { dlg.showModal(); (needPass ? $("sl2-pass") : dlg.querySelector('[value="ok"]')).focus(); }
+      else resolve(window.confirm(text) ? (needPass ? window.prompt("Mật khẩu quản trị viên:") : "") : null);
     });
   }
 
-  async function restore(data, label) {
-    data = unwrap(data);
-    if (!data || !Array.isArray(data.titles) || !Array.isArray(data.copies)) { alertBox(false, "File không phải bản sao lưu của hệ thống."); return; }
-    var pw = await askPassword("Phục hồi dữ liệu về bản " + label + " (" + summary(data) + ")? Dữ liệu sách, mượn trả, thẻ, vi phạm, tin tức hiện tại sẽ bị thay thế.");
-    if (pw == null) return;
-    if (!pw) { alertBox(false, "Vui lòng nhập mật khẩu quản trị viên."); return; }
-    var res = await AS.restore(data, pw);
-    var h = readHistory();
-    h.unshift({ file: label, at: new Date().toISOString(), kind: "Phục hồi", by: window.Auth.current().name, ok: res.ok });
-    writeHistory(h); render();
+  function restored(res) {
     if (!res.ok) { alertBox(false, res.msg); return; }
     var c = res.data;
     alertBox(true, "Đã phục hồi: " + c.titles + " đầu sách, " + c.copies + " bản sách, " + c.loans + " phiếu mượn, " + c.cards + " thẻ, " +
       c.violations + " vi phạm, " + c.announcements + " tin.");
     if (window.LibraryServices) window.LibraryServices.loadCatalog(true);
+    reload();
+  }
+
+  async function backupNow() {
+    $("sl2-backup").disabled = true;
+    var res = await AS.backup();
+    $("sl2-backup").disabled = false;
+    if (!res.ok) { alertBox(false, res.msg); return; }
+    var file = "sao-luu-thu-vien-" + stamp(new Date()) + ".json";
+    download(res.data, file);
+    alertBox(true, "Đã sao lưu và tải xuống " + file + ": " + summary(res.data.counts) + ".");
+    reload();
   }
 
   async function resetDemo() {
-    var pw = await askPassword("Đặt lại dữ liệu mẫu? Mọi phiếu mượn, gia hạn và đặt trước hiện có sẽ bị xóa.");
+    var pw = await ask("Đặt lại dữ liệu mẫu? Mọi phiếu mượn, gia hạn và đặt trước hiện có sẽ bị xóa.", true);
     if (pw == null) return;
     var user = window.Auth.current();
     var check = await window.Auth.login(user.email, pw, { silent: true });
     if (!check.ok) { alertBox(false, "Mật khẩu không đúng, chưa đặt lại dữ liệu."); return; }
     var res = await AS.resetDemo();
-    var h = readHistory();
-    h.unshift({ file: "Dữ liệu mẫu", at: new Date().toISOString(), kind: "Đặt lại", by: user.name, ok: res.ok });
-    writeHistory(h); render();
     alertBox(res.ok, res.ok ? "Đã đặt lại dữ liệu mẫu: xóa phiếu mượn cũ, trả sách về kệ và tạo lại 2 phiếu mượn mẫu." : res.msg);
   }
 
@@ -136,8 +114,19 @@
     var user = window.Auth && window.Auth.current();
     if (!user || user.role !== C.ROLE.ADMIN || user.status !== C.USER_STATUS.ACTIVE) { $("sl2-denied").hidden = false; return; }
     $("sl2-root").hidden = false;
-    render();
-    $("sl2-backup").addEventListener("click", backup);
+    var hours = "";
+    for (var h = 0; h < 24; h++) hours += '<option value="' + h + '">' + pad(h) + ":00</option>";
+    $("sl2-hour").innerHTML = hours;
+
+    $("sl2-schedule").addEventListener("submit", async function (e) {
+      e.preventDefault();
+      var keep = Number($("sl2-keep").value);
+      if (!Number.isInteger(keep) || keep < 1 || keep > 30) { alertBox(false, "Số bản giữ lại phải từ 1 đến 30."); return; }
+      var res = await AS.saveBackupSchedule($("sl2-enabled").checked, Number($("sl2-every").value), Number($("sl2-hour").value), keep);
+      alertBox(res.ok, res.msg);
+      if (res.ok) render(res.data);
+    });
+    $("sl2-backup").addEventListener("click", backupNow);
     $("sl2-demo").addEventListener("click", resetDemo);
     $("sl2-file").addEventListener("change", function () {
       fileData = null;
@@ -150,7 +139,7 @@
           var data = unwrap(JSON.parse(reader.result));
           if (!data || !Array.isArray(data.titles)) throw new Error();
           fileData = data;
-          $("sl2-file-info").textContent = "Bản lưu lúc " + (data.exportedAt ? viDate(data.exportedAt) : "?") + ": " + summary(data) + ".";
+          $("sl2-file-info").textContent = "Bản lưu lúc " + (data.exportedAt ? viDate(data.exportedAt) : "?") + ": " + summary(data.counts) + ".";
           $("sl2-restore-file").disabled = false;
         } catch (e) {
           $("sl2-file-info").textContent = "File không đọc được hoặc không phải bản sao lưu của hệ thống.";
@@ -158,23 +147,35 @@
       };
       reader.readAsText(f);
     });
-    $("sl2-restore-file").addEventListener("click", function () { if (fileData) restore(fileData, $("sl2-file").files[0].name); });
-    $("sl2-list").addEventListener("click", function (e) {
+    $("sl2-restore-file").addEventListener("click", async function () {
+      if (!fileData) return;
+      var pw = await ask("Phục hồi dữ liệu từ file " + $("sl2-file").files[0].name + " (" + summary(fileData.counts) +
+        ")? Dữ liệu sách, mượn trả, thẻ, vi phạm, tin tức hiện tại sẽ bị thay thế.", true);
+      if (pw == null) return;
+      if (!pw) { alertBox(false, "Vui lòng nhập mật khẩu quản trị viên."); return; }
+      restored(await AS.restore(fileData, pw));
+    });
+    $("sl2-list").addEventListener("click", async function (e) {
       var b = e.target.closest("button");
       if (!b) return;
-      var h = readHistory();
+      var at = viDate(b.getAttribute("data-at"));
       if (b.hasAttribute("data-dl")) {
-        var x = h.filter(function (y) { return y.id === b.getAttribute("data-dl"); })[0];
-        download(JSON.stringify(getData(x.id), null, 2), x.file);
+        var got = await AS.backupGet(Number(b.getAttribute("data-dl")));
+        if (!got.ok) { alertBox(false, got.msg); return; }
+        download(got.data, "sao-luu-thu-vien-" + stamp(new Date(b.getAttribute("data-at"))) + ".json");
       } else if (b.hasAttribute("data-restore")) {
-        var r = h.filter(function (y) { return y.id === b.getAttribute("data-restore"); })[0];
-        restore(getData(r.id), r.file);
+        var pw = await ask("Phục hồi dữ liệu về bản sao lưu lúc " + at + "? Dữ liệu sách, mượn trả, thẻ, vi phạm, tin tức hiện tại sẽ bị thay thế.", true);
+        if (pw == null) return;
+        if (!pw) { alertBox(false, "Vui lòng nhập mật khẩu quản trị viên."); return; }
+        restored(await AS.restoreSaved(Number(b.getAttribute("data-restore")), pw));
       } else if (b.hasAttribute("data-del")) {
-        var gone = h.splice(Number(b.getAttribute("data-del")), 1)[0];
-        if (gone && gone.id) { try { localStorage.removeItem(DATA_KEY + gone.id); } catch (err) { /* bỏ qua */ } }
-        writeHistory(h); render();
+        if ((await ask("Xóa bản sao lưu lúc " + at + "?", false)) == null) return;
+        var res = await AS.backupDelete(Number(b.getAttribute("data-del")));
+        alertBox(res.ok, res.msg);
+        if (res.ok) render(res.data);
       }
     });
+    reload();
   }
   (window.Auth && window.Auth.ready ? window.Auth.ready : Promise.resolve()).then(start, start);
 })();

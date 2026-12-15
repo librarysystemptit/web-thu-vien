@@ -16,16 +16,22 @@
     tbody.innerHTML = "";
     logs.forEach(function (log) {
       var at = new Date(log.at);
-      var who = log.actorName ? log.actorName + (log.actorEmail ? " (" + log.actorEmail + ")" : "") : "Hệ thống (tự động)";
-      var role = ROLE_LABEL[log.actorRole] || (log.actorName ? "" : "Hệ thống");
+      var selfAuth = !log.actorName && log.ok === false && log.userName; // đăng nhập sai: chưa có phiên đăng nhập
+      var who = log.actorName ? log.actorName + (log.actorEmail ? " (" + log.actorEmail + ")" : "")
+        : selfAuth ? log.userName + (log.userEmail ? " (" + log.userEmail + ")" : "") : "Hệ thống (tự động)";
+      var role = ROLE_LABEL[log.actorRole] || (log.actorName || selfAuth ? "" : "Hệ thống");
       var tr = document.createElement("tr");
       tr.setAttribute("data-date", localDate(at));
       tr.setAttribute("data-user", [log.actorName, log.actorEmail, log.userName, log.userEmail].join(" "));
       tr.setAttribute("data-role", role);
       tr.setAttribute("data-action", log.action);
-      tr.appendChild(cell(localDate(at) + " " + pad(at.getHours()) + ":" + pad(at.getMinutes())));
-      tr.appendChild(cell(who));
-      tr.appendChild(cell(role));
+      var tdTime = cell(pad(at.getDate()) + "/" + pad(at.getMonth() + 1) + "/" + at.getFullYear());
+      var hm = document.createElement("span"); hm.className = "nk-device"; hm.textContent = pad(at.getHours()) + ":" + pad(at.getMinutes());
+      tdTime.appendChild(hm);
+      tr.appendChild(tdTime);
+      var tdWho = cell(who);
+      if (role) { var rl = document.createElement("span"); rl.className = "nk-device"; rl.textContent = role; tdWho.appendChild(rl); }
+      tr.appendChild(tdWho);
       var tdAction = document.createElement("td");
       var badge = document.createElement("span");
       badge.className = "nk-badge";
@@ -33,8 +39,17 @@
       tdAction.appendChild(badge);
       tr.appendChild(tdAction);
       var detail = log.detail || "";
-      if (log.userName && log.userName !== log.actorName) detail += (detail ? " · " : "") + "Tài khoản liên quan: " + log.userName;
+      if (log.userName && log.userName !== log.actorName && !selfAuth) detail += (detail ? " · " : "") + "Tài khoản liên quan: " + log.userName;
       tr.appendChild(cell(detail));
+      var tdIp = cell(log.ip || "—");
+      if (log.device) { var dev = document.createElement("span"); dev.className = "nk-device"; dev.textContent = log.device; tdIp.appendChild(dev); }
+      tr.appendChild(tdIp);
+      var tdOk = document.createElement("td");
+      var st = document.createElement("span");
+      st.className = "nk-status " + (log.ok === false ? "is-fail" : "is-ok");
+      st.textContent = log.ok === false ? "Thất bại" : "Thành công";
+      tdOk.appendChild(st);
+      tr.appendChild(tdOk);
       tbody.appendChild(tr);
     });
     rows = Array.prototype.slice.call(tbody.querySelectorAll("tr"));

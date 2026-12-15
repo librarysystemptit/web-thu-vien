@@ -430,6 +430,16 @@
     restore: function (data, password) {
       return deskAction("backup_restore", { p_data: data, p_password: password }, "Đã phục hồi dữ liệu từ bản sao lưu.");
     },
-    resetDemo: function () { return deskAction("demo_reset_library", {}, "Đã đặt lại dữ liệu mẫu."); }
+    resetDemo: function () { return deskAction("demo_reset_library", {}, "Đã đặt lại dữ liệu mẫu."); },
+    backupOverview: function () { return deskAction("backup_overview", {}, ""); },
+    saveBackupSchedule: function (enabled, everyDays, hour, keep) {
+      return deskAction("backup_schedule_save", { p_enabled: enabled, p_every_days: everyDays, p_hour: hour, p_keep: keep }, "Đã lưu cấu hình sao lưu tự động.");
+    },
+    backupGet: function (id) { return deskAction("backup_get", { p_id: id }, ""); },
+    backupDelete: function (id) { return deskAction("backup_delete", { p_id: id }, "Đã xóa bản sao lưu."); },
+    restoreSaved: function (id, password) {
+      return deskAction("backup_restore_saved", { p_id: id, p_password: password }, "Đã phục hồi dữ liệu.");
+    },
+    loginUnlock: function (id) { return deskAction("admin_login_unlock", { p_id: id }, "Đã mở khóa đăng nhập."); }
   };
 })();
