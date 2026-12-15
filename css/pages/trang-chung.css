@@ -110,7 +110,10 @@
 /* ---------- Nhật ký: bộ lọc ---------- */
 .nk-filters { display: grid; gap: .9rem; padding: 1.1rem 1.25rem; margin-bottom: 1.25rem; grid-template-columns: minmax(0, 1fr); align-items: end; }
 @media (min-width: 768px) { .nk-filters { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (min-width: 1200px) { .nk-filters { grid-template-columns: repeat(4, minmax(0, 1fr)) auto; } }
+@media (min-width: 992px) { .nk-filters { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.nk-filters #nk-reset { justify-self: start; white-space: nowrap; }
+.nk-table td:first-child { white-space: nowrap; }
+.nk-table .nk-status { margin-top: .35rem; }
 
 /* ---------- Đăng thông báo: danh sách tin ---------- */
 .dtb-list { display: grid; gap: .9rem; }
@@ -255,3 +258,8 @@
 .nk-status { display: inline-block; padding: .15rem .55rem; border-radius: 999px; font-size: .78rem; font-weight: 700; white-space: nowrap; }
 .nk-status.is-ok { background: var(--sage-tint); color: var(--sage-2); }
 .nk-status.is-fail { background: #fbe9e7; color: #a3261b; }
+.nk-email { overflow-wrap: anywhere; }
+.nk-table td:nth-child(2) { min-width: 200px; }
+@media (min-width: 992px) { .nk-table { min-width: 0; } }
+.nk-table .nk-badge { white-space: normal; max-width: 170px; }
+.nk-table td:nth-child(3) { min-width: 170px; }

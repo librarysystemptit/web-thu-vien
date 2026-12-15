@@ -10,6 +10,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wdth,wght@75..100,400..700&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/vendor/bootstrap.min.css">
   <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/pages/quan-ly-the.css">
   <link rel="stylesheet" href="css/pages/trang-chung.css">
 </head>
 <body>
@@ -94,78 +95,97 @@
 
   <main id="main" class="qls-page">
     <div class="container">
-      <section class="qls-hero" aria-labelledby="qls-title">
-        <span class="qls-eyebrow">Nghiệp vụ thủ thư</span>
-        <h1 id="qls-title" class="qls-title">Quản lý đầu sách &amp; bản sách</h1>
-        <p class="qls-lead">Thêm đầu sách mới, hệ thống tự sinh mã đầu sách và mã vạch cho từng bản sách. Cập nhật trạng thái bản sách (hỏng, mất, chỉ đọc tại chỗ, bảo trì). Dữ liệu lưu trên hệ thống, bạn đọc thấy ngay ở trang Tra cứu.</p>
-      </section>
+      <div class="qlt-shell">
+        <nav class="qlt-side" aria-label="Menu thủ thư">
+          <p class="qlt-side-title">Thủ thư</p>
+          <ul>
+            <li><a href="thu-thu.html">Tổng quan</a></li>
+            <li><a href="quan-ly-the.html">Quản lý thẻ</a></li>
+            <li><a href="duyet-muon.html">Duyệt mượn, gia hạn</a></li>
+            <li><a href="muon-tai-quay.html">Mượn tại quầy</a></li>
+            <li><a href="tra-sach.html">Nhận sách trả</a></li>
+            <li><a href="quan-ly-vi-pham.html">Vi phạm và tiền phạt</a></li>
+            <li><a href="quan-ly-sach.html" aria-current="page">Quản lý sách</a></li>
+            <li><a href="dang-thong-bao.html">Đăng thông báo</a></li>
+            <li><a href="bao-cao-thang.html">Báo cáo tháng</a></li>
+            <li><a href="nhat-ky.html">Nhật ký thao tác</a></li>
+          </ul>
+        </nav>
+        <div class="qlt-main">
+        <section class="qls-hero" aria-labelledby="qls-title">
+          <span class="qls-eyebrow">Nghiệp vụ thủ thư</span>
+          <h1 id="qls-title" class="qls-title">Quản lý đầu sách &amp; bản sách</h1>
+          <p class="qls-lead">Thêm đầu sách mới, hệ thống tự sinh mã đầu sách và mã vạch cho từng bản sách. Cập nhật trạng thái bản sách (hỏng, mất, chỉ đọc tại chỗ, bảo trì). Dữ liệu lưu trên hệ thống, bạn đọc thấy ngay ở trang Tra cứu.</p>
+        </section>
 
-      <div class="qls-alert" id="qls-alert" role="status" hidden></div>
+        <div class="qls-alert" id="qls-alert" role="status" hidden></div>
 
-      <section class="qls-card" aria-labelledby="qls-head-title">
-        <h2 id="qls-head-title" class="qls-card-title">Thêm đầu sách</h2>
-        <form id="qls-book-form" class="qls-form-grid" novalidate>
-          <div class="qls-full-2">
-            <label class="qls-label" for="qls-name">Tên đầu sách</label>
-            <input class="qls-input" id="qls-name" type="text" maxlength="200" required>
-          </div>
-          <div>
-            <label class="qls-label" for="qls-author">Tác giả (cách nhau bằng dấu phẩy)</label>
-            <input class="qls-input" id="qls-author" type="text" maxlength="200" required>
-          </div>
-          <div>
-            <label class="qls-label" for="qls-publisher">Nhà xuất bản</label>
-            <input class="qls-input" id="qls-publisher" type="text" maxlength="120" required>
-          </div>
-          <div>
-            <label class="qls-label" for="qls-year">Năm xuất bản</label>
-            <input class="qls-input" id="qls-year" type="number" min="1900" max="2100" value="2026" required>
-          </div>
-          <div>
-            <label class="qls-label" for="qls-isbn">ISBN</label>
-            <input class="qls-input" id="qls-isbn" type="text" maxlength="20" placeholder="978...">
-          </div>
-          <div>
-            <label class="qls-label" for="qls-category">Thể loại</label>
-            <select class="qls-select" id="qls-category" required></select>
-          </div>
-          <div>
-            <label class="qls-label" for="qls-price">Giá bìa (VNĐ)</label>
-            <input class="qls-input" id="qls-price" type="number" min="0" step="1000" value="85000" required>
-          </div>
-          <div data-new-only>
-            <label class="qls-label" for="qls-copies">Số bản sách</label>
-            <input class="qls-input" id="qls-copies" type="number" min="0" max="50" value="1" required>
-          </div>
-          <div data-new-only>
-            <label class="qls-label" for="qls-shelf">Vị trí kệ</label>
-            <input class="qls-input" id="qls-shelf" type="text" maxlength="20" placeholder="Ví dụ: A2-04">
-          </div>
-          <div>
-            <label class="qls-label" for="qls-digital">Đường dẫn tài liệu số (nếu có)</label>
-            <input class="qls-input" id="qls-digital" type="text" maxlength="300" placeholder="tai-lieu/ten-file.pdf">
-          </div>
-          <div class="qls-full">
-            <label class="qls-label" for="qls-summary">Tóm tắt</label>
-            <textarea class="qls-textarea" id="qls-summary" rows="2" maxlength="1000"></textarea>
-          </div>
-          <p class="qls-error qls-full" id="qls-form-error" role="alert"></p>
-          <div class="qls-full">
-            <button class="qls-btn" type="submit" id="qls-submit">Thêm đầu sách &amp; sinh mã vạch bản sách</button>
-            <button class="qls-btn qls-btn--ghost" type="button" id="qls-cancel-edit" hidden>Hủy sửa</button>
-          </div>
-        </form>
-      </section>
+        <section class="qls-card" aria-labelledby="qls-head-title">
+          <h2 id="qls-head-title" class="qls-card-title">Thêm đầu sách</h2>
+          <form id="qls-book-form" class="qls-form-grid" novalidate>
+            <div class="qls-full-2">
+              <label class="qls-label" for="qls-name">Tên đầu sách</label>
+              <input class="qls-input" id="qls-name" type="text" maxlength="200" required>
+            </div>
+            <div>
+              <label class="qls-label" for="qls-author">Tác giả (cách nhau bằng dấu phẩy)</label>
+              <input class="qls-input" id="qls-author" type="text" maxlength="200" required>
+            </div>
+            <div>
+              <label class="qls-label" for="qls-publisher">Nhà xuất bản</label>
+              <input class="qls-input" id="qls-publisher" type="text" maxlength="120" required>
+            </div>
+            <div>
+              <label class="qls-label" for="qls-year">Năm xuất bản</label>
+              <input class="qls-input" id="qls-year" type="number" min="1900" max="2100" value="2026" required>
+            </div>
+            <div>
+              <label class="qls-label" for="qls-isbn">ISBN</label>
+              <input class="qls-input" id="qls-isbn" type="text" maxlength="20" placeholder="978...">
+            </div>
+            <div>
+              <label class="qls-label" for="qls-category">Thể loại</label>
+              <select class="qls-select" id="qls-category" required></select>
+            </div>
+            <div>
+              <label class="qls-label" for="qls-price">Giá bìa (VNĐ)</label>
+              <input class="qls-input" id="qls-price" type="number" min="0" step="1000" value="85000" required>
+            </div>
+            <div data-new-only>
+              <label class="qls-label" for="qls-copies">Số bản sách</label>
+              <input class="qls-input" id="qls-copies" type="number" min="0" max="50" value="1" required>
+            </div>
+            <div data-new-only>
+              <label class="qls-label" for="qls-shelf">Vị trí kệ</label>
+              <input class="qls-input" id="qls-shelf" type="text" maxlength="20" placeholder="Ví dụ: A2-04">
+            </div>
+            <div>
+              <label class="qls-label" for="qls-digital">Đường dẫn tài liệu số (nếu có)</label>
+              <input class="qls-input" id="qls-digital" type="text" maxlength="300" placeholder="tai-lieu/ten-file.pdf">
+            </div>
+            <div class="qls-full">
+              <label class="qls-label" for="qls-summary">Tóm tắt</label>
+              <textarea class="qls-textarea" id="qls-summary" rows="2" maxlength="1000"></textarea>
+            </div>
+            <p class="qls-error qls-full" id="qls-form-error" role="alert"></p>
+            <div class="qls-full">
+              <button class="qls-btn" type="submit" id="qls-submit">Thêm đầu sách &amp; sinh mã vạch bản sách</button>
+              <button class="qls-btn qls-btn--ghost" type="button" id="qls-cancel-edit" hidden>Hủy sửa</button>
+            </div>
+          </form>
+        </section>
 
-      <section class="qls-card" aria-labelledby="qls-copies-title">
-        <h2 id="qls-copies-title" class="qls-card-title">Đầu sách và bản sách</h2>
-        <div class="qls-toolbar">
-          <label class="visually-hidden" for="qls-q">Tìm đầu sách</label>
-          <input class="qls-input" id="qls-q" type="search" placeholder="Tìm theo mã, tên sách, tác giả, ISBN hoặc mã vạch" autocomplete="off">
-          <span class="qls-count" id="qls-count" aria-live="polite"></span>
+        <section class="qls-card" aria-labelledby="qls-copies-title">
+          <h2 id="qls-copies-title" class="qls-card-title">Đầu sách và bản sách</h2>
+          <div class="qls-toolbar">
+            <label class="visually-hidden" for="qls-q">Tìm đầu sách</label>
+            <input class="qls-input" id="qls-q" type="search" placeholder="Tìm theo mã, tên sách, tác giả, ISBN hoặc mã vạch" autocomplete="off">
+            <span class="qls-count" id="qls-count" aria-live="polite"></span>
+          </div>
+          <div id="qls-list" class="qls-list"><p class="text-muted">Đang tải danh mục sách…</p></div>
+        </section>
         </div>
-        <div id="qls-list" class="qls-list"><p class="text-muted">Đang tải danh mục sách…</p></div>
-      </section>
+      </div>
     </div>
   </main>
 

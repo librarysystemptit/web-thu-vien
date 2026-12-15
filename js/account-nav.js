@@ -176,6 +176,15 @@
     Array.prototype.forEach.call(side.querySelectorAll("a[href]"), function (a) {
       if (!canView(a.getAttribute("href"))) a.closest("li").hidden = true;
     });
+    /* Trang dùng chung cho thủ thư và quản trị viên (nhat-ky.html): admin thấy thanh bên quản trị như các trang admin khác */
+    if (user.role === "admin" && side.hasAttribute("data-shared")) {
+      side.setAttribute("aria-label", "Menu quản trị");
+      side.innerHTML = '<p class="qlt-side-title">Quản trị</p><ul>' + ADMIN_PAGES.map(function (p) {
+        var cur = p[0] === here ? ' aria-current="page"' : "";
+        return '<li><a href="' + p[0] + '"' + cur + ">" + esc(p[2] === "Tổng quan quản trị" ? "Tổng quan" : p[2]) + "</a></li>";
+      }).join("") + '</ul><p class="qlt-side-title qlt-side-title--gap">Nghiệp vụ</p><ul><li><a href="thu-thu.html">Trang thủ thư</a></li></ul>';
+      return;
+    }
     if (user.role === "admin" && !side.querySelector('a[href="admin.html"]')) {
       var box = document.createElement("div");
       box.innerHTML = '<p class="qlt-side-title qlt-side-title--gap">Quản trị</p><ul>' + ADMIN_PAGES.map(function (p) {

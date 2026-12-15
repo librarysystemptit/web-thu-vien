@@ -17,8 +17,8 @@
     logs.forEach(function (log) {
       var at = new Date(log.at);
       var selfAuth = !log.actorName && log.ok === false && log.userName; // đăng nhập sai: chưa có phiên đăng nhập
-      var who = log.actorName ? log.actorName + (log.actorEmail ? " (" + log.actorEmail + ")" : "")
-        : selfAuth ? log.userName + (log.userEmail ? " (" + log.userEmail + ")" : "") : "Hệ thống (tự động)";
+      var who = log.actorName || (selfAuth ? log.userName : "Hệ thống (tự động)");
+      var whoEmail = log.actorName ? log.actorEmail : selfAuth ? log.userEmail : "";
       var role = ROLE_LABEL[log.actorRole] || (log.actorName || selfAuth ? "" : "Hệ thống");
       var tr = document.createElement("tr");
       tr.setAttribute("data-date", localDate(at));
@@ -30,6 +30,7 @@
       tdTime.appendChild(hm);
       tr.appendChild(tdTime);
       var tdWho = cell(who);
+      if (whoEmail) { var em = document.createElement("span"); em.className = "nk-device nk-email"; em.textContent = whoEmail; tdWho.appendChild(em); }
       if (role) { var rl = document.createElement("span"); rl.className = "nk-device"; rl.textContent = role; tdWho.appendChild(rl); }
       tr.appendChild(tdWho);
       var tdAction = document.createElement("td");
@@ -44,12 +45,11 @@
       var tdIp = cell(log.ip || "—");
       if (log.device) { var dev = document.createElement("span"); dev.className = "nk-device"; dev.textContent = log.device; tdIp.appendChild(dev); }
       tr.appendChild(tdIp);
-      var tdOk = document.createElement("td");
       var st = document.createElement("span");
       st.className = "nk-status " + (log.ok === false ? "is-fail" : "is-ok");
       st.textContent = log.ok === false ? "Thất bại" : "Thành công";
-      tdOk.appendChild(st);
-      tr.appendChild(tdOk);
+      tdAction.appendChild(document.createElement("br"));
+      tdAction.appendChild(st);
       tbody.appendChild(tr);
     });
     rows = Array.prototype.slice.call(tbody.querySelectorAll("tr"));
