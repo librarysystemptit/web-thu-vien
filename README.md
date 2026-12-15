@@ -4,7 +4,7 @@
 
 ## Cách chạy
 
-1. Tạo project Supabase, mở **SQL Editor** và chạy lần lượt các file trong `supabase/migrations/` theo thứ tự tên file (001 → 008). Chạy lại một file nhiều lần vẫn an toàn.
+1. Tạo project Supabase, mở **SQL Editor** và chạy lần lượt các file trong `supabase/migrations/` theo thứ tự tên file (001 → 009). Trước file 009, bật extension **pg_cron** trong Database → Extensions (có trên mọi gói, kể cả Free). Chạy lại một file nhiều lần vẫn an toàn.
 2. Chạy `supabase/seed/demo_accounts.sql` để tạo tài khoản thử.
 3. Điền URL và anon key của project vào `js/supabase-config.js`.
 4. Mở website:
@@ -46,7 +46,9 @@ Chi tiết cấu hình Supabase (Auth, email, OTP demo, RLS) xem `SUPABASE_SETUP
 - Phân quyền: ma trận Xem / Thêm-Sửa / Xóa-Duyệt cho nhóm Thủ thư, nhóm Bạn đọc và từng tài khoản. Quyền được kiểm tra ở cả giao diện và máy chủ.
 - Tham số hệ thống: số sách tối đa, hạn mượn, gia hạn, phạt, thông báo, phí thẻ… áp dụng cho giao dịch mới.
 - Báo cáo: sách quá hạn, bạn đọc, mượn trả, vi phạm, báo cáo tháng của thủ thư; in và xuất CSV.
-- Nhật ký thao tác (có đăng nhập, đăng xuất), sao lưu và phục hồi dữ liệu, đặt lại dữ liệu mẫu.
+- Nhật ký thao tác: đăng nhập, đăng xuất, đăng nhập sai, IP và thiết bị, trạng thái thành công / thất bại.
+- Sao lưu tự động theo lịch (hằng ngày hoặc hằng tuần, chọn giờ chạy, số bản giữ lại), sao lưu ngay, tải xuống, phục hồi, đặt lại dữ liệu mẫu.
+- Khóa tạm tài khoản khi đăng nhập sai quá số lần cho phép (mặc định 5 lần, khóa 15 phút), quản trị viên mở khóa được.
 
 Thủ thư và quản trị viên dùng chung các trang nghiệp vụ; quản trị viên có thêm nhóm "Quản trị" ở thanh bên.
 
@@ -60,6 +62,7 @@ Thủ thư và quản trị viên dùng chung các trang nghiệp vụ; quản t
 
 ## Giới hạn của bản demo
 
-- Không gửi email hoặc SMS thật cho thông báo; thanh toán là mô phỏng QR.
-- Nhắc hạn trả, hủy giữ sách quá 48 giờ được chạy mỗi khi có người mở trang mượn trả (thay cho lịch chạy tự động).
-- Phục hồi dữ liệu không thay đổi tài khoản người dùng; sao lưu tự động của cơ sở dữ liệu do Supabase đảm nhận.
+- Không gửi email hoặc SMS thật cho thông báo (thông báo hiện trong web); thanh toán là mô phỏng QR.
+- Việc định kỳ (hủy giữ sách quá 48 giờ, nhắc hạn trả, sao lưu tự động) chạy bằng pg_cron. Project Supabase gói Free bị tạm dừng sau 1 tuần không có truy cập; khi đó lịch không chạy cho tới khi project được mở lại.
+- Khóa tạm khi đăng nhập sai do website báo lại cho database (Supabase Auth tự kiểm tra mật khẩu), nên người gọi thẳng API của Supabase có thể bỏ qua bước đếm này.
+- Phục hồi dữ liệu không thay đổi tài khoản người dùng.

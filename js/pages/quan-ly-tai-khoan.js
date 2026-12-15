@@ -66,7 +66,9 @@
         (u.phone ? " · " + esc(u.phone) : "") + "</span>" + (u.studentCode ? '<span class="qlt-sub">' + esc(u.studentCode) + "</span>" : "") + "</td>" +
         "<td>" + esc(ROLE[u.role] || u.role) + (u.readerType ? '<span class="qlt-sub">' + esc(u.readerType) + "</span>" : "") +
         (u.hasCustomPerms ? '<span class="qlt-sub"><a href="phan-quyen.html?tk=' + u.id + '">Có quyền riêng</a></span>' : "") + "</td>" +
-        "<td>" + badge(u.status) + (u.mustChangePassword && !gone ? '<span class="qlt-sub">Chưa đổi mật khẩu tạm</span>' : "") + "</td>" +
+        "<td>" + badge(u.status) + (u.mustChangePassword && !gone ? '<span class="qlt-sub">Chưa đổi mật khẩu tạm</span>' : "") +
+        (u.loginLockedUntil ? '<span class="qlt-sub qt-warn">Khóa tạm đăng nhập đến ' + new Date(u.loginLockedUntil).toLocaleTimeString("vi-VN", { hour: "2-digit", minute: "2-digit" }) +
+          '</span><button class="btn btn-outline-ink btn-sm mt-1" type="button" data-act="loginunlock" data-id="' + u.id + '">Mở khóa đăng nhập</button>' : "") + "</td>" +
         "<td>" + (u.role === "bandoc" ? (u.card ? '<span class="qlt-code">' + esc(u.card.id) + '</span><span class="qlt-sub">' + esc(u.card.status) + "</span>" : '<span class="qlt-sub">Chưa có thẻ</span>') +
           '<span class="qlt-sub">Đang mượn ' + u.activeLoans + "</span>" : '<span class="qlt-sub">—</span>') + "</td>" +
         "<td>" + (u.lastLogin ? esc(Store.fmtDate(u.lastLogin)) + '<span class="qlt-sub">' + new Date(u.lastLogin).toLocaleTimeString("vi-VN", { hour: "2-digit", minute: "2-digit" }) + "</span>" : '<span class="qlt-sub">Chưa ghi nhận</span>') + "</td>" +
@@ -165,6 +167,12 @@
   async function act(kind, u) {
     var res;
     if (kind === "edit") { openForm(u); return; }
+    if (kind === "loginunlock") {
+      res = await AS.loginUnlock(u.id);
+      alertBox(res.ok, res.msg);
+      if (res.ok) await reload();
+      return;
+    }
     if (kind === "lock") {
       var c = await confirmBox("Khóa tài khoản", "Khóa " + u.name + " (" + u.email + ")? Người dùng sẽ không đăng nhập được cho đến khi mở khóa.", true);
       if (!c) return;

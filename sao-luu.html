@@ -119,15 +119,27 @@
         <header>
           <span class="qlt-eyebrow">Quản trị hệ thống</span>
           <h1 class="qlt-title">Sao lưu và phục hồi dữ liệu</h1>
-          <p class="qlt-lead">Bản sao lưu là file JSON chứa sách, bản sách, phiếu mượn, gia hạn, đặt trước, thẻ, vi phạm, tin tức và tham số. Phục hồi đưa các dữ liệu này về đúng bản đã lưu (tài khoản người dùng không bị thay đổi). Đây là chức năng mô phỏng cho đồ án; sao lưu tự động định kỳ của cơ sở dữ liệu do Supabase đảm nhận.</p>
+          <p class="qlt-lead">Bản sao lưu chứa sách, bản sách, phiếu mượn, gia hạn, đặt trước, thẻ, vi phạm, tin tức và tham số, được lưu ngay trong cơ sở dữ liệu và tải về được dưới dạng file JSON. Phục hồi đưa các dữ liệu này về đúng bản đã chọn (tài khoản người dùng không bị thay đổi) và phải nhập lại mật khẩu quản trị viên.</p>
         </header>
         <div class="qlt-alert" id="sl2-alert" role="status" hidden></div>
+
+        <section class="qlt-card mb-3" aria-labelledby="sl2-auto-h">
+          <h2 class="bc-h3" id="sl2-auto-h">Sao lưu tự động</h2>
+          <p class="qlt-sub" id="sl2-auto-status"></p>
+          <form class="qt-filter" id="sl2-schedule" novalidate>
+            <div class="form-check form-switch qt-switch"><input class="form-check-input" type="checkbox" role="switch" id="sl2-enabled"><label class="form-check-label" for="sl2-enabled">Bật sao lưu tự động</label></div>
+            <div><label class="qlt-label" for="sl2-every">Tần suất</label><select class="form-select" id="sl2-every"><option value="1">Hằng ngày</option><option value="7">Hằng tuần</option></select></div>
+            <div><label class="qlt-label" for="sl2-hour">Giờ chạy</label><select class="form-select" id="sl2-hour"></select></div>
+            <div><label class="qlt-label" for="sl2-keep">Giữ lại</label><div class="input-group"><input class="form-control" type="number" id="sl2-keep" min="1" max="30" step="1"><span class="input-group-text">bản</span></div></div>
+            <button class="btn btn-primary" type="submit">Lưu cấu hình</button>
+          </form>
+        </section>
+
         <div class="qt-two mb-3">
           <section class="qlt-card" aria-labelledby="sl2-export-h">
             <h2 class="bc-h3" id="sl2-export-h">Sao lưu ngay</h2>
-            <p class="qlt-sub">Tải file JSON về máy. 3 bản gần nhất cũng được giữ trong trình duyệt này để phục hồi nhanh.</p>
+            <p class="qlt-sub">Tạo một bản sao lưu thủ công (giữ 10 bản gần nhất) và tải file JSON về máy.</p>
             <button class="btn btn-primary" type="button" id="sl2-backup">Sao lưu ngay</button>
-            <p class="qlt-sub mt-2" id="sl2-last"></p>
           </section>
           <section class="qlt-card" aria-labelledby="sl2-import-h">
             <h2 class="bc-h3" id="sl2-import-h">Phục hồi từ file</h2>
@@ -137,13 +149,15 @@
             <button class="btn btn-outline-ink" type="button" id="sl2-restore-file" disabled>Phục hồi từ file này</button>
           </section>
         </div>
+
         <section class="qlt-card mb-3" aria-labelledby="sl2-hist-h">
-          <h2 class="bc-h3" id="sl2-hist-h">Các bản sao lưu gần nhất (trên trình duyệt này)</h2>
+          <h2 class="bc-h3" id="sl2-hist-h">Các bản sao lưu</h2>
           <div class="qlt-table-wrap"><table class="qlt-table">
-            <thead><tr><th scope="col">STT</th><th scope="col">Thời điểm</th><th scope="col">Loại</th><th scope="col">Dung lượng</th><th scope="col">Trạng thái</th><th scope="col">Thao tác</th></tr></thead>
+            <thead><tr><th scope="col">STT</th><th scope="col">Thời điểm</th><th scope="col">Loại</th><th scope="col">Dung lượng</th><th scope="col">Nội dung</th><th scope="col">Thao tác</th></tr></thead>
             <tbody id="sl2-list"></tbody>
           </table></div>
         </section>
+
         <section class="qlt-card" aria-labelledby="sl2-demo-h">
           <h2 class="bc-h3" id="sl2-demo-h">Đặt lại dữ liệu mẫu</h2>
           <p class="qlt-sub">Dùng trước buổi demo: xóa mọi phiếu mượn, gia hạn và đặt trước, trả các bản sách về kệ, rồi tạo lại 2 phiếu mượn mẫu. Danh mục sách, tin tức, thẻ và vi phạm giữ nguyên. Nên sao lưu trước khi đặt lại.</p>
@@ -154,8 +168,8 @@
           <form method="dialog" id="sl2-dialog-form">
             <h2 id="sl2-dialog-title">Xác nhận</h2>
             <p id="sl2-dialog-text"></p>
-            <label class="qlt-label" for="sl2-pass">Nhập lại mật khẩu quản trị viên</label>
-            <input class="form-control" id="sl2-pass" type="password" autocomplete="current-password">
+            <div id="sl2-pass-wrap"><label class="qlt-label" for="sl2-pass">Nhập lại mật khẩu quản trị viên</label>
+            <input class="form-control" id="sl2-pass" type="password" autocomplete="current-password"></div>
             <div class="qt-dialog-actions">
               <button class="btn btn-outline-ink" value="cancel" type="submit" formnovalidate>Hủy</button>
               <button class="btn btn-primary" value="ok" type="submit">Xác nhận</button>

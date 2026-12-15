@@ -77,3 +77,4 @@
 }
 #tk-list td:nth-child(2), #tk-list td:nth-child(3) { white-space: nowrap; }
 #tk-list td:nth-child(3) .qlt-sub { white-space: normal; }
+.qt-switch { align-self: center; padding-top: 1.4rem; }

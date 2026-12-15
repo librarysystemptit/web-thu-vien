@@ -251,3 +251,7 @@
 .tt-detail-title { font-family: var(--font-display); font-size: clamp(1.5rem, 3vw, 2rem); margin: .6rem 0 1rem; }
 .tt-back { display: inline-block; margin-bottom: .8rem; font-weight: 600; color: var(--primary); }
 .tt-by { color: var(--ink-3); font-size: .9rem; margin-top: 1.2rem; }
+.nk-device { display: block; font-size: .8rem; color: var(--ink-3); }
+.nk-status { display: inline-block; padding: .15rem .55rem; border-radius: 999px; font-size: .78rem; font-weight: 700; white-space: nowrap; }
+.nk-status.is-ok { background: var(--sage-tint); color: var(--sage-2); }
+.nk-status.is-fail { background: #fbe9e7; color: #a3261b; }

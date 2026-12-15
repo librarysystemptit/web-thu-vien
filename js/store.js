@@ -120,6 +120,19 @@
     } catch (error) { /* bỏ qua */ }
   }
 
+  /* Khóa tạm khi đăng nhập sai nhiều lần (migration 009). Chưa chạy migration thì bỏ qua. */
+  async function loginGuard(name, args, isPublic) {
+    try {
+      return await (isPublic ? window.Supabase.rpcPublic(name, args) : window.Supabase.rpc(name, args));
+    } catch (error) { return null; }
+  }
+  function lockedMsg(state) {
+    var until = state.until ? new Date(state.until) : null;
+    return "Tài khoản đang bị khóa tạm do đăng nhập sai nhiều lần" +
+      (until ? ". Vui lòng thử lại sau " + String(until.getHours()).padStart(2, "0") + ":" + String(until.getMinutes()).padStart(2, "0") : "") +
+      " hoặc liên hệ quản trị viên để mở khóa.";
+  }
+
   var Auth = {
     homeFor: function (role) {
       if (role === C.ROLE.ADMIN) return "admin.html";
@@ -149,8 +162,27 @@
     login: async function (email, password, options) {
       email = String(email || "").trim().toLowerCase();
       if (!email || !password) return { ok: false, msg: "Vui lòng nhập đầy đủ email và mật khẩu." };
+      var lock = await loginGuard("login_check", { p_email: email }, true);
+      if (lock && lock.locked) return { ok: false, msg: lockedMsg(lock) };
       try {
-        await window.Supabase.signInWithPassword(email, password);
+        try {
+          await window.Supabase.signInWithPassword(email, password);
+        } catch (error) {
+          var msg = authError(error);
+          if (/không đúng/.test(msg)) {
+            var state = await loginGuard("login_failed", { p_email: email }, true);
+            if (state && state.locked) return { ok: false, msg: lockedMsg(state) };
+            if (state && state.remaining > 0 && state.remaining <= 2) msg += " Còn " + state.remaining + " lần thử trước khi tài khoản bị khóa tạm.";
+          }
+          currentUser = null;
+          return { ok: false, msg: msg };
+        }
+        var after = await loginGuard("login_succeeded", {}, false);
+        if (after && after.locked) {
+          await window.Supabase.signOut().catch(function () {});
+          currentUser = null;
+          return { ok: false, msg: lockedMsg(after) };
+        }
         var user = await Auth.refresh();
         if (!user) return { ok: false, msg: "Email hoặc mật khẩu không đúng." };
         if (user.status === C.USER_STATUS.PENDING) {
