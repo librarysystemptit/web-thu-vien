@@ -131,6 +131,12 @@
               Lịch sử <span class="badge text-bg-secondary" data-count="history">0</span>
             </button>
           </li>
+          <li class="nav-item" role="presentation">
+            <button class="nav-link" id="tab-reserve" type="button" role="tab"
+              aria-selected="false" aria-controls="panel-reserve" tabindex="-1" data-loan-tab="reserve">
+              Đặt trước <span class="badge text-bg-secondary" data-count="reserve">0</span>
+            </button>
+          </li>
         </ul>
 
         <section class="tab-pane active show" id="panel-borrowing" role="tabpanel"
@@ -149,6 +155,13 @@
           tabindex="0" data-loan-panel="history" hidden>
           <div class="row g-3" data-loan-list="history"></div>
           <p class="text-soft" data-loan-empty="history" hidden>Bạn chưa có giao dịch trả sách.</p>
+        </section>
+        <section class="tab-pane" id="panel-reserve" role="tabpanel" aria-labelledby="tab-reserve"
+          tabindex="0" data-loan-panel="reserve" hidden>
+          <p class="text-soft">Đặt trước khi đầu sách đã hết bản trên kệ (nút "Đặt trước" ở trang chi tiết sách). Khi có người trả, thư viện giữ sách cho người đặt sớm nhất trong 48 giờ và gửi thông báo; phiếu giữ hiện ở tab Chờ nhận.</p>
+          <div class="row g-3" data-loan-list="reserve"></div>
+          <p class="text-soft" data-loan-empty="reserve" hidden>Bạn chưa đặt trước đầu sách nào.</p>
+          <p class="text-soft" data-loan-status="reserve" role="status" aria-live="polite"></p>
         </section>
       </div>
     </section>

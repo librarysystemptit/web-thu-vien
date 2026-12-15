@@ -1,21 +1,24 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Sao lưu &amp; Phục hồi — Thư viện số</title>
-  <script>document.documentElement.classList.add('js')</script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wdth,wght@75..100,400..700&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/vendor/bootstrap.min.css">
-  <link rel="stylesheet" href="css/style.css">
-  <link rel="stylesheet" href="css/pages/trang-chung.css">
+<script>document.documentElement.classList.add('js')</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sao lưu và phục hồi dữ liệu – Thư viện số</title>
+<meta name="description" content="Sao lưu, phục hồi dữ liệu thư viện và đặt lại dữ liệu mẫu.">
+<meta name="theme-color" content="#f5eee1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wdth,wght@75..100,400..700&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/vendor/bootstrap.min.css">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/pages/quan-ly-the.css">
+<link rel="stylesheet" href="css/pages/vi-pham.css">
+<link rel="stylesheet" href="css/pages/quan-tri.css">
 </head>
 <body>
-  <a class="skip-link" href="#main">Chuyển đến nội dung chính</a>
-
-  <header class="site-header" data-header>
+<a class="skip-link" href="#main">Chuyển đến nội dung chính</a>
+<header class="site-header" data-header>
     <nav class="navbar navbar-expand-lg" aria-label="Điều hướng chính">
       <div class="container">
         <a class="brand" href="index.html" aria-label="Thư viện số, trang chủ">
@@ -36,6 +39,7 @@
           </svg>
           <span>
             <span class="brand-name">Thư viện số</span>
+            <span class="brand-sub">Thư viện</span>
           </span>
         </a>
 
@@ -91,57 +95,85 @@
       </div>
     </nav>
   </header>
+<main id="main" class="qlt-page">
+  <div class="container">
+    <div class="qlt-shell">
+      <nav class="qlt-side" aria-label="Menu quản trị">
+        <p class="qlt-side-title">Quản trị</p>
+        <ul>
+          <li><a href="admin.html">Tổng quan</a></li>
+          <li><a href="quan-ly-tai-khoan.html">Quản lý tài khoản</a></li>
+          <li><a href="phan-quyen.html">Phân quyền</a></li>
+          <li><a href="tham-so.html">Tham số hệ thống</a></li>
+          <li><a href="bao-cao.html">Báo cáo thống kê</a></li>
+          <li><a href="nhat-ky.html">Nhật ký thao tác</a></li>
+          <li><a href="sao-luu.html" aria-current="page">Sao lưu, phục hồi</a></li>
+        </ul>
+        <p class="qlt-side-title qlt-side-title--gap">Nghiệp vụ</p>
+        <ul>
+          <li><a href="thu-thu.html">Trang thủ thư</a></li>
+        </ul>
+      </nav>
 
-  <main id="main" class="sl-page">
-    <div class="container">
-      <section class="sl-hero" aria-labelledby="sl-title">
-        <span class="sl-eyebrow">Quản trị hệ thống</span>
-        <h1 id="sl-title" class="sl-title">Sao lưu &amp; Phục hồi dữ liệu</h1>
-        <p class="sl-lead">
-          Quản trị viên tải bản sao lưu JSON của toàn bộ dữ liệu nghiệp vụ, xem các lần sao lưu gần nhất, và đặt lại dữ liệu mẫu trước buổi demo (yêu cầu nhập lại mật khẩu).
-        </p>
-      </section>
-
-      <div class="sl-notice" role="note">
-        <strong>Lưu ý:</strong> Mọi dữ liệu (sách, bản sách, phiếu mượn, gia hạn, thẻ, vi phạm, tin tức) lưu trên Supabase. Tệp tải về là bản chụp dữ liệu tại thời điểm tải, dùng để lưu trữ và đối chiếu. Khôi phục toàn bộ cơ sở dữ liệu thực hiện trong bảng điều khiển Supabase, không làm trên website để tránh ghi đè nhầm.
-      </div>
-
-      <div class="sl-grid">
-        <section class="sl-card" aria-labelledby="sl-export-title">
-          <h2 id="sl-export-title" class="sl-card-title">Tải bản sao lưu JSON</h2>
-          <p class="sl-card-desc">
-            Xuất toàn bộ dữ liệu nghiệp vụ hiện có trên hệ thống ra tệp JSON.
-          </p>
-          <div class="d-flex flex-wrap gap-2">
-            <button id="sl-download-json" class="sl-btn sl-btn--primary" type="button">Tải dữ liệu JSON</button>
-          </div>
-          <div id="sl-export-status" class="sl-status" role="status" aria-live="polite"></div>
+      <div id="sl2-root" hidden>
+        <header>
+          <span class="qlt-eyebrow">Quản trị hệ thống</span>
+          <h1 class="qlt-title">Sao lưu và phục hồi dữ liệu</h1>
+          <p class="qlt-lead">Bản sao lưu là file JSON chứa sách, bản sách, phiếu mượn, gia hạn, đặt trước, thẻ, vi phạm, tin tức và tham số. Phục hồi đưa các dữ liệu này về đúng bản đã lưu (tài khoản người dùng không bị thay đổi). Đây là chức năng mô phỏng cho đồ án; sao lưu tự động định kỳ của cơ sở dữ liệu do Supabase đảm nhận.</p>
+        </header>
+        <div class="qlt-alert" id="sl2-alert" role="status" hidden></div>
+        <div class="qt-two mb-3">
+          <section class="qlt-card" aria-labelledby="sl2-export-h">
+            <h2 class="bc-h3" id="sl2-export-h">Sao lưu ngay</h2>
+            <p class="qlt-sub">Tải file JSON về máy. 3 bản gần nhất cũng được giữ trong trình duyệt này để phục hồi nhanh.</p>
+            <button class="btn btn-primary" type="button" id="sl2-backup">Sao lưu ngay</button>
+            <p class="qlt-sub mt-2" id="sl2-last"></p>
+          </section>
+          <section class="qlt-card" aria-labelledby="sl2-import-h">
+            <h2 class="bc-h3" id="sl2-import-h">Phục hồi từ file</h2>
+            <label class="qlt-label" for="sl2-file">Chọn file sao lưu (.json)</label>
+            <input class="form-control mb-2" type="file" id="sl2-file" accept="application/json,.json">
+            <p class="qlt-sub" id="sl2-file-info"></p>
+            <button class="btn btn-outline-ink" type="button" id="sl2-restore-file" disabled>Phục hồi từ file này</button>
+          </section>
+        </div>
+        <section class="qlt-card mb-3" aria-labelledby="sl2-hist-h">
+          <h2 class="bc-h3" id="sl2-hist-h">Các bản sao lưu gần nhất (trên trình duyệt này)</h2>
+          <div class="qlt-table-wrap"><table class="qlt-table">
+            <thead><tr><th scope="col">STT</th><th scope="col">Thời điểm</th><th scope="col">Loại</th><th scope="col">Dung lượng</th><th scope="col">Trạng thái</th><th scope="col">Thao tác</th></tr></thead>
+            <tbody id="sl2-list"></tbody>
+          </table></div>
+        </section>
+        <section class="qlt-card" aria-labelledby="sl2-demo-h">
+          <h2 class="bc-h3" id="sl2-demo-h">Đặt lại dữ liệu mẫu</h2>
+          <p class="qlt-sub">Dùng trước buổi demo: xóa mọi phiếu mượn, gia hạn và đặt trước, trả các bản sách về kệ, rồi tạo lại 2 phiếu mượn mẫu. Danh mục sách, tin tức, thẻ và vi phạm giữ nguyên. Nên sao lưu trước khi đặt lại.</p>
+          <button class="btn btn-outline-ink" type="button" id="sl2-demo">Đặt lại dữ liệu mẫu</button>
         </section>
 
-        <section class="sl-card" aria-labelledby="sl-restore-title">
-          <h2 id="sl-restore-title" class="sl-card-title">Đặt lại dữ liệu mẫu</h2>
-          <p class="sl-card-desc">
-            Dùng trước buổi demo: xóa mọi phiếu mượn và đơn gia hạn, trả các bản sách về kệ, rồi tạo lại 2 phiếu mượn mẫu (Trần Văn A sắp đến hạn, Phạm Văn C quá hạn). Danh mục sách, tin tức, thẻ và vi phạm giữ nguyên.
-          </p>
-          <form id="sl-restore-form">
-            <div class="sl-form-group">
-              <label class="sl-label" for="sl-admin-pass">Nhập lại mật khẩu admin</label>
-              <input class="sl-input" id="sl-admin-pass" type="password" placeholder="Nhập mật khẩu admin để xác nhận" autocomplete="current-password" required>
+        <dialog class="qt-dialog" id="sl2-dialog" aria-labelledby="sl2-dialog-title">
+          <form method="dialog" id="sl2-dialog-form">
+            <h2 id="sl2-dialog-title">Xác nhận</h2>
+            <p id="sl2-dialog-text"></p>
+            <label class="qlt-label" for="sl2-pass">Nhập lại mật khẩu quản trị viên</label>
+            <input class="form-control" id="sl2-pass" type="password" autocomplete="current-password">
+            <div class="qt-dialog-actions">
+              <button class="btn btn-outline-ink" value="cancel" type="submit" formnovalidate>Hủy</button>
+              <button class="btn btn-primary" value="ok" type="submit">Xác nhận</button>
             </div>
-            <button class="sl-btn sl-btn--primary" type="submit">Đặt lại dữ liệu mẫu</button>
-            <div id="sl-restore-status" class="sl-status" role="status" aria-live="polite"></div>
           </form>
-        </section>
+        </dialog>
       </div>
 
-      <section class="sl-card" aria-labelledby="sl-history-title">
-        <h2 id="sl-history-title" class="sl-card-title">Các bản sao lưu gần nhất</h2>
-        <ul class="sl-backup-list" id="sl-backup-list"></ul>
-      </section>
+      <div class="qlt-denied" id="sl2-denied" hidden>
+        <h1 class="qlt-title">Chỉ dành cho quản trị viên</h1>
+        <p class="qlt-lead">Vui lòng đăng nhập bằng tài khoản quản trị viên.</p>
+        <a class="btn btn-primary" href="dang-nhap.html?next=sao-luu.html">Đăng nhập</a>
+      </div>
     </div>
-  </main>
+  </div>
+</main>
 
-  <footer class="site-footer">
+<footer class="site-footer">
     <div class="footer-shelf" aria-hidden="true">
       <div class="spines" data-spines></div>
     </div>
@@ -151,22 +183,23 @@
           <div>
             <a class="brand" href="index.html" aria-label="Thư viện số, trang chủ">
               <svg class="brand-mark" viewBox="0 0 44 44" aria-hidden="true">
-                <rect width="44" height="44" rx="12" fill="#7b1e2c"/>
-                <g fill="none" stroke="#f5eee1" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M8 26.5c4.6-2 9.3-1.8 14 .8 4.7-2.6 9.4-2.8 14-.8v7c-4.6-2-9.3-1.8-14 .8-4.7-2.6-9.4-2.8-14-.8Z"/>
-                  <path d="M22 27.3v7"/>
-                  <path d="M22 26.6c-.2-6.2 1-11.6 4-16.4"/>
-                </g>
-                <g fill="#a9bb9c">
-                  <ellipse cx="19.1" cy="21.6" rx="3.1" ry="1.25" transform="rotate(-28 19.1 21.6)"/>
-                  <ellipse cx="25.6" cy="20.2" rx="3.1" ry="1.25" transform="rotate(22 25.6 20.2)"/>
-                  <ellipse cx="20.4" cy="16.9" rx="2.7" ry="1.1" transform="rotate(-34 20.4 16.9)"/>
-                  <ellipse cx="26.4" cy="15.4" rx="2.5" ry="1.05" transform="rotate(18 26.4 15.4)"/>
-                  <ellipse cx="22.6" cy="12.6" rx="2.1" ry=".95" transform="rotate(-40 22.6 12.6)"/>
-                </g>
-              </svg>
+            <rect width="44" height="44" rx="12" fill="#7b1e2c"/>
+            <g fill="none" stroke="#f5eee1" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M8 26.5c4.6-2 9.3-1.8 14 .8 4.7-2.6 9.4-2.8 14-.8v7c-4.6-2-9.3-1.8-14 .8-4.7-2.6-9.4-2.8-14-.8Z"/>
+              <path d="M22 27.3v7"/>
+              <path d="M22 26.6c-.2-6.2 1-11.6 4-16.4"/>
+            </g>
+            <g fill="#a9bb9c">
+              <ellipse cx="19.1" cy="21.6" rx="3.1" ry="1.25" transform="rotate(-28 19.1 21.6)"/>
+              <ellipse cx="25.6" cy="20.2" rx="3.1" ry="1.25" transform="rotate(22 25.6 20.2)"/>
+              <ellipse cx="20.4" cy="16.9" rx="2.7" ry="1.1" transform="rotate(-34 20.4 16.9)"/>
+              <ellipse cx="26.4" cy="15.4" rx="2.5" ry="1.05" transform="rotate(18 26.4 15.4)"/>
+              <ellipse cx="22.6" cy="12.6" rx="2.1" ry=".95" transform="rotate(-40 22.6 12.6)"/>
+            </g>
+          </svg>
               <span>
                 <span class="brand-name">Thư viện số</span>
+                <span class="brand-sub">Thư viện</span>
               </span>
             </a>
           </div>
@@ -205,109 +238,14 @@
       </div>
     </div>
   </footer>
-  <script src="js/vendor/bootstrap.bundle.min.js"></script>
-  <script src="js/supabase-config.js"></script>
-  <script src="js/supabase.js"></script>
-  <script src="js/data.js"></script>
-  <script src="js/store.js"></script>
-  <script src="js/main.js"></script>
-  <script src="js/account-nav.js"></script>
-  <script src="js/page-gate.js"></script>
-  <script>PageGate.require(["admin"], "quản trị viên");</script>
-  <script>
-    /* Sao lưu (backup_export) và đặt lại dữ liệu mẫu (demo_reset_library) trên Supabase, chỉ quản trị viên.
-       Lịch sử tải chỉ ghi trên trình duyệt đang dùng. */
-    (function () {
-      var HISTORY_KEY = 'tvs_backup_history';
-      var $ = function (id) { return document.getElementById(id); };
-      function showStatus(el, msg, isError) {
-        el.textContent = msg;
-        el.classList.add('is-visible');
-        el.classList.toggle('is-error', !!isError);
-      }
-      function readHistory() { try { return JSON.parse(localStorage.getItem(HISTORY_KEY) || '[]'); } catch (e) { return []; } }
-      function pad(n) { return String(n).padStart(2, '0'); }
-      function stamp(d) { return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()) + '-' + pad(d.getHours()) + pad(d.getMinutes()); }
-      function viDate(iso) { var d = new Date(iso); return pad(d.getDate()) + '/' + pad(d.getMonth() + 1) + '/' + d.getFullYear() + ' ' + pad(d.getHours()) + ':' + pad(d.getMinutes()); }
-      function rpcError(e) { return String(e && e.message || 'Không kết nối được Supabase.'); }
-
-      function renderHistory() {
-        var list = $('sl-backup-list');
-        var history = readHistory();
-        list.innerHTML = '';
-        if (!history.length) {
-          list.innerHTML = '<li class="sl-backup-item"><span>Chưa có lần sao lưu nào trên trình duyệt này.</span></li>';
-          return;
-        }
-        history.slice(0, 10).forEach(function (h) {
-          var li = document.createElement('li');
-          li.className = 'sl-backup-item';
-          li.innerHTML = '<strong></strong><span></span>';
-          li.querySelector('strong').textContent = h.file;
-          li.querySelector('span').textContent = viDate(h.at) + ' • ' + (h.size / 1024).toFixed(1) + ' KB • ' + h.kind + (h.by ? ' (' + h.by + ')' : '');
-          list.appendChild(li);
-        });
-      }
-      function addHistory(entry) {
-        var history = readHistory();
-        history.unshift(entry);
-        try { localStorage.setItem(HISTORY_KEY, JSON.stringify(history.slice(0, 20))); } catch (e) {}
-        renderHistory();
-      }
-
-      $('sl-download-json').addEventListener('click', async function () {
-        var btn = this;
-        var user = window.Auth && window.Auth.current();
-        btn.disabled = true;
-        try {
-          var data = await window.Supabase.rpc('backup_export');
-          var text = JSON.stringify({ app: 'thu-vien-so', exportedBy: user ? user.email : '', data: data }, null, 2);
-          var file = 'backup-' + stamp(new Date()) + '.json';
-          var url = URL.createObjectURL(new Blob([text], { type: 'application/json' }));
-          var a = document.createElement('a');
-          a.href = url; a.download = file;
-          document.body.appendChild(a); a.click(); a.remove();
-          URL.revokeObjectURL(url);
-          addHistory({ file: file, at: new Date().toISOString(), size: text.length, kind: 'Thủ công', by: user ? user.name : '' });
-          var c = data.counts || {};
-          showStatus($('sl-export-status'), 'Đã tải xuống ' + file + ': ' + c.titles + ' đầu sách, ' + c.copies + ' bản sách, ' +
-            c.loans + ' phiếu mượn, ' + c.cards + ' thẻ, ' + c.violations + ' vi phạm, ' + c.announcements + ' tin.');
-        } catch (e) {
-          showStatus($('sl-export-status'), rpcError(e), true);
-        }
-        btn.disabled = false;
-      });
-
-      var armed = false;
-      $('sl-restore-form').addEventListener('submit', async function (event) {
-        event.preventDefault();
-        var status = $('sl-restore-status');
-        var pass = $('sl-admin-pass').value;
-        var user = window.Auth && window.Auth.current();
-        if (!pass) { showStatus(status, 'Vui lòng nhập mật khẩu quản trị viên.', true); return; }
-        var btn = this.querySelector('button[type="submit"]');
-        if (!armed) {
-          armed = true;
-          btn.textContent = 'Bấm lần nữa để xác nhận đặt lại';
-          showStatus(status, 'Mọi phiếu mượn và đơn gia hạn hiện có sẽ bị xóa. Bấm nút lần nữa để xác nhận.', true);
-          return;
-        }
-        armed = false;
-        btn.textContent = 'Đặt lại dữ liệu mẫu';
-        var check = await window.Auth.login(user.email, pass);
-        if (!check.ok) { showStatus(status, 'Mật khẩu không đúng, chưa đặt lại dữ liệu.', true); return; }
-        try {
-          await window.Supabase.rpc('demo_reset_library');
-          addHistory({ file: 'Đặt lại dữ liệu mẫu', at: new Date().toISOString(), size: 0, kind: 'Đặt lại', by: user.name });
-          this.reset();
-          showStatus(status, 'Đã đặt lại dữ liệu mẫu: xóa phiếu mượn cũ, trả sách về kệ và tạo lại 2 phiếu mượn mẫu.');
-        } catch (e) {
-          showStatus(status, rpcError(e), true);
-        }
-      });
-
-      renderHistory();
-    })();
-  </script>
+<script src="js/vendor/bootstrap.bundle.min.js"></script>
+<script src="js/supabase-config.js"></script>
+<script src="js/supabase.js"></script>
+<script src="js/data.js"></script>
+<script src="js/store.js"></script>
+<script src="js/services.js"></script>
+<script src="js/main.js"></script>
+<script src="js/account-nav.js"></script>
+<script src="js/pages/sao-luu.js"></script>
 </body>
 </html>

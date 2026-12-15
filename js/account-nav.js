@@ -31,7 +31,12 @@
     back: '<path d="M9 14 4 9l5-5"/><path d="M4 9h11a5 5 0 0 1 0 10h-3"/>',
     chart: '<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',
     save: '<path d="M5 3h11l3 3v15H5Z"/><path d="M8 3v5h7V3M8 21v-7h8v7"/>',
-    out: '<path d="M15 4h4v16h-4"/><path d="M10 17l5-5-5-5M15 12H3"/>'
+    out: '<path d="M15 4h4v16h-4"/><path d="M10 17l5-5-5-5M15 12H3"/>',
+    gauge: '<path d="M4 15a8 8 0 1 1 16 0"/><path d="m12 15 4-5"/><path d="M3 19h18"/>',
+    users: '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14a5.5 5.5 0 0 1 3.5 6"/>',
+    shield: '<path d="M12 3 4 6v6c0 4.5 3.4 8 8 9 4.6-1 8-4.5 8-9V6Z"/><path d="m9 12 2 2 4-4"/>',
+    sliders: '<path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/>',
+    report: '<path d="M6 3h9l4 4v14H6Z"/><path d="M14 3v5h5M9 17v-3M12 17v-6M15 17v-2"/>'
   };
   function icon(name) {
     return '<svg class="acc-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
@@ -39,6 +44,29 @@
   }
 
   var ROLE_LABEL = { bandoc: "Bạn đọc", thuthu: "Thủ thư", admin: "Quản trị viên" };
+
+  /* Trang nào thuộc mô-đun quyền nào (xem phan-quyen.html). Thiếu quyền "xem" thì ẩn menu và chặn trang. */
+  var PAGE_MODULE = {
+    "quan-ly-the.html": "the", "duyet-muon.html": "muon_tra", "muon-tai-quay.html": "muon_tra", "tra-sach.html": "muon_tra",
+    "quan-ly-vi-pham.html": "vi_pham", "quan-ly-sach.html": "sach", "dang-thong-bao.html": "thong_bao",
+    "bao-cao-thang.html": "bao_cao", "nhat-ky.html": "nhat_ky",
+    "sach-dang-muon.html": "muon_online", "doc-tai-lieu.html": "tai_lieu_so"
+  };
+  var ADMIN_PAGES = [
+    ["admin.html", "gauge", "Tổng quan quản trị"],
+    ["quan-ly-tai-khoan.html", "users", "Quản lý tài khoản"],
+    ["phan-quyen.html", "shield", "Phân quyền"],
+    ["tham-so.html", "sliders", "Tham số hệ thống"],
+    ["bao-cao.html", "report", "Báo cáo thống kê"],
+    ["nhat-ky.html", "log", "Nhật ký thao tác"],
+    ["sao-luu.html", "save", "Sao lưu, phục hồi"]
+  ];
+  var perms = null; // null = chưa tải được (chưa chạy migration 008): không ẩn gì
+  function canView(page) {
+    var m = PAGE_MODULE[page];
+    if (!m || !perms || !perms[m]) return true;
+    return perms[m].view !== false;
+  }
 
   /* Các nhóm mục trong menu ảnh đại diện, theo vai trò */
   function groups(role) {
@@ -55,8 +83,10 @@
         ["bao-cao-thang.html", "chart", "Báo cáo tháng"],
         ["nhat-ky.html", "log", "Nhật ký thao tác"]
       ];
-      if (role === "admin") work.push(["sao-luu.html", "save", "Sao lưu dữ liệu"]);
-      return [work, [["doi-mat-khau.html", "key", "Đổi mật khẩu"]]];
+      if (role === "admin") {
+        return [ADMIN_PAGES, work.filter(function (w) { return w[0] !== "nhat-ky.html"; }), [["doi-mat-khau.html", "key", "Đổi mật khẩu"]]];
+      }
+      return [work.filter(function (w) { return canView(w[0]); }), [["doi-mat-khau.html", "key", "Đổi mật khẩu"]]];
     }
     return [
       [["ho-so.html", "user", "Hồ sơ cá nhân"], ["dang-ky-the.html", "card", "Thẻ thư viện của tôi"], ["doi-mat-khau.html", "key", "Đổi mật khẩu"]],
@@ -66,7 +96,10 @@
 
   /* Menu "Dịch vụ" trên thanh chính */
   function serviceMenu(role) {
-    if (role === "thuthu" || role === "admin") {
+    if (role === "admin") {
+      return { label: "Quản trị", items: ADMIN_PAGES.map(function (g) { return [g[0], g[2]]; }).concat([["thu-thu.html", "Nghiệp vụ thủ thư"]]) };
+    }
+    if (role === "thuthu") {
       return { label: "Nghiệp vụ", items: groups(role)[0].map(function (g) { return [g[0], g[2]]; }) };
     }
     return {
@@ -74,10 +107,10 @@
       items: [
         ["dang-ky-the.html", "Thẻ thư viện"],
         ["shop.html", "Tra cứu và mượn sách"],
-        ["sach-dang-muon.html", "Sách của tôi, gia hạn"],
+        ["sach-dang-muon.html", "Sách của tôi, gia hạn, đặt trước"],
         ["vi-pham.html", "Vi phạm và tiền phạt"],
         ["doc-tai-lieu.html", "Đọc tài liệu số"]
-      ]
+      ].filter(function (it) { return canView(it[0]); })
     };
   }
 
@@ -88,7 +121,7 @@
 
   function fixServiceMenu(user) {
     var buttons = document.querySelectorAll("#main-nav .navbar-nav > .nav-item.dropdown > .dropdown-toggle");
-    var btn = Array.prototype.filter.call(buttons, function (b) { return b.textContent.trim() === "Dịch vụ"; })[0];
+    var btn = Array.prototype.filter.call(buttons, function (b) { return /^(Dịch vụ|Nghiệp vụ|Quản trị)$/.test(b.textContent.trim()); })[0];
     if (!btn) return;
     var menu = btn.parentNode.querySelector(".dropdown-menu");
     var conf = serviceMenu(user ? user.role : "bandoc");
@@ -135,10 +168,82 @@
     } catch (error) { /* chưa có bảng thông báo thì bỏ qua */ }
   }
 
-  window.Auth.ready.then(function () {
+  /* Thanh bên của các trang làm việc: ẩn mục thiếu quyền; quản trị viên có thêm nhóm "Quản trị" */
+  function fixSidebar(user) {
+    document.querySelectorAll(".tth-func[href]").forEach(function (t) { if (!canView(t.getAttribute("href"))) t.hidden = true; });
+    var side = document.querySelector(".qlt-side");
+    if (!side) return;
+    Array.prototype.forEach.call(side.querySelectorAll("a[href]"), function (a) {
+      if (!canView(a.getAttribute("href"))) a.closest("li").hidden = true;
+    });
+    if (user.role === "admin" && !side.querySelector('a[href="admin.html"]')) {
+      var box = document.createElement("div");
+      box.innerHTML = '<p class="qlt-side-title qlt-side-title--gap">Quản trị</p><ul>' + ADMIN_PAGES.map(function (p) {
+        return '<li><a href="' + p[0] + '">' + esc(p[2]) + "</a></li>";
+      }).join("") + "</ul>";
+      while (box.firstChild) side.appendChild(box.firstChild);
+    }
+  }
+
+  /* Trang thuộc mô-đun mà tài khoản không có quyền xem: thay nội dung bằng thông báo */
+  function blockPage() {
+    var main = document.getElementById("main");
+    if (!main) return;
+    var box = main.querySelector(".qlt-shell") || main.querySelector(".container") || main;
+    Array.prototype.forEach.call(box.children, function (el) {
+      if (!el.classList.contains("qlt-side")) { el.hidden = true; el.setAttribute("data-perm-hidden", ""); }
+    });
+    var div = document.createElement("div");
+    div.className = "qlt-denied";
+    div.setAttribute("role", "alert");
+    div.innerHTML = '<h1 class="qlt-title">Chưa được cấp quyền</h1>' +
+      '<p class="qlt-lead">Tài khoản của bạn chưa được quản trị viên cấp quyền xem trang này. Nếu cần sử dụng, hãy liên hệ quản trị viên.</p>' +
+      '<a class="btn btn-primary" href="' + window.Auth.homeFor(window.Auth.current().role) + '">Về trang làm việc</a>';
+    box.appendChild(div);
+    // Script riêng của trang có thể bỏ ẩn nội dung sau đó: giữ nguyên trạng thái ẩn
+    new MutationObserver(function () {
+      box.querySelectorAll("[data-perm-hidden]").forEach(function (el) { if (!el.hidden) el.hidden = true; });
+    }).observe(box, { attributes: true, subtree: true, attributeFilter: ["hidden"] });
+  }
+
+  async function loadPerms(user) {
+    if (user.role === "admin" || !window.Supabase || !window.Supabase.rpc) return;
+    try { perms = await window.Supabase.rpc("my_permissions", {}); } catch (error) { perms = null; }
+    window.Auth.perms = perms;
+  }
+
+  window.Auth.can = function (module, action) {
     var user = window.Auth.current();
+    if (!user) return false;
+    if (user.role === "admin") return true;
+    if (!perms || !perms[module]) return true;
+    return !!perms[module][action || "view"];
+  };
+
+  /* Script riêng của trang nạp sau file này nên sẽ chờ tới khi quyền đã tải và trang đã được chặn (nếu cần) */
+  var blocked = false;
+  window.Auth.ready = window.Auth.ready.then(async function (value) {
+    var user = window.Auth.current();
+    if (user && user.mustChangePassword && here !== "doi-mat-khau.html") {
+      window.location.replace("doi-mat-khau.html?bat-buoc=1");
+      return value;
+    }
+    if (user) await loadPerms(user);
+    if (user && !canView(here)) {
+      blocked = true;
+      // Trang bị chặn: không gọi các hàm nghiệp vụ của trang (máy chủ cũng sẽ từ chối)
+      if (window.Supabase) window.Supabase.rpc = function () { return new Promise(function () {}); };
+    }
+    return value;
+  });
+
+  window.Auth.ready.then(async function () {
+    var user = window.Auth.current();
+    if (user && user.mustChangePassword && here !== "doi-mat-khau.html") return;
     fixServiceMenu(user);
     if (!user) return;
+    fixSidebar(user);
+    if (blocked) blockPage();
 
     var authLinks = document.querySelector(".header-auth");
     if (authLinks) authLinks.remove();

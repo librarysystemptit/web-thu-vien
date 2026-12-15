@@ -108,3 +108,4 @@
   .qlt-card { box-shadow: none; break-inside: avoid; }
   body { background: #fff; }
 }
+.qlt-side-title--gap { margin-top: 1.1rem; padding-top: .9rem; border-top: 1px solid var(--line); }

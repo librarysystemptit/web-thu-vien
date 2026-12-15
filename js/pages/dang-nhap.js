@@ -95,7 +95,7 @@
     showAlert("success", "Đăng nhập thành công. Đang chuyển trang…");
     submitBtn.disabled = true;
     window.setTimeout(function () {
-      window.location.href = destination(response.home);
+      window.location.href = response.mustChangePassword ? response.home : destination(response.home);
     }, 600);
   });
 })();

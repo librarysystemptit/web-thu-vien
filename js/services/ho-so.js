@@ -289,7 +289,7 @@
       else if (next !== confirm) errors.confirm = "Mật khẩu xác nhận không khớp.";
       if (hasErrors(errors)) return fail("Vui lòng kiểm tra lại thông tin.", errors);
 
-      var reauthenticated = await Auth.login(user.email, current);
+      var reauthenticated = await Auth.login(user.email, current, { silent: true });
       if (!reauthenticated.ok) {
         Auth.updateCurrent(user);
         return fail("Vui lòng kiểm tra lại thông tin.", { current: reauthenticated.msg });
@@ -297,6 +297,9 @@
       try {
         await window.Supabase.updatePassword(next);
         await logActivity("Đổi mật khẩu", (user.role === C.ROLE.READER ? "Bạn đọc" : "Người dùng") + " tự đổi mật khẩu");
+        try { await window.Supabase.rpc("password_changed", {}); } catch (e) { /* chưa chạy migration 008 */ }
+        var fresh = Auth.current();
+        if (fresh) fresh.mustChangePassword = false;
         return result(true, "Đã đổi mật khẩu.");
       } catch (error) {
         return fail(remoteError(error));
