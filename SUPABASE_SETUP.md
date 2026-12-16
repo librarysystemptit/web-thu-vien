@@ -176,3 +176,13 @@ Chạy thêm `supabase/migrations/202612150009_ip_backup_schedule_login_lock.sql
 Nếu chạy file 009 khi chưa bật pg_cron, mọi phần khác vẫn chạy; bật pg_cron rồi chạy lại file 009 để tạo lịch.
 
 Chạy thêm `supabase/migrations/202612150010_them_sach_tieng_viet.sql` (sau file 009) để thêm 20 đầu sách tiếng Việt và 42 bản sách vào danh mục. File bỏ qua sách đã có (trùng ISBN, hoặc trùng cả tên lẫn tác giả), mã đầu sách hoặc mã vạch đã bị dùng thì tự lấy mã mới, chạy lại không bị thêm trùng. Kết quả hiện trong mục Messages, ví dụ "Đã thêm 20 đầu sách, 42 bản sách."
+
+Chạy tiếp `supabase/migrations/202612160011_gop_the_loai_khac_tai_lieu_so.sql` (sau file 010). File này:
+
+- Chuyển các sách thuộc Thơ, Khoa học viễn tưởng, Trinh thám, Ẩm thực sang thể loại "Khác" (bộ lọc Tra cứu không còn 4 mục này).
+- Thêm 12 đầu sách in thuộc nhóm "Khác" (27 bản sách) và 8 tài liệu số đọc trực tuyến; file PDF nằm trong thư mục `tai-lieu/` của website.
+- An toàn khi chạy lại như file 010.
+
+Kiểm tra sau khi chạy: `select category, count(*) from public.titles group by 1 order by 1;` và `select id, title, digital_url from public.titles where digital_url is not null order by id;`
+
+Trang **Đọc tài liệu số** (`doc-tai-lieu.html`) lấy danh sách từ các đầu sách có `digital_url`; mở thẳng một tài liệu bằng `doc-tai-lieu.html?id=<mã đầu sách>`. Thêm tài liệu số mới: chép file PDF vào `tai-lieu/`, rồi thêm đầu sách ở trang Quản lý sách với đường dẫn `tai-lieu/<tên file>.pdf`.
