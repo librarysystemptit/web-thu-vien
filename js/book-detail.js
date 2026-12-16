@@ -46,7 +46,7 @@
   function paintCover(node, title) {
     node.className = "cover cover--arch is-painted";
     node.setAttribute("data-f", "serif");
-    node.setAttribute("style", "--bg:#1f4e5a;--fg:#f5eee1;--ac:#d9a441;--ts:10cqi;");
+    node.setAttribute("style", window.LibraryServices.coverStyle(title.id));
     node.replaceChildren();
 
     var art = element("span", "cover-art");
