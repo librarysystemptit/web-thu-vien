@@ -133,6 +133,7 @@
     function coverPlaceholder(book) {
       var author = Array.isArray(book.authors) ? book.authors.join(", ") : "";
       return '<div class="cover cover--arch" data-lib-cover'
+        + ' data-id="' + escapeHTML(book.id) + '"'
         + ' data-title="' + escapeHTML(book.title) + '"'
         + ' data-author="' + escapeHTML(author) + '"'
         + ' data-category="' + escapeHTML(book.category) + '"></div>';
@@ -172,7 +173,7 @@
 
         cover.classList.add("is-painted");
         cover.setAttribute("data-f", "serif");
-        cover.setAttribute("style", "--bg:#1f4e5a;--fg:#f5eee1;--ac:#d9a441;--ts:10cqi;");
+        cover.setAttribute("style", window.LibraryServices.coverStyle(cover.dataset.id));
         cover.innerHTML = '<span class="cover-art"></span><span class="cover-text">'
           + '<span class="cover-kicker">' + escapeHTML(category) + "</span>"
           + '<span class="cover-title">' + words + "</span>"

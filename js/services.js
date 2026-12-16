@@ -387,6 +387,20 @@
     }
   };
 
+  /* Màu bìa sách: 6 bộ màu (nền, chữ, điểm nhấn), chọn theo mã đầu sách để một cuốn có cùng màu ở trang chủ, Tra cứu và chi tiết sách */
+  var COVER_COLORS = [
+    ["#1f3a4d", "#f4ead5", "#e3aa3f"], ["#7b1e2c", "#f5eee1", "#e3aa3f"], ["#4e6245", "#f5eee1", "#cfe3d4"],
+    ["#1d2d4f", "#f5eee1", "#f2c14e"], ["#1f4e5a", "#f5eee1", "#f3d98b"], ["#5a3d6b", "#f5eee1", "#e8b4a6"]
+  ];
+  window.LibraryServices.coverColors = function (titleId) {
+    var n = parseInt(String(titleId || "").replace(/\D/g, ""), 10) || 0;
+    return COVER_COLORS[n % COVER_COLORS.length];
+  };
+  window.LibraryServices.coverStyle = function (titleId, size) {
+    var c = window.LibraryServices.coverColors(titleId);
+    return "--bg:" + c[0] + ";--fg:" + c[1] + ";--ac:" + c[2] + ";--ts:" + (size || "10cqi") + ";";
+  };
+
   /* Các việc của quản trị viên */
   window.AdminServices = {
     dashboard: function (from, to) { return deskAction("admin_dashboard", { p_from: from, p_to: to }, ""); },
