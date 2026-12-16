@@ -34,6 +34,27 @@
     return { titles: titles, copies: copies };
   }
 
+  function mergeSeedCatalog(remote) {
+    var seedTitles = window.SEED && Array.isArray(window.SEED.titles) ? window.SEED.titles : [];
+    var seedCopies = window.SEED && Array.isArray(window.SEED.copies) ? window.SEED.copies : [];
+    var titleIds = {};
+    var copiesByBarcode = {};
+    var titles = (remote.titles || []).slice();
+    var copies = (remote.copies || []).slice();
+
+    titles.forEach(function (title) { titleIds[title.id] = true; });
+    seedTitles.forEach(function (title) {
+      if (!titleIds[title.id]) titles.push(title);
+    });
+
+    copies.forEach(function (copy) { copiesByBarcode[copy.barcode] = true; });
+    seedCopies.forEach(function (copy) {
+      if (!copiesByBarcode[copy.barcode]) copies.push(copy);
+    });
+
+    return { titles: titles, copies: copies };
+  }
+
   /* Tải danh mục từ Supabase; force = true để tải lại sau khi mượn hoặc sửa sách */
   function loadCatalog(force) {
     if (catalog && !force) return Promise.resolve(catalog);
@@ -41,7 +62,7 @@
     catalogPromise = (async function () {
       try {
         if (!window.Supabase || !window.Supabase.isConfigured()) throw new Error("Chưa cấu hình Supabase");
-        catalog = fromRemote(await window.Supabase.rpcPublic("catalog_list"));
+        catalog = mergeSeedCatalog(fromRemote(await window.Supabase.rpcPublic("catalog_list")));
         catalogSource = "supabase";
       } catch (error) {
         console.warn("Không tải được danh mục sách từ Supabase, dùng dữ liệu mẫu:", error);

@@ -21,6 +21,25 @@
         Object.keys(saved).forEach(function (key) {
           if (key !== "users" && key !== "activationCodes") db[key] = saved[key];
         });
+        if (Array.isArray(saved.titles)) {
+          var seedTitles = clone(window.SEED.titles || []);
+          var savedTitleById = {};
+          saved.titles.forEach(function (title) { savedTitleById[title.id] = title; });
+          db.titles = seedTitles.map(function (title) { return savedTitleById[title.id] || title; })
+            .concat(saved.titles.filter(function (title) {
+              return !seedTitles.some(function (seedTitle) { return seedTitle.id === title.id; });
+            }));
+        }
+        if (Array.isArray(saved.copies)) {
+          var seedCopies = clone(window.SEED.copies || []);
+          var savedCopyByBarcode = {};
+          saved.copies.forEach(function (copy) { savedCopyByBarcode[copy.barcode] = copy; });
+          db.copies = seedCopies.map(function (copy) { return savedCopyByBarcode[copy.barcode] || copy; })
+            .concat(saved.copies.filter(function (copy) {
+              return !seedCopies.some(function (seedCopy) { return seedCopy.barcode === copy.barcode; });
+            }));
+        }
+        Store.save(db);
         if (Object.prototype.hasOwnProperty.call(saved, "users") ||
             Object.prototype.hasOwnProperty.call(saved, "activationCodes")) {
           Store.save(db);

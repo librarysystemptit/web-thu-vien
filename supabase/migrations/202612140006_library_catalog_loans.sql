@@ -710,17 +710,104 @@ begin
       ('T005', 'Giải tích 1', '{"Hoàng Thị Em"}', 'NXB Đại học Quốc gia', 2019, '9780000000059', 'Khoa học tự nhiên', 70000, 'Giới hạn, đạo hàm, tích phân hàm một biến.', null),
       ('T006', 'Kinh tế vi mô', '{"Vũ Văn Giang"}', 'NXB Kinh tế', 2021, '9780000000066', 'Kinh tế – Quản trị', 90000, 'Cung cầu, hành vi người tiêu dùng và doanh nghiệp.', null),
       ('T007', 'Tiếng Anh chuyên ngành CNTT', '{"Đỗ Thị Hạnh"}', 'NXB Giáo dục', 2022, '9780000000073', 'Ngoại ngữ', 65000, 'Từ vựng và đọc hiểu tiếng Anh chuyên ngành.', null),
-      ('T008', 'Hướng dẫn nghiên cứu khoa học (bản số)', '{"Bộ môn Phương pháp"}', 'Thư viện số', 2024, '', 'Khoa học xã hội', 0, 'Tài liệu số xem trực tuyến, không cần mượn.', 'tai-lieu/nghien-cuu-khoa-hoc.pdf');
+      ('T008', 'Hướng dẫn nghiên cứu khoa học (bản số)', '{"Bộ môn Phương pháp"}', 'Thư viện số', 2024, '', 'Khoa học xã hội', 0, 'Tài liệu số xem trực tuyến, không cần mượn.', 'tai-lieu/nghien-cuu-khoa-hoc.pdf'),
+      ('T009', 'Lập trình C căn bản', '{"Nguyễn Hoàng Long"}', 'NXB Giáo dục', 2022, '9780000000080', 'Công nghệ – Tin học', 88000, 'Sách giới thiệu cú pháp C, kiểu dữ liệu, cấu trúc điều khiển và cách xây dựng chương trình nhỏ.', null),
+      ('T010', 'Lập trình hướng đối tượng với Java', '{"Trần Quốc Việt"}', 'NXB Đại học Quốc gia', 2023, '9780000000097', 'Công nghệ – Tin học', 120000, 'Tài liệu trình bày lớp, đối tượng, kế thừa và cách vận dụng chúng khi viết chương trình Java.', null),
+      ('T011', 'Mạng máy tính', '{"Lê Thanh Sơn"}', 'NXB Thông tin và Truyền thông', 2021, '9780000000114', 'Công nghệ – Tin học', 105000, 'Sách khái quát mô hình mạng, giao thức truyền thông và các thành phần kết nối máy tính.', null),
+      ('T012', 'Hệ điều hành', '{"Phạm Minh Đức"}', 'NXB Giáo dục', 2020, '9780000000131', 'Công nghệ – Tin học', 98000, 'Giáo trình giải thích tiến trình, quản lý bộ nhớ, hệ thống tệp và vai trò của hệ điều hành.', null),
+      ('T013', 'Kiến trúc máy tính', '{"Đỗ Văn Khánh"}', 'NXB Khoa học và Kỹ thuật', 2019, '9780000000148', 'Công nghệ – Tin học', 92000, 'Sách mô tả tổ chức bộ xử lý, bộ nhớ và các thành phần phối hợp trong một hệ thống máy tính.', null),
+      ('T014', 'Trí tuệ nhân tạo', '{"Vũ Thị Thanh Hà"}', 'NXB Đại học Quốc gia', 2023, '9780000000165', 'Công nghệ – Tin học', 135000, 'Tài liệu giới thiệu các hướng tiếp cận trí tuệ nhân tạo và những bài toán ứng dụng tiêu biểu.', null),
+      ('T015', 'An toàn thông tin', '{"Ngô Bảo Châu Anh"}', 'NXB Thông tin và Truyền thông', 2022, '9780000000182', 'Công nghệ – Tin học', 115000, 'Sách trình bày nguy cơ an ninh số cùng các nguyên tắc bảo vệ dữ liệu và hệ thống thông tin.', null),
+      ('T016', 'Phân tích và thiết kế hệ thống thông tin', '{"Hoàng Gia Bảo"}', 'NXB Giáo dục', 2021, '9780000000199', 'Công nghệ – Tin học', 110000, 'Giáo trình hướng dẫn khảo sát yêu cầu, mô hình hóa quy trình và thiết kế hệ thống thông tin.', null),
+      ('T017', 'Học máy cơ bản', '{"Bùi Anh Tuấn"}', 'NXB Khoa học và Kỹ thuật', 2024, '9780000000216', 'Công nghệ – Tin học', 140000, 'Sách giới thiệu dữ liệu, các mô hình học máy phổ biến và cách đánh giá kết quả dự đoán.', null),
+      ('T018', 'Lập trình Python cơ bản', '{"Dương Thu Hiền"}', 'NXB Đại học Quốc gia', 2023, '9780000000233', 'Công nghệ – Tin học', 95000, 'Tài liệu hướng dẫn cú pháp Python, kiểu dữ liệu, hàm và cách giải quyết bài toán nhập môn.', null),
+      ('T019', 'Việt Nam sử lược', '{"Trần Trọng Kim"}', 'NXB Văn hóa Thông tin', 2018, '9780000000250', 'Lịch sử', 135000, 'Cuốn sách điểm lại các giai đoạn lịch sử Việt Nam từ thời dựng nước đến những biến chuyển cận đại.', null),
+      ('T020', 'Đại Việt sử ký toàn thư', '{"Ngô Sĩ Liên"}', 'NXB Khoa học xã hội', 2015, '9780000000267', 'Lịch sử', 250000, 'Bộ sử ghi chép các triều đại và sự kiện quan trọng trong lịch sử Đại Việt qua nhiều thế kỷ.', null),
+      ('T021', 'Đắc nhân tâm', '{"Dale Carnegie"}', 'NXB Tổng hợp TP.HCM', 2020, '9780000000284', 'Tâm lý – Kỹ năng sống', 86000, 'Sách chia sẻ những gợi ý giao tiếp và ứng xử nhằm xây dựng quan hệ tích cực với mọi người.', null),
+      ('T022', 'Quẳng gánh lo đi và vui sống', '{"Dale Carnegie"}', 'NXB Tổng hợp TP.HCM', 2019, '9780000000301', 'Tâm lý – Kỹ năng sống', 82000, 'Cuốn sách đề cập cách nhìn nhận nỗi lo và hình thành thói quen sống bình tĩnh, chủ động hơn.', null),
+      ('T023', 'Cha giàu cha nghèo', '{"Robert T. Kiyosaki"}', 'NXB Trẻ', 2021, '9780000000318', 'Kinh tế – Quản trị', 98000, 'Sách bàn về tư duy tài chính cá nhân, tài sản, thu nhập và việc học hỏi qua trải nghiệm.', null),
+      ('T024', 'Lược sử thời gian', '{"Stephen Hawking"}', 'NXB Trẻ', 2018, '9780000000335', 'Khoa học tự nhiên', 115000, 'Cuốn sách phổ biến những câu hỏi về vũ trụ, không gian, thời gian và nguồn gốc của chúng.', null),
+      ('T025', 'Sapiens: Lược sử loài người', '{"Yuval Noah Harari"}', 'NXB Tổng hợp TP.HCM', 2020, '9780000000352', 'Khoa học xã hội', 189000, 'Sách khảo sát hành trình phát triển của loài người và những biến đổi trong xã hội qua các thời kỳ.', null),
+      ('T026', 'Miếng ngon Hà Nội', '{"Vũ Bằng"}', 'NXB Văn học', 2017, '9780000000369', 'Ẩm thực', 68000, 'Tác phẩm gợi tả món ăn Hà Nội cùng ký ức và nét sinh hoạt văn hóa gắn với ẩm thực đất kinh kỳ.', null),
+      ('T027', 'Giáo trình Triết học Mác – Lênin', '{"Bộ Giáo dục và Đào tạo"}', 'NXB Chính trị quốc gia Sự thật', 2021, '9780000000386', 'Giáo trình – Tài liệu học tập', 60000, 'Giáo trình trình bày các nội dung nền tảng của triết học Mác – Lênin phục vụ học tập và thảo luận.', null),
+      ('T028', 'Giáo trình Tư tưởng Hồ Chí Minh', '{"Bộ Giáo dục và Đào tạo"}', 'NXB Chính trị quốc gia Sự thật', 2021, '9780000000403', 'Giáo trình – Tài liệu học tập', 55000, 'Giáo trình khái quát cơ sở hình thành và những nội dung chính của tư tưởng Hồ Chí Minh.', null);
     insert into public.copies (barcode, title_id, status, shelf) values
       ('BC0001', 'T001', 'Có sẵn', 'A1-01'), ('BC0002', 'T001', 'Có sẵn', 'A1-01'),
       ('BC0003', 'T002', 'Có sẵn', 'A1-02'), ('BC0004', 'T002', 'Có sẵn', 'A1-02'),
       ('BC0005', 'T003', 'Có sẵn', 'A1-03'), ('BC0006', 'T004', 'Có sẵn', 'A1-04'),
       ('BC0007', 'T005', 'Có sẵn', 'B2-01'), ('BC0008', 'T005', 'Có sẵn', 'B2-01'), ('BC0009', 'T005', 'Có sẵn', 'B2-01'),
       ('BC0010', 'T006', 'Có sẵn', 'C3-01'), ('BC0011', 'T006', 'Chỉ đọc tại chỗ', 'C3-01'),
-      ('BC0012', 'T007', 'Có sẵn', 'D4-01'), ('BC0013', 'T007', 'Hỏng', 'D4-01');
-    perform setval('public.title_no_seq', 8);
-    perform setval('public.copy_no_seq', 13);
+      ('BC0012', 'T007', 'Có sẵn', 'D4-01'), ('BC0013', 'T007', 'Hỏng', 'D4-01'),
+      ('BC0014', 'T009', 'Có sẵn', 'A1-05'), ('BC0015', 'T009', 'Có sẵn', 'A1-05'),
+      ('BC0016', 'T010', 'Có sẵn', 'A1-06'), ('BC0017', 'T010', 'Có sẵn', 'A1-06'), ('BC0018', 'T010', 'Có sẵn', 'A1-06'),
+      ('BC0019', 'T011', 'Có sẵn', 'A1-07'), ('BC0020', 'T011', 'Có sẵn', 'A1-07'),
+      ('BC0021', 'T012', 'Bảo trì', 'A1-08'), ('BC0022', 'T012', 'Hỏng', 'A1-08'),
+      ('BC0023', 'T013', 'Có sẵn', 'A1-09'), ('BC0024', 'T013', 'Có sẵn', 'A1-09'),
+      ('BC0025', 'T014', 'Chỉ đọc tại chỗ', 'A1-10'),
+      ('BC0026', 'T015', 'Có sẵn', 'A1-11'), ('BC0027', 'T015', 'Có sẵn', 'A1-11'),
+      ('BC0028', 'T016', 'Có sẵn', 'A1-12'), ('BC0029', 'T016', 'Có sẵn', 'A1-12'),
+      ('BC0030', 'T017', 'Có sẵn', 'A1-13'), ('BC0031', 'T017', 'Có sẵn', 'A1-13'),
+      ('BC0032', 'T018', 'Có sẵn', 'A1-14'), ('BC0033', 'T018', 'Có sẵn', 'A1-14'), ('BC0034', 'T018', 'Có sẵn', 'A1-14'),
+      ('BC0035', 'T019', 'Có sẵn', 'F6-01'), ('BC0036', 'T019', 'Có sẵn', 'F6-01'),
+      ('BC0037', 'T020', 'Chỉ đọc tại chỗ', 'F6-02'),
+      ('BC0038', 'T021', 'Có sẵn', 'G7-01'), ('BC0039', 'T021', 'Có sẵn', 'G7-01'), ('BC0040', 'T021', 'Có sẵn', 'G7-01'),
+      ('BC0041', 'T022', 'Có sẵn', 'G7-02'), ('BC0042', 'T022', 'Có sẵn', 'G7-02'),
+      ('BC0043', 'T023', 'Có sẵn', 'C3-02'), ('BC0044', 'T023', 'Có sẵn', 'C3-02'),
+      ('BC0045', 'T024', 'Có sẵn', 'B2-02'), ('BC0046', 'T024', 'Có sẵn', 'B2-02'),
+      ('BC0047', 'T025', 'Có sẵn', 'B2-03'), ('BC0048', 'T025', 'Có sẵn', 'B2-03'),
+      ('BC0049', 'T026', 'Có sẵn', 'H8-01'), ('BC0050', 'T026', 'Có sẵn', 'H8-01'),
+      ('BC0051', 'T027', 'Có sẵn', 'D4-02'), ('BC0052', 'T027', 'Có sẵn', 'D4-02'), ('BC0053', 'T027', 'Có sẵn', 'D4-02'),
+      ('BC0054', 'T028', 'Có sẵn', 'D4-03'), ('BC0055', 'T028', 'Có sẵn', 'D4-03');
+    perform setval('public.title_no_seq', 28);
+    perform setval('public.copy_no_seq', 55);
   end if;
+  -- Bổ sung các đầu sách mới thêm trong RAR; không ghi đè bản ghi đã tồn tại.
+  insert into public.titles (id, title, authors, publisher, year, isbn, category, price, summary, digital_url) values
+    ('T009', 'Lập trình C căn bản', '{"Nguyễn Hoàng Long"}', 'NXB Giáo dục', 2022, '9780000000080', 'Công nghệ – Tin học', 88000, 'Sách giới thiệu cú pháp C, kiểu dữ liệu, cấu trúc điều khiển và cách xây dựng chương trình nhỏ.', null),
+    ('T010', 'Lập trình hướng đối tượng với Java', '{"Trần Quốc Việt"}', 'NXB Đại học Quốc gia', 2023, '9780000000097', 'Công nghệ – Tin học', 120000, 'Tài liệu trình bày lớp, đối tượng, kế thừa và cách vận dụng chúng khi viết chương trình Java.', null),
+    ('T011', 'Mạng máy tính', '{"Lê Thanh Sơn"}', 'NXB Thông tin và Truyền thông', 2021, '9780000000114', 'Công nghệ – Tin học', 105000, 'Sách khái quát mô hình mạng, giao thức truyền thông và các thành phần kết nối máy tính.', null),
+    ('T012', 'Hệ điều hành', '{"Phạm Minh Đức"}', 'NXB Giáo dục', 2020, '9780000000131', 'Công nghệ – Tin học', 98000, 'Giáo trình giải thích tiến trình, quản lý bộ nhớ, hệ thống tệp và vai trò của hệ điều hành.', null),
+    ('T013', 'Kiến trúc máy tính', '{"Đỗ Văn Khánh"}', 'NXB Khoa học và Kỹ thuật', 2019, '9780000000148', 'Công nghệ – Tin học', 92000, 'Sách mô tả tổ chức bộ xử lý, bộ nhớ và các thành phần phối hợp trong một hệ thống máy tính.', null),
+    ('T014', 'Trí tuệ nhân tạo', '{"Vũ Thị Thanh Hà"}', 'NXB Đại học Quốc gia', 2023, '9780000000165', 'Công nghệ – Tin học', 135000, 'Tài liệu giới thiệu các hướng tiếp cận trí tuệ nhân tạo và những bài toán ứng dụng tiêu biểu.', null),
+    ('T015', 'An toàn thông tin', '{"Ngô Bảo Châu Anh"}', 'NXB Thông tin và Truyền thông', 2022, '9780000000182', 'Công nghệ – Tin học', 115000, 'Sách trình bày nguy cơ an ninh số cùng các nguyên tắc bảo vệ dữ liệu và hệ thống thông tin.', null),
+    ('T016', 'Phân tích và thiết kế hệ thống thông tin', '{"Hoàng Gia Bảo"}', 'NXB Giáo dục', 2021, '9780000000199', 'Công nghệ – Tin học', 110000, 'Giáo trình hướng dẫn khảo sát yêu cầu, mô hình hóa quy trình và thiết kế hệ thống thông tin.', null),
+    ('T017', 'Học máy cơ bản', '{"Bùi Anh Tuấn"}', 'NXB Khoa học và Kỹ thuật', 2024, '9780000000216', 'Công nghệ – Tin học', 140000, 'Sách giới thiệu dữ liệu, các mô hình học máy phổ biến và cách đánh giá kết quả dự đoán.', null),
+    ('T018', 'Lập trình Python cơ bản', '{"Dương Thu Hiền"}', 'NXB Đại học Quốc gia', 2023, '9780000000233', 'Công nghệ – Tin học', 95000, 'Tài liệu hướng dẫn cú pháp Python, kiểu dữ liệu, hàm và cách giải quyết bài toán nhập môn.', null),
+    ('T019', 'Việt Nam sử lược', '{"Trần Trọng Kim"}', 'NXB Văn hóa Thông tin', 2018, '9780000000250', 'Lịch sử', 135000, 'Cuốn sách điểm lại các giai đoạn lịch sử Việt Nam từ thời dựng nước đến những biến chuyển cận đại.', null),
+    ('T020', 'Đại Việt sử ký toàn thư', '{"Ngô Sĩ Liên"}', 'NXB Khoa học xã hội', 2015, '9780000000267', 'Lịch sử', 250000, 'Bộ sử ghi chép các triều đại và sự kiện quan trọng trong lịch sử Đại Việt qua nhiều thế kỷ.', null),
+    ('T021', 'Đắc nhân tâm', '{"Dale Carnegie"}', 'NXB Tổng hợp TP.HCM', 2020, '9780000000284', 'Tâm lý – Kỹ năng sống', 86000, 'Sách chia sẻ những gợi ý giao tiếp và ứng xử nhằm xây dựng quan hệ tích cực với mọi người.', null),
+    ('T022', 'Quẳng gánh lo đi và vui sống', '{"Dale Carnegie"}', 'NXB Tổng hợp TP.HCM', 2019, '9780000000301', 'Tâm lý – Kỹ năng sống', 82000, 'Cuốn sách đề cập cách nhìn nhận nỗi lo và hình thành thói quen sống bình tĩnh, chủ động hơn.', null),
+    ('T023', 'Cha giàu cha nghèo', '{"Robert T. Kiyosaki"}', 'NXB Trẻ', 2021, '9780000000318', 'Kinh tế – Quản trị', 98000, 'Sách bàn về tư duy tài chính cá nhân, tài sản, thu nhập và việc học hỏi qua trải nghiệm.', null),
+    ('T024', 'Lược sử thời gian', '{"Stephen Hawking"}', 'NXB Trẻ', 2018, '9780000000335', 'Khoa học tự nhiên', 115000, 'Cuốn sách phổ biến những câu hỏi về vũ trụ, không gian, thời gian và nguồn gốc của chúng.', null),
+    ('T025', 'Sapiens: Lược sử loài người', '{"Yuval Noah Harari"}', 'NXB Tổng hợp TP.HCM', 2020, '9780000000352', 'Khoa học xã hội', 189000, 'Sách khảo sát hành trình phát triển của loài người và những biến đổi trong xã hội qua các thời kỳ.', null),
+    ('T026', 'Miếng ngon Hà Nội', '{"Vũ Bằng"}', 'NXB Văn học', 2017, '9780000000369', 'Ẩm thực', 68000, 'Tác phẩm gợi tả món ăn Hà Nội cùng ký ức và nét sinh hoạt văn hóa gắn với ẩm thực đất kinh kỳ.', null),
+    ('T027', 'Giáo trình Triết học Mác – Lênin', '{"Bộ Giáo dục và Đào tạo"}', 'NXB Chính trị quốc gia Sự thật', 2021, '9780000000386', 'Giáo trình – Tài liệu học tập', 60000, 'Giáo trình trình bày các nội dung nền tảng của triết học Mác – Lênin phục vụ học tập và thảo luận.', null),
+    ('T028', 'Giáo trình Tư tưởng Hồ Chí Minh', '{"Bộ Giáo dục và Đào tạo"}', 'NXB Chính trị quốc gia Sự thật', 2021, '9780000000403', 'Giáo trình – Tài liệu học tập', 55000, 'Giáo trình khái quát cơ sở hình thành và những nội dung chính của tư tưởng Hồ Chí Minh.', null)
+  on conflict (id) do nothing;
+  insert into public.copies (barcode, title_id, status, shelf) values
+    ('BC0014', 'T009', 'Có sẵn', 'A1-05'), ('BC0015', 'T009', 'Có sẵn', 'A1-05'),
+    ('BC0016', 'T010', 'Có sẵn', 'A1-06'), ('BC0017', 'T010', 'Có sẵn', 'A1-06'), ('BC0018', 'T010', 'Có sẵn', 'A1-06'),
+    ('BC0019', 'T011', 'Có sẵn', 'A1-07'), ('BC0020', 'T011', 'Có sẵn', 'A1-07'),
+    ('BC0021', 'T012', 'Bảo trì', 'A1-08'), ('BC0022', 'T012', 'Hỏng', 'A1-08'),
+    ('BC0023', 'T013', 'Có sẵn', 'A1-09'), ('BC0024', 'T013', 'Có sẵn', 'A1-09'),
+    ('BC0025', 'T014', 'Chỉ đọc tại chỗ', 'A1-10'),
+    ('BC0026', 'T015', 'Có sẵn', 'A1-11'), ('BC0027', 'T015', 'Có sẵn', 'A1-11'),
+    ('BC0028', 'T016', 'Có sẵn', 'A1-12'), ('BC0029', 'T016', 'Có sẵn', 'A1-12'),
+    ('BC0030', 'T017', 'Có sẵn', 'A1-13'), ('BC0031', 'T017', 'Có sẵn', 'A1-13'),
+    ('BC0032', 'T018', 'Có sẵn', 'A1-14'), ('BC0033', 'T018', 'Có sẵn', 'A1-14'), ('BC0034', 'T018', 'Có sẵn', 'A1-14'),
+    ('BC0035', 'T019', 'Có sẵn', 'F6-01'), ('BC0036', 'T019', 'Có sẵn', 'F6-01'),
+    ('BC0037', 'T020', 'Chỉ đọc tại chỗ', 'F6-02'),
+    ('BC0038', 'T021', 'Có sẵn', 'G7-01'), ('BC0039', 'T021', 'Có sẵn', 'G7-01'), ('BC0040', 'T021', 'Có sẵn', 'G7-01'),
+    ('BC0041', 'T022', 'Có sẵn', 'G7-02'), ('BC0042', 'T022', 'Có sẵn', 'G7-02'),
+    ('BC0043', 'T023', 'Có sẵn', 'C3-02'), ('BC0044', 'T023', 'Có sẵn', 'C3-02'),
+    ('BC0045', 'T024', 'Có sẵn', 'B2-02'), ('BC0046', 'T024', 'Có sẵn', 'B2-02'),
+    ('BC0047', 'T025', 'Có sẵn', 'B2-03'), ('BC0048', 'T025', 'Có sẵn', 'B2-03'),
+    ('BC0049', 'T026', 'Có sẵn', 'H8-01'), ('BC0050', 'T026', 'Có sẵn', 'H8-01'),
+    ('BC0051', 'T027', 'Có sẵn', 'D4-02'), ('BC0052', 'T027', 'Có sẵn', 'D4-02'), ('BC0053', 'T027', 'Có sẵn', 'D4-02'),
+    ('BC0054', 'T028', 'Có sẵn', 'D4-03'), ('BC0055', 'T028', 'Có sẵn', 'D4-03')
+  on conflict (barcode) do nothing;
+  perform setval('public.title_no_seq', greatest((select max(substr(id, 2)::integer) from public.titles), 28), true);
+  perform setval('public.copy_no_seq', greatest((select max(substr(barcode, 3)::integer) from public.copies), 55), true);
   if not exists (select 1 from public.announcements) then
     insert into public.announcements (title, category, content, created_at) values
       ('Bảo trì hệ thống tra cứu trực tuyến định kỳ', 'bao-tri', 'Hệ thống tạm ngưng truy cập từ 22:00 đến 23:30 Chủ nhật để nâng cấp cơ sở dữ liệu và sao lưu.', now() - interval '16 days'),
