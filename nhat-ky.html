@@ -10,6 +10,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wdth,wght@75..100,400..700&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/vendor/bootstrap.min.css">
   <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/pages/quan-ly-the.css">
   <link rel="stylesheet" href="css/pages/trang-chung.css">
 </head>
 <body>
@@ -94,67 +95,90 @@
 
   <main id="main" class="nk-page">
     <div class="container">
-      <section class="nk-hero" aria-labelledby="nk-title">
-        <span class="nk-eyebrow">Quản trị hệ thống</span>
-        <h1 id="nk-title" class="nk-title">Nhật ký thao tác</h1>
-        <p class="nk-lead">
-          Xem lịch sử thao tác trên hệ thống: duyệt, kích hoạt, khóa, cấp lại thẻ, cập nhật hồ sơ, đổi mật khẩu… Nhật ký chỉ để xem, không sửa hoặc xóa được.
-        </p>
-      </section>
+      <div class="qlt-shell">
+        <nav class="qlt-side" data-shared aria-label="Menu thủ thư">
+          <p class="qlt-side-title">Thủ thư</p>
+          <ul>
+            <li><a href="thu-thu.html">Tổng quan</a></li>
+            <li><a href="quan-ly-the.html">Quản lý thẻ</a></li>
+            <li><a href="duyet-muon.html">Duyệt mượn, gia hạn</a></li>
+            <li><a href="muon-tai-quay.html">Mượn tại quầy</a></li>
+            <li><a href="tra-sach.html">Nhận sách trả</a></li>
+            <li><a href="quan-ly-vi-pham.html">Vi phạm và tiền phạt</a></li>
+            <li><a href="quan-ly-sach.html">Quản lý sách</a></li>
+            <li><a href="dang-thong-bao.html">Đăng thông báo</a></li>
+            <li><a href="bao-cao-thang.html">Báo cáo tháng</a></li>
+            <li><a href="nhat-ky.html" aria-current="page">Nhật ký thao tác</a></li>
+          </ul>
+        </nav>
+        <div class="qlt-main">
+        <section class="nk-hero" aria-labelledby="nk-title">
+          <span class="nk-eyebrow">Quản trị hệ thống</span>
+          <h1 id="nk-title" class="nk-title">Nhật ký thao tác</h1>
+          <p class="nk-lead">
+            Xem lịch sử thao tác trên hệ thống: duyệt, kích hoạt, khóa, cấp lại thẻ, cập nhật hồ sơ, đổi mật khẩu… Nhật ký chỉ để xem, không sửa hoặc xóa được.
+          </p>
+        </section>
 
-      <section class="nk-filters" aria-label="Bộ lọc nhật ký">
-        <div>
-          <label class="nk-label" for="nk-date">Ngày</label>
-          <input class="nk-input" id="nk-date" type="date">
-        </div>
-        <div>
-          <label class="nk-label" for="nk-user">Người dùng</label>
-          <input class="nk-input" id="nk-user" type="text" placeholder="Tìm theo tên hoặc email">
-        </div>
-        <div>
-          <label class="nk-label" for="nk-role">Vai trò</label>
-          <select class="nk-select" id="nk-role">
-            <option value="">Tất cả vai trò</option>
-            <option value="Bạn đọc">Bạn đọc</option>
-            <option value="Thủ thư">Thủ thư</option>
-            <option value="Quản trị viên">Quản trị viên</option>
-          </select>
-        </div>
-        <div>
-          <label class="nk-label" for="nk-action">Loại thao tác</label>
-          <select class="nk-select" id="nk-action">
-            <option value="">Tất cả thao tác</option>
-            <option value="Đăng nhập">Đăng nhập</option>
-            <option value="Mượn sách">Mượn sách</option>
-            <option value="Trả sách">Trả sách</option>
-            <option value="Duyệt thẻ">Duyệt thẻ</option>
-            <option value="Khóa tài khoản">Khóa tài khoản</option>
-            <option value="Thay đổi tham số">Thay đổi tham số</option>
-          </select>
-        </div>
-        <div>
-          <button id="nk-reset" class="nk-reset-btn" type="button">Đặt lại bộ lọc</button>
-        </div>
-      </section>
+        <section class="nk-filters" aria-label="Bộ lọc nhật ký">
+          <div>
+            <label class="nk-label" for="nk-from">Từ ngày</label>
+            <input class="nk-input" id="nk-from" type="date">
+          </div>
+          <div>
+            <label class="nk-label" for="nk-to">Đến ngày</label>
+            <input class="nk-input" id="nk-to" type="date">
+          </div>
+          <div>
+            <label class="nk-label" for="nk-user">Người dùng</label>
+            <input class="nk-input" id="nk-user" type="text" placeholder="Tìm theo tên hoặc email">
+          </div>
+          <div>
+            <label class="nk-label" for="nk-role">Vai trò</label>
+            <select class="nk-select" id="nk-role">
+              <option value="">Tất cả vai trò</option>
+              <option value="Bạn đọc">Bạn đọc</option>
+              <option value="Thủ thư">Thủ thư</option>
+              <option value="Quản trị viên">Quản trị viên</option>
+            </select>
+          </div>
+          <div>
+            <label class="nk-label" for="nk-action">Loại thao tác</label>
+            <select class="nk-select" id="nk-action">
+              <option value="">Tất cả thao tác</option>
+              <option value="Đăng nhập">Đăng nhập</option>
+              <option value="Mượn sách">Mượn sách</option>
+              <option value="Trả sách">Trả sách</option>
+              <option value="Duyệt thẻ">Duyệt thẻ</option>
+              <option value="Khóa tài khoản">Khóa tài khoản</option>
+              <option value="Thay đổi tham số">Thay đổi tham số</option>
+            </select>
+          </div>
+          <div>
+            <button id="nk-reset" class="nk-reset-btn" type="button">Đặt lại bộ lọc</button>
+          </div>
+        </section>
 
-      <section class="nk-table-wrap" aria-label="Bảng nhật ký thao tác">
-        <table class="nk-table">
-          <thead>
-            <tr>
-              <th scope="col">Thời gian</th>
-              <th scope="col">Người dùng</th>
-              <th scope="col">Vai trò</th>
-              <th scope="col">Loại thao tác</th>
-              <th scope="col">Chi tiết</th>
-            </tr>
-          </thead>
-          <tbody id="nk-tbody">
-<tr><td colspan="5">Đang tải nhật ký…</td></tr>
-</tbody>
-        </table>
-        <p id="nk-empty" class="nk-empty" hidden>Không có bản ghi nhật ký nào khớp bộ lọc.</p>
-      <p class="nk-count" id="nk-count" role="status"></p>
-</section>
+        <section class="nk-table-wrap" aria-label="Bảng nhật ký thao tác">
+          <table class="nk-table">
+            <thead>
+              <tr>
+                <th scope="col">Thời gian</th>
+                <th scope="col">Người dùng</th>
+                <th scope="col">Thao tác</th>
+                <th scope="col">Chi tiết</th>
+                <th scope="col">IP / Thiết bị</th>
+              </tr>
+            </thead>
+            <tbody id="nk-tbody">
+  <tr><td colspan="5">Đang tải nhật ký…</td></tr>
+  </tbody>
+          </table>
+          <p id="nk-empty" class="nk-empty" hidden>Không có bản ghi nhật ký nào khớp bộ lọc.</p>
+        <p class="nk-count" id="nk-count" role="status"></p>
+  </section>
+        </div>
+      </div>
     </div>
   </main>
 

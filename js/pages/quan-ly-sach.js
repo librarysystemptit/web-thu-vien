@@ -8,6 +8,7 @@
   var $ = function (id) { return document.getElementById(id); };
   var MANUAL = ["Có sẵn", "Hỏng", "Mất", "Chỉ đọc tại chỗ", "Bảo trì"];
   var open = {};       // đầu sách đang mở rộng
+  var editing = null;  // mã đầu sách đang sửa (null = đang thêm mới)
   var armedDelete = null;
 
   function esc(s) {
@@ -61,6 +62,7 @@
         '<input class="qls-input" id="qa-n-' + esc(t.id) + '" name="n" type="number" min="1" max="50" value="1" aria-label="Số bản">' +
         '<input class="qls-input" name="shelf" type="text" maxlength="20" placeholder="Kệ" value="' + esc(copies[0] ? copies[0].shelf : "") + '" aria-label="Vị trí kệ">' +
         '<button class="qls-btn qls-btn--sm" type="submit">Thêm</button>' +
+        '<button class="qls-btn qls-btn--ghost qls-btn--sm" type="button" data-edit="' + esc(t.id) + '">Sửa thông tin</button>' +
         '<button class="qls-btn qls-btn--danger qls-btn--sm" type="button" data-del="' + esc(t.id) + '">' +
         (armedDelete === t.id ? "Bấm lần nữa để xóa" : "Xóa đầu sách") + "</button>" +
         "</form></div></details>";
@@ -80,6 +82,30 @@
     $("qls-category").innerHTML = cats.map(function (c) { return "<option>" + esc(c) + "</option>"; }).join("");
   }
 
+  function setMode(t) {
+    editing = t ? t.id : null;
+    $("qls-head-title").textContent = t ? "Sửa đầu sách " + t.id : "Thêm đầu sách";
+    $("qls-submit").textContent = t ? "Lưu thay đổi" : "Thêm đầu sách & sinh mã vạch bản sách";
+    $("qls-cancel-edit").hidden = !t;
+    document.querySelectorAll("[data-new-only]").forEach(function (el) { el.hidden = !!t; });
+    $("qls-form-error").textContent = "";
+    if (!t) { $("qls-book-form").reset(); fillCategories(); return; }
+    $("qls-name").value = t.title;
+    $("qls-author").value = (t.authors || []).join(", ");
+    $("qls-publisher").value = t.publisher || "";
+    $("qls-year").value = t.year || "";
+    $("qls-isbn").value = t.isbn || "";
+    if (![].some.call($("qls-category").options, function (o) { return o.value === t.category; })) {
+      $("qls-category").insertAdjacentHTML("beforeend", "<option>" + esc(t.category) + "</option>");
+    }
+    $("qls-category").value = t.category;
+    $("qls-price").value = t.price || 0;
+    $("qls-digital").value = t.digitalUrl || "";
+    $("qls-summary").value = t.summary || "";
+    $("qls-name").focus();
+    $("qls-book-form").scrollIntoView({ behavior: "smooth", block: "center" });
+  }
+
   async function submitTitle(e) {
     e.preventDefault();
     var f = {
@@ -89,10 +115,21 @@
       digitalUrl: $("qls-digital").value.trim(), summary: $("qls-summary").value.trim()
     };
     var err = !f.title ? "Vui lòng nhập tên đầu sách." : !f.authors ? "Vui lòng nhập tác giả." :
-      !f.publisher ? "Vui lòng nhập nhà xuất bản." : Number(f.copies) > 0 && !f.shelf ? "Vui lòng nhập vị trí kệ cho bản sách." : "";
+      !f.publisher ? "Vui lòng nhập nhà xuất bản." : !editing && Number(f.copies) > 0 && !f.shelf ? "Vui lòng nhập vị trí kệ cho bản sách." : "";
     $("qls-form-error").textContent = err;
     if (err) return;
     $("qls-submit").disabled = true;
+    if (editing) {
+      var id = editing;
+      var upd = await LS.updateTitle(id, f);
+      $("qls-submit").disabled = false;
+      if (!upd.ok) { $("qls-form-error").textContent = upd.msg; return; }
+      setMode(null);
+      open[id] = true;
+      await reload();
+      alertBox(true, upd.msg);
+      return;
+    }
     var res = await LS.createTitle(f);
     $("qls-submit").disabled = false;
     if (!res.ok) { $("qls-form-error").textContent = res.msg; return; }
@@ -126,6 +163,12 @@
       if (res.ok) await reload();
     });
     list.addEventListener("click", async function (e) {
+      var ed = e.target.closest("[data-edit]");
+      if (ed) {
+        var t = (window.__qlsCatalog.titles || []).filter(function (x) { return x.id === ed.getAttribute("data-edit"); })[0];
+        if (t) setMode(t);
+        return;
+      }
       var btn = e.target.closest("[data-del]");
       if (!btn) return;
       var id = btn.getAttribute("data-del");
@@ -143,6 +186,7 @@
     fillCategories();
     $("qls-book-form").addEventListener("submit", submitTitle);
     $("qls-q").addEventListener("input", render);
+    $("qls-cancel-edit").addEventListener("click", function () { setMode(null); });
     bindList();
     await reload();
   }

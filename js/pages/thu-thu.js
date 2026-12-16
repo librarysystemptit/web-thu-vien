@@ -42,9 +42,10 @@
     if (!ok) { $("tth-denied").hidden = false; return; }
     $("tth-title").textContent = "Xin chào, " + user.name;
     $("tth-root").hidden = false;
-    loadLoanStats();
-    loadCardStats();
-    loadViolationStats();
+    var can = window.Auth.can || function () { return true; };
+    if (can("muon_tra")) loadLoanStats();
+    if (can("the")) loadCardStats();
+    if (can("vi_pham")) loadViolationStats();
   }
   (window.Auth && window.Auth.ready ? window.Auth.ready : Promise.resolve()).then(start, start);
 })();

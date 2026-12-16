@@ -115,6 +115,8 @@
       </section>
 
       <p id="tt-empty" class="tt-empty" hidden>Không có thông báo nào thuộc danh mục đã chọn.</p>
+
+      <article class="tt-card tt-detail" id="tt-detail" hidden aria-live="polite"></article>
     </div>
   </main>
 
@@ -191,54 +193,6 @@
   <script src="js/account-nav.js"></script>
   <script src="js/page-gate.js"></script>
   <script src="js/services.js"></script>
-  <script>
-    /* Tin tức lấy từ Supabase (announcement_list), lọc theo loại tin */
-    (function () {
-      var LABELS = { 'thong-bao': 'Thông báo', 'sach-moi': 'Sách mới', 'su-kien': 'Sự kiện', 'bao-tri': 'Bảo trì' };
-      var listEl = document.getElementById('tt-list');
-      var empty = document.getElementById('tt-empty');
-      var buttons = document.querySelectorAll('.tt-filter-btn');
-      var filter = 'all';
-
-      function apply() {
-        var visible = 0;
-        listEl.querySelectorAll('.tt-card').forEach(function (card) {
-          var match = filter === 'all' || card.getAttribute('data-category') === filter;
-          card.hidden = !match;
-          if (match) visible += 1;
-        });
-        if (empty) empty.hidden = visible > 0;
-      }
-
-      buttons.forEach(function (btn) {
-        btn.addEventListener('click', function () {
-          filter = btn.getAttribute('data-filter');
-          buttons.forEach(function (item) { item.classList.toggle('is-active', item === btn); });
-          apply();
-        });
-      });
-
-      window.LibraryServices.listAnnouncements().then(function (res) {
-        listEl.innerHTML = '';
-        listEl.removeAttribute('aria-busy');
-        if (!res.ok) { listEl.innerHTML = '<p class="text-danger"></p>'; listEl.firstChild.textContent = res.msg; return; }
-        (res.data || []).forEach(function (post) {
-          var card = document.createElement('article');
-          card.className = 'tt-card';
-          card.setAttribute('data-category', post.category || 'thong-bao');
-          card.innerHTML = '<div class="tt-meta"><span class="tt-badge"></span><time class="tt-date"></time></div>' +
-            '<h2 class="tt-card-title"></h2><p class="tt-card-desc"></p>';
-          card.querySelector('.tt-badge').textContent = LABELS[post.category] || 'Thông báo';
-          var t = card.querySelector('.tt-date');
-          t.textContent = window.Store.fmtDate(post.createdAt);
-          t.setAttribute('datetime', String(post.createdAt).slice(0, 10));
-          card.querySelector('.tt-card-title').textContent = post.title || '';
-          card.querySelector('.tt-card-desc').textContent = post.content || '';
-          listEl.appendChild(card);
-        });
-        apply();
-      });
-    })();
-  </script>
+  <script src="js/pages/tin-tuc.js"></script>
 </body>
 </html>

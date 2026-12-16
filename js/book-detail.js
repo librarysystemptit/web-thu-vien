@@ -11,7 +11,10 @@
     "Tâm lý – Kỹ năng sống": "life-skills",
     "Kinh tế – Quản trị": "economics",
     "Ngoại ngữ": "languages",
+    "Trinh thám": "crime",
+    "Khoa học viễn tưởng": "sff",
     "Thơ": "poetry",
+    "Ẩm thực": "food",
     "Khác": "other"
   };
 
@@ -43,7 +46,7 @@
   function paintCover(node, title) {
     node.className = "cover cover--arch is-painted";
     node.setAttribute("data-f", "serif");
-    node.setAttribute("style", "--bg:#1f4e5a;--fg:#f5eee1;--ac:#d9a441;--ts:10cqi;");
+    node.setAttribute("style", window.LibraryServices.coverStyle(title.id));
     node.replaceChildren();
 
     var art = element("span", "cover-art");
@@ -207,6 +210,11 @@
         title = refreshed.data;
         renderCopyState(root, title);
       });
+      var lendable = copies.some(function (copy) { return ["Đang mượn", "Đã giữ", "Bảo trì"].indexOf(copy.status) !== -1; });
+      if (!hasAvailableCopy && lendable) {
+        borrowButton.hidden = true;
+        renderReserve(actions, borrowMessage, title);
+      }
       actions.appendChild(borrowButton);
     }
 
@@ -215,6 +223,54 @@
       readLink.href = title.digitalUrl;
       actions.appendChild(readLink);
     }
+  }
+
+  /* Hết bản trên kệ: cho đặt trước (hàng đợi). Khi có bản trả về, người đặt sớm nhất được giữ sách 48 giờ. */
+  async function renderReserve(actions, message, title) {
+    var btn = element("button", "btn btn-primary btn-lg", "Đặt trước");
+    btn.type = "button";
+    var info = element("p", "book-queue", "");
+    actions.appendChild(btn);
+    actions.parentNode.insertBefore(info, actions.nextSibling);
+    async function refresh() {
+      var q = await window.LibraryServices.reservationQueue(title.id);
+      if (!q.ok || !q.data) { info.textContent = "Hiện hết bản trên kệ. Bạn có thể đặt trước để được giữ sách khi có người trả."; return; }
+      var mine = q.data.mine;
+      if (mine && mine.status === "Đang chờ") {
+        btn.disabled = true;
+        btn.textContent = "Đã đặt trước";
+        info.innerHTML = "";
+        info.append("Bạn đang ở vị trí " + mine.position + " trong hàng đợi. Xem hoặc hủy ở ");
+        var a = element("a", "", "Sách của tôi");
+        a.href = "sach-dang-muon.html#dat-truoc";
+        info.append(a, ".");
+      } else if (mine && mine.status === "Đã giữ sách") {
+        btn.disabled = true;
+        btn.textContent = "Sách đã được giữ cho bạn";
+        info.textContent = "Bản " + mine.barcode + " đang được giữ cho bạn. Hãy đến quầy nhận sách.";
+      } else {
+        info.textContent = "Hiện hết bản trên kệ" + (q.data.waiting ? ", " + q.data.waiting + " người đang chờ" : "") +
+          ". Đặt trước để được giữ sách khi có người trả.";
+      }
+    }
+    btn.addEventListener("click", async function () {
+      if (window.Auth && window.Auth.ready) await window.Auth.ready;
+      if (!window.Auth.current()) {
+        window.location.href = "dang-nhap.html?next=" + encodeURIComponent("book.html?id=" + title.id);
+        return;
+      }
+      btn.disabled = true;
+      var res = await window.LibraryServices.reserve(title.id);
+      if (message) {
+        message.textContent = res.msg;
+        message.classList.toggle("borrow-msg--warn", !res.ok);
+        message.classList.toggle("borrow-msg--ok", res.ok);
+      }
+      if (!res.ok) { btn.disabled = false; return; }
+      refresh();
+    });
+    if (window.Auth && window.Auth.ready) await window.Auth.ready;
+    refresh();
   }
 
   function renderRelated(root, title) {

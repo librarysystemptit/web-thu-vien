@@ -98,7 +98,8 @@
       hometown: profile.hometown || "",
       readerType: profile.reader_type || "",
       studentCode: profile.student_code || "",
-      cardPhotoPath: profile.card_photo_path || ""
+      cardPhotoPath: profile.card_photo_path || "",
+      mustChangePassword: !!profile.must_change_password
     };
   }
 
@@ -125,13 +126,35 @@
         normalized.indexOf("invalid_credentials") !== -1) {
       return "Email hoặc mật khẩu không đúng.";
     }
+    if (normalized.indexOf("banned") !== -1) return "Tài khoản đã bị khóa. Vui lòng liên hệ thư viện.";
     if (normalized.indexOf("chưa cấu hình supabase") !== -1) return message;
     return message || "Không thể kết nối dịch vụ tài khoản. Vui lòng thử lại.";
   }
 
+  /* Nhật ký đăng nhập, đăng xuất (lỗi ghi nhật ký không chặn việc đăng nhập) */
+  async function logAuth(action, user) {
+    try {
+      var label = { bandoc: "Bạn đọc", thuthu: "Thủ thư", admin: "Quản trị viên" }[user.role] || user.role;
+      await window.Supabase.rpc("log_my_activity", { p_action: action, p_detail: label + " " + user.email });
+    } catch (error) { /* bỏ qua */ }
+  }
+
+  /* Khóa tạm khi đăng nhập sai nhiều lần (migration 009). Chưa chạy migration thì bỏ qua. */
+  async function loginGuard(name, args, isPublic) {
+    try {
+      return await (isPublic ? window.Supabase.rpcPublic(name, args) : window.Supabase.rpc(name, args));
+    } catch (error) { return null; }
+  }
+  function lockedMsg(state) {
+    var until = state.until ? new Date(state.until) : null;
+    return "Tài khoản đang bị khóa tạm do đăng nhập sai nhiều lần" +
+      (until ? ". Vui lòng thử lại sau " + String(until.getHours()).padStart(2, "0") + ":" + String(until.getMinutes()).padStart(2, "0") : "") +
+      " hoặc liên hệ quản trị viên để mở khóa.";
+  }
+
   var Auth = {
     homeFor: function (role) {
-      if (role === C.ROLE.ADMIN) return "thu-thu.html"; // trang admin.html chưa làm
+      if (role === C.ROLE.ADMIN) return "admin.html";
       if (role === C.ROLE.LIBRARIAN) return "thu-thu.html";
       return "index.html";
     },
@@ -155,11 +178,30 @@
       return currentUser ? currentUser.card : null;
     },
     getInitializationError: function () { return initializationError; },
-    login: async function (email, password) {
+    login: async function (email, password, options) {
       email = String(email || "").trim().toLowerCase();
       if (!email || !password) return { ok: false, msg: "Vui lòng nhập đầy đủ email và mật khẩu." };
+      var lock = await loginGuard("login_check", { p_email: email }, true);
+      if (lock && lock.locked) return { ok: false, msg: lockedMsg(lock) };
       try {
-        await window.Supabase.signInWithPassword(email, password);
+        try {
+          await window.Supabase.signInWithPassword(email, password);
+        } catch (error) {
+          var msg = authError(error);
+          if (/không đúng/.test(msg)) {
+            var state = await loginGuard("login_failed", { p_email: email }, true);
+            if (state && state.locked) return { ok: false, msg: lockedMsg(state) };
+            if (state && state.remaining > 0 && state.remaining <= 2) msg += " Còn " + state.remaining + " lần thử trước khi tài khoản bị khóa tạm.";
+          }
+          currentUser = null;
+          return { ok: false, msg: msg };
+        }
+        var after = await loginGuard("login_succeeded", {}, false);
+        if (after && after.locked) {
+          await window.Supabase.signOut().catch(function () {});
+          currentUser = null;
+          return { ok: false, msg: lockedMsg(after) };
+        }
         var user = await Auth.refresh();
         if (!user) return { ok: false, msg: "Email hoặc mật khẩu không đúng." };
         if (user.status === C.USER_STATUS.PENDING) {
@@ -170,13 +212,18 @@
           await Auth.logout();
           return { ok: false, msg: "Tài khoản không thể đăng nhập. Vui lòng liên hệ thư viện." };
         }
-        return { ok: true, user: user, home: Auth.homeFor(user.role), mustChangePassword: false };
+        if (!(options && options.silent)) logAuth("Đăng nhập", user);
+        return {
+          ok: true, user: user, mustChangePassword: user.mustChangePassword,
+          home: user.mustChangePassword ? "doi-mat-khau.html?bat-buoc=1" : Auth.homeFor(user.role)
+        };
       } catch (error) {
         currentUser = null;
         return { ok: false, msg: authError(error) };
       }
     },
     logout: async function () {
+      if (currentUser) await logAuth("Đăng xuất", currentUser);
       try {
         await window.Supabase.signOut();
         return { ok: true, msg: "Đã đăng xuất." };

@@ -16,16 +16,23 @@
     tbody.innerHTML = "";
     logs.forEach(function (log) {
       var at = new Date(log.at);
-      var who = log.actorName ? log.actorName + (log.actorEmail ? " (" + log.actorEmail + ")" : "") : "Hệ thống (tự động)";
-      var role = ROLE_LABEL[log.actorRole] || (log.actorName ? "" : "Hệ thống");
+      var selfAuth = !log.actorName && log.ok === false && log.userName; // đăng nhập sai: chưa có phiên đăng nhập
+      var who = log.actorName || (selfAuth ? log.userName : "Hệ thống (tự động)");
+      var whoEmail = log.actorName ? log.actorEmail : selfAuth ? log.userEmail : "";
+      var role = ROLE_LABEL[log.actorRole] || (log.actorName || selfAuth ? "" : "Hệ thống");
       var tr = document.createElement("tr");
       tr.setAttribute("data-date", localDate(at));
       tr.setAttribute("data-user", [log.actorName, log.actorEmail, log.userName, log.userEmail].join(" "));
       tr.setAttribute("data-role", role);
       tr.setAttribute("data-action", log.action);
-      tr.appendChild(cell(localDate(at) + " " + pad(at.getHours()) + ":" + pad(at.getMinutes())));
-      tr.appendChild(cell(who));
-      tr.appendChild(cell(role));
+      var tdTime = cell(pad(at.getDate()) + "/" + pad(at.getMonth() + 1) + "/" + at.getFullYear());
+      var hm = document.createElement("span"); hm.className = "nk-device"; hm.textContent = pad(at.getHours()) + ":" + pad(at.getMinutes());
+      tdTime.appendChild(hm);
+      tr.appendChild(tdTime);
+      var tdWho = cell(who);
+      if (whoEmail) { var em = document.createElement("span"); em.className = "nk-device nk-email"; em.textContent = whoEmail; tdWho.appendChild(em); }
+      if (role) { var rl = document.createElement("span"); rl.className = "nk-device"; rl.textContent = role; tdWho.appendChild(rl); }
+      tr.appendChild(tdWho);
       var tdAction = document.createElement("td");
       var badge = document.createElement("span");
       badge.className = "nk-badge";
@@ -33,8 +40,16 @@
       tdAction.appendChild(badge);
       tr.appendChild(tdAction);
       var detail = log.detail || "";
-      if (log.userName && log.userName !== log.actorName) detail += (detail ? " · " : "") + "Bạn đọc: " + log.userName;
+      if (log.userName && log.userName !== log.actorName && !selfAuth) detail += (detail ? " · " : "") + "Tài khoản liên quan: " + log.userName;
       tr.appendChild(cell(detail));
+      var tdIp = cell(log.ip || "—");
+      if (log.device) { var dev = document.createElement("span"); dev.className = "nk-device"; dev.textContent = log.device; tdIp.appendChild(dev); }
+      tr.appendChild(tdIp);
+      var st = document.createElement("span");
+      st.className = "nk-status " + (log.ok === false ? "is-fail" : "is-ok");
+      st.textContent = log.ok === false ? "Thất bại" : "Thành công";
+      tdAction.appendChild(document.createElement("br"));
+      tdAction.appendChild(st);
       tbody.appendChild(tr);
     });
     rows = Array.prototype.slice.call(tbody.querySelectorAll("tr"));
@@ -53,13 +68,14 @@
   }
 
   function applyFilter() {
-    var d = $("nk-date").value;
+    var from = $("nk-from").value, to = $("nk-to").value;
     var u = $("nk-user").value.trim().toLowerCase();
     var r = $("nk-role").value;
     var a = $("nk-action").value;
     var visible = 0;
     rows.forEach(function (row) {
-      var ok = (!d || row.getAttribute("data-date") === d) &&
+      var day = row.getAttribute("data-date");
+      var ok = (!from || day >= from) && (!to || day <= to) &&
         (!u || row.getAttribute("data-user").toLowerCase().indexOf(u) !== -1) &&
         (!r || row.getAttribute("data-role") === r) &&
         (!a || row.getAttribute("data-action") === a);
@@ -70,17 +86,17 @@
     $("nk-count").textContent = "Hiển thị " + visible + " trên " + rows.length + " thao tác.";
   }
 
-  ["nk-date", "nk-role", "nk-action"].forEach(function (id) { $(id).addEventListener("change", applyFilter); });
+  ["nk-from", "nk-to", "nk-role", "nk-action"].forEach(function (id) { $(id).addEventListener("change", applyFilter); });
   $("nk-user").addEventListener("input", applyFilter);
   $("nk-reset").addEventListener("click", function () {
-    $("nk-date").value = ""; $("nk-user").value = ""; $("nk-role").value = ""; $("nk-action").value = "";
+    $("nk-from").value = ""; $("nk-to").value = ""; $("nk-user").value = ""; $("nk-role").value = ""; $("nk-action").value = "";
     applyFilter();
   });
 
   window.PageGate.require(["thuthu", "admin"], "thủ thư và quản trị viên").then(async function (user) {
     if (!user) return;
     try {
-      render(await window.Supabase.rpc("activity_log_list", { p_limit: 300 }) || []);
+      render(await window.Supabase.rpc("activity_log_list", { p_limit: 1000 }) || []);
     } catch (error) {
       var msg = String(error && error.message || "");
       if (/activity_log_list|PGRST202|schema cache/i.test(msg)) {

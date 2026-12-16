@@ -76,6 +76,7 @@
       { id: "T006", title: "Kinh tế vi mô", authors: ["Vũ Văn Giang"], publisher: "NXB Kinh tế", year: 2021, isbn: "9780000000066", category: "Kinh tế – Quản trị", price: 90000, summary: "Cung cầu, hành vi người tiêu dùng và doanh nghiệp.", cover: null, digitalUrl: null },
       { id: "T007", title: "Tiếng Anh chuyên ngành CNTT", authors: ["Đỗ Thị Hạnh"], publisher: "NXB Giáo dục", year: 2022, isbn: "9780000000073", category: "Ngoại ngữ", price: 65000, summary: "Từ vựng và đọc hiểu tiếng Anh chuyên ngành.", cover: null, digitalUrl: null },
       { id: "T008", title: "Hướng dẫn nghiên cứu khoa học (bản số)", authors: ["Bộ môn Phương pháp"], publisher: "Thư viện số", year: 2024, isbn: "", category: "Khoa học xã hội", price: 0, summary: "Tài liệu số xem trực tuyến, không cần mượn.", cover: null, digitalUrl: "tai-lieu/nghien-cuu-khoa-hoc.pdf" },
+      // --- Sách tiếng Việt thêm cho dữ liệu mẫu (nhanh-B) ---
       { id: "T009", title: "Lập trình C căn bản", authors: ["Nguyễn Hoàng Long"], publisher: "NXB Giáo dục", year: 2022, isbn: "9780000000080", category: "Công nghệ – Tin học", price: 88000, summary: "Sách giới thiệu cú pháp C, kiểu dữ liệu, cấu trúc điều khiển và cách xây dựng chương trình nhỏ.", cover: null, digitalUrl: null },
       { id: "T010", title: "Lập trình hướng đối tượng với Java", authors: ["Trần Quốc Việt"], publisher: "NXB Đại học Quốc gia", year: 2023, isbn: "9780000000097", category: "Công nghệ – Tin học", price: 120000, summary: "Tài liệu trình bày lớp, đối tượng, kế thừa và cách vận dụng chúng khi viết chương trình Java.", cover: null, digitalUrl: null },
       { id: "T011", title: "Mạng máy tính", authors: ["Lê Thanh Sơn"], publisher: "NXB Thông tin và Truyền thông", year: 2021, isbn: "9780000000114", category: "Công nghệ – Tin học", price: 105000, summary: "Sách khái quát mô hình mạng, giao thức truyền thông và các thành phần kết nối máy tính.", cover: null, digitalUrl: null },
@@ -112,6 +113,7 @@
       { barcode: "BC0011", titleId: "T006", status: "Chỉ đọc tại chỗ", shelf: "C3-01" },
       { barcode: "BC0012", titleId: "T007", status: "Có sẵn", shelf: "D4-01" },
       { barcode: "BC0013", titleId: "T007", status: "Hỏng", shelf: "D4-01" },
+      // --- Bản sách cho dữ liệu mẫu (nhanh-B) ---
       { barcode: "BC0014", titleId: "T009", status: "Có sẵn", shelf: "A1-05" },
       { barcode: "BC0015", titleId: "T009", status: "Có sẵn", shelf: "A1-05" },
       { barcode: "BC0016", titleId: "T010", status: "Có sẵn", shelf: "A1-06" },
