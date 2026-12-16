@@ -98,7 +98,7 @@
         <span class="dtl-eyebrow">Kho học liệu điện tử</span>
         <h1 id="dtl-title" class="dtl-title">Đọc tài liệu số</h1>
         <p class="dtl-lead">
-          Tài liệu số nội bộ dành cho bạn đọc đã đăng nhập tài khoản thư viện. Chọn tài liệu để xem nội dung và bản PDF nhúng.
+          Tài liệu số nội bộ dành cho bạn đọc đã đăng nhập tài khoản thư viện. Tài liệu số đọc trực tuyến, không cần mượn và không giới hạn số người đọc cùng lúc.
         </p>
       </section>
 
@@ -112,15 +112,22 @@
 
       <section id="dtl-workspace" class="dtl-workspace" hidden aria-label="Trình đọc tài liệu số">
         <div class="dtl-list-card">
-          <h2 class="dtl-panel-title">Danh sách tài liệu số</h2>
-          <div class="dtl-doc-list" id="dtl-doc-list"></div>
+          <h2 class="dtl-panel-title">Danh sách tài liệu số <span class="dtl-count" id="dtl-count"></span></h2>
+          <label class="visually-hidden" for="dtl-search">Tìm tài liệu số</label>
+          <input id="dtl-search" class="form-control dtl-search" type="search" placeholder="Tìm theo tên, tác giả, thể loại" autocomplete="off">
+          <div class="dtl-doc-list" id="dtl-doc-list" aria-live="polite"></div>
         </div>
 
         <div class="dtl-viewer-card">
           <h2 class="dtl-panel-title" id="dtl-viewer-title">Nội dung &amp; PDF nhúng</h2>
           <div class="dtl-doc-content">
+            <p class="dtl-doc-kicker" id="dtl-doc-kicker"></p>
             <h3 id="dtl-doc-heading">Chọn một tài liệu</h3>
             <p id="dtl-doc-summary"></p>
+            <div class="dtl-doc-actions" id="dtl-doc-actions" hidden>
+              <a class="dtl-action" id="dtl-open-tab" target="_blank" rel="noopener">Mở PDF ở thẻ mới</a>
+              <a class="dtl-action" id="dtl-open-info">Thông tin tài liệu</a>
+            </div>
           </div>
           <iframe id="dtl-pdf-frame" class="dtl-pdf-frame" title="Trình xem PDF tài liệu số"></iframe>
         </div>
@@ -197,91 +204,126 @@
   <script src="js/supabase.js"></script>
   <script src="js/data.js"></script>
   <script src="js/store.js"></script>
+  <script src="js/services.js"></script>
   <script src="js/main.js"></script>
   <script src="js/account-nav.js"></script>
   <script src="js/page-gate.js"></script>
   <script>
+    /* Danh sách tài liệu số lấy từ kho sách (đầu sách có digitalUrl). Mở thẳng một tài liệu: doc-tai-lieu.html?id=T045 */
     (function () {
       var gate = document.getElementById('dtl-auth-gate');
       var workspace = document.getElementById('dtl-workspace');
       var listEl = document.getElementById('dtl-doc-list');
+      var countEl = document.getElementById('dtl-count');
+      var searchEl = document.getElementById('dtl-search');
+      var kickerEl = document.getElementById('dtl-doc-kicker');
       var headingEl = document.getElementById('dtl-doc-heading');
       var summaryEl = document.getElementById('dtl-doc-summary');
+      var actionsEl = document.getElementById('dtl-doc-actions');
+      var openTabEl = document.getElementById('dtl-open-tab');
+      var openInfoEl = document.getElementById('dtl-open-info');
       var frameEl = document.getElementById('dtl-pdf-frame');
+      var docs = [];
+      var currentId = null;
 
-
-      var docs = [
-        {
-          id: 'doc-1',
-          title: 'Giáo trình Nhập môn Lập trình',
-          meta: 'Khoa CNTT • PDF',
-          summary:
-            'Nội dung chính: Biến, kiểu dữ liệu, cấu trúc rẽ nhánh, vòng lặp, hàm và mảng cơ bản kèm bài tập thực hành.',
-          pdfUrl: 'tai-lieu/nhap-mon-lap-trinh.pdf'
-        },
-        {
-          id: 'doc-2',
-          title: 'Tài liệu Hướng dẫn Nghiên cứu Khoa học',
-          meta: 'Phòng Đào tạo • PDF',
-          summary:
-            'Nội dung chính: Cách xác định đề tài, tổng quan tài liệu, phương pháp nghiên cứu và quy chuẩn trích dẫn.',
-          pdfUrl: 'tai-lieu/nghien-cuu-khoa-hoc.pdf'
-        },
-        {
-          id: 'doc-3',
-          title: 'Kỹ năng Tra cứu Học liệu Số',
-          meta: 'Thư viện số • PDF',
-          summary:
-            'Nội dung chính: Hướng dẫn tìm kiếm nâng cao theo từ khóa, tác giả, ISBN và quản lý danh mục tài liệu tham khảo.',
-          pdfUrl: 'tai-lieu/tra-cuu-hoc-lieu-so.pdf'
-        }
-      ];
-
-      function selectDoc(doc) {
-        if (headingEl) headingEl.textContent = doc.title;
-        if (summaryEl) summaryEl.textContent = doc.summary;
-        if (frameEl) frameEl.src = doc.pdfUrl;
-        Array.prototype.forEach.call(listEl.querySelectorAll('.dtl-doc-btn'), function (btn) {
-          btn.classList.toggle('is-active', btn.getAttribute('data-doc-id') === doc.id);
-        });
+      function fold(text) {
+        return String(text || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd').replace(/Đ/g, 'd').toLowerCase();
       }
 
-      function renderDocs() {
-        if (!listEl) return;
+      function selectDoc(doc, updateUrl) {
+        currentId = doc.id;
+        kickerEl.textContent = doc.category + ' • ' + (doc.authors || []).join(', ');
+        headingEl.textContent = doc.title;
+        summaryEl.textContent = doc.summary || '';
+        frameEl.src = doc.digitalUrl;
+        openTabEl.href = doc.digitalUrl;
+        openInfoEl.href = 'book.html?id=' + encodeURIComponent(doc.id);
+        actionsEl.hidden = false;
+        Array.prototype.forEach.call(listEl.querySelectorAll('.dtl-doc-btn'), function (btn) {
+          var on = btn.getAttribute('data-doc-id') === doc.id;
+          btn.classList.toggle('is-active', on);
+          btn.setAttribute('aria-current', on ? 'true' : 'false');
+          /* Mục đang chọn nằm khuất trong danh sách (mở bằng ?id=) thì cuộn danh sách tới đó, không cuộn cả trang */
+          if (on && !updateUrl && listEl.scrollHeight > listEl.clientHeight) {
+            listEl.scrollTop = Math.max(0, btn.offsetTop - 8);
+          }
+        });
+        if (updateUrl && window.history && window.history.replaceState) {
+          var url = new URL(window.location.href);
+          url.searchParams.set('id', doc.id);
+          window.history.replaceState(null, '', url.pathname + url.search);
+        }
+      }
+
+      function renderList() {
+        var q = fold(searchEl.value.trim());
+        var shown = docs.filter(function (doc) {
+          return !q || fold([doc.title, (doc.authors || []).join(' '), doc.category].join(' ')).indexOf(q) !== -1;
+        });
+        countEl.textContent = '(' + shown.length + (q ? '/' + docs.length : '') + ')';
         listEl.innerHTML = '';
-        docs.forEach(function (doc) {
+        if (!shown.length) {
+          var empty = document.createElement('p');
+          empty.className = 'dtl-empty';
+          empty.textContent = docs.length ? 'Không có tài liệu phù hợp.' : 'Chưa có tài liệu số nào.';
+          listEl.appendChild(empty);
+          return;
+        }
+        shown.forEach(function (doc) {
           var btn = document.createElement('button');
           btn.type = 'button';
-          btn.className = 'dtl-doc-btn';
+          btn.className = 'dtl-doc-btn' + (doc.id === currentId ? ' is-active' : '');
           btn.setAttribute('data-doc-id', doc.id);
-          btn.innerHTML =
-            '<span class="dtl-doc-name"></span><span class="dtl-doc-meta"></span>';
-          btn.querySelector('.dtl-doc-name').textContent = doc.title;
-          btn.querySelector('.dtl-doc-meta').textContent = doc.meta;
+          var name = document.createElement('span');
+          name.className = 'dtl-doc-name';
+          name.textContent = doc.title;
+          var meta = document.createElement('span');
+          meta.className = 'dtl-doc-meta';
+          meta.textContent = doc.category + ' • PDF';
+          btn.appendChild(name);
+          btn.appendChild(meta);
           btn.addEventListener('click', function () {
-            selectDoc(doc);
+            selectDoc(doc, true);
+            /* Màn hình hẹp: khung đọc nằm dưới danh sách nên cuộn xuống cho thấy ngay */
+            if (window.matchMedia('(max-width: 991.98px)').matches) {
+              document.querySelector('.dtl-viewer-card').scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
           });
           listEl.appendChild(btn);
         });
-        if (docs.length) selectDoc(docs[0]);
+      }
+
+      function loadDocs() {
+        listEl.innerHTML = '<p class="dtl-empty">Đang tải danh sách tài liệu số…</p>';
+        var load = window.LibraryServices ? window.LibraryServices.loadCatalog() : Promise.resolve({ titles: (window.SEED && window.SEED.titles) || [] });
+        load.then(function (catalog) {
+          docs = (catalog.titles || []).filter(function (t) { return !!t.digitalUrl; })
+            .sort(function (a, b) { return a.title.localeCompare(b.title, 'vi'); });
+          renderList();
+          var wanted = new URLSearchParams(window.location.search).get('id');
+          var first = docs.find(function (d) { return d.id === wanted; }) || docs[0];
+          if (wanted && first && first.id !== wanted) {
+            summaryEl.textContent = 'Không tìm thấy tài liệu số mã ' + wanted + '.';
+          }
+          if (first) selectDoc(first, false);
+        });
+      }
+
+      searchEl.addEventListener('input', renderList);
+
+      function showGate(on) {
+        if (gate) gate.hidden = !on;
+        if (workspace) workspace.hidden = on;
       }
 
       function initAuth() {
-        if (!window.Auth || !window.Auth.ready) {
-          if (gate) gate.hidden = false;
-          if (workspace) workspace.hidden = true;
-          return;
-        }
+        var login = gate && gate.querySelector('.dtl-login-btn');
+        if (login) login.href = 'dang-nhap.html?next=' + encodeURIComponent(window.location.pathname.split('/').pop() + window.location.search);
+        if (!window.Auth || !window.Auth.ready) { showGate(true); return; }
         window.Auth.ready.then(function () {
-          var user = window.Auth.current();
-          if (!user) {
-            if (gate) gate.hidden = false;
-            if (workspace) workspace.hidden = true;
-            return;
-          }
-          if (gate) gate.hidden = true;
-          if (workspace) workspace.hidden = false;
-          renderDocs();
+          if (!window.Auth.current()) { showGate(true); return; }
+          showGate(false);
+          loadDocs();
         });
       }
 

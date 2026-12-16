@@ -49,6 +49,9 @@
 
     var requestedGenres = (initialParams.get("genre") || "").split(",").filter(Boolean);
     if (requestedGenres.length) {
+      /* Thể loại cũ đã gộp vào "Khác": link cũ (?genre=poetry...) vẫn mở đúng nhóm */
+      var mergedGenre = { crime: "other", sff: "other", poetry: "other", food: "other" }[requestedGenres[0]];
+      if (mergedGenre) requestedGenres[0] = mergedGenre;
       var initialGenre = genreInputs.find(function (input) {
         return input.value === requestedGenres[0];
       });

@@ -11,10 +11,11 @@
     "Tâm lý – Kỹ năng sống": "life-skills",
     "Kinh tế – Quản trị": "economics",
     "Ngoại ngữ": "languages",
-    "Trinh thám": "crime",
-    "Khoa học viễn tưởng": "sff",
-    "Thơ": "poetry",
-    "Ẩm thực": "food",
+    /* Thơ, Khoa học viễn tưởng, Trinh thám, Ẩm thực đã gộp vào "Khác" */
+    "Trinh thám": "other",
+    "Khoa học viễn tưởng": "other",
+    "Thơ": "other",
+    "Ẩm thực": "other",
     "Khác": "other"
   };
 
@@ -219,8 +220,9 @@
     }
 
     if (title.digitalUrl) {
-      var readLink = element("a", "btn btn-primary btn-lg", "Đọc online");
-      readLink.href = title.digitalUrl;
+      /* Mở trong trang Đọc tài liệu số (có kiểm tra đăng nhập) thay vì mở thẳng file PDF */
+      var readLink = element("a", "btn btn-primary btn-lg", "Đọc trực tuyến");
+      readLink.href = "doc-tai-lieu.html?id=" + encodeURIComponent(title.id);
       actions.appendChild(readLink);
     }
   }

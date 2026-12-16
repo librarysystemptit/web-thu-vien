@@ -263,3 +263,16 @@
 @media (min-width: 992px) { .nk-table { min-width: 0; } }
 .nk-table .nk-badge { white-space: normal; max-width: 170px; }
 .nk-table td:nth-child(3) { min-width: 170px; }
+
+/* Đọc tài liệu số: tìm kiếm, nút mở PDF */
+.dtl-count { font-weight: 500; color: var(--ink-3); font-size: .9em; }
+.dtl-search { margin-bottom: .85rem; }
+.dtl-doc-list { position: relative; max-height: 640px; overflow-y: auto; padding-right: .15rem; }
+.dtl-empty { color: var(--ink-3); margin: 0; }
+.dtl-doc-kicker { font-size: .82rem; color: var(--ink-3); margin: 0 0 .25rem; text-transform: none; }
+.dtl-doc-actions { display: flex; flex-wrap: wrap; gap: .5rem; margin: 0 0 1rem; }
+.dtl-doc-actions[hidden] { display: none; }
+.dtl-action { display: inline-flex; align-items: center; padding: .45rem .9rem; border: 1px solid var(--line); border-radius: 999px; font-weight: 600; font-size: .9rem; color: var(--ink); text-decoration: none; background: var(--card); }
+.dtl-action:hover { border-color: var(--primary); color: var(--primary); }
+@media (max-width: 991.98px) { .dtl-doc-list { max-height: 360px; } }
+@media (min-width: 992px) { .dtl-pdf-frame { height: 680px; } }
