@@ -63,6 +63,7 @@
         '<input class="qls-input" name="shelf" type="text" maxlength="20" placeholder="Kệ" value="' + esc(copies[0] ? copies[0].shelf : "") + '" aria-label="Vị trí kệ">' +
         '<button class="qls-btn qls-btn--sm" type="submit">Thêm</button>' +
         '<button class="qls-btn qls-btn--ghost qls-btn--sm" type="button" data-edit="' + esc(t.id) + '">Sửa thông tin</button>' +
+        (copies.length ? '<a class="qls-btn qls-btn--ghost qls-btn--sm" href="in-nhan.html?id=' + encodeURIComponent(t.id) + '">In nhãn</a>' : "") +
         '<button class="qls-btn qls-btn--danger qls-btn--sm" type="button" data-del="' + esc(t.id) + '">' +
         (armedDelete === t.id ? "Bấm lần nữa để xóa" : "Xóa đầu sách") + "</button>" +
         "</form></div></details>";
@@ -180,6 +181,110 @@
     });
   }
 
+  /* ---------- Nhập nhiều đầu sách từ CSV ---------- */
+  var importRows = [];
+
+  function parseCsv(text) {
+    text = text.replace(/^\uFEFF/, "");
+    var first = text.split(/\r?\n/)[0] || "";
+    var delim = (first.split(";").length > first.split(",").length) ? ";" : ",";
+    var rows = [], row = [], cell = "", q = false;
+    for (var i = 0; i < text.length; i++) {
+      var ch = text[i];
+      if (q) {
+        if (ch === '"' && text[i + 1] === '"') { cell += '"'; i++; }
+        else if (ch === '"') q = false;
+        else cell += ch;
+      } else if (ch === '"') q = true;
+      else if (ch === delim) { row.push(cell); cell = ""; }
+      else if (ch === "\n" || ch === "\r") {
+        if (ch === "\r" && text[i + 1] === "\n") i++;
+        row.push(cell); rows.push(row); row = []; cell = "";
+      } else cell += ch;
+    }
+    if (cell !== "" || row.length) { row.push(cell); rows.push(row); }
+    return rows.filter(function (r) { return r.some(function (c) { return c.trim() !== ""; }); });
+  }
+
+  function checkRows(rows) {
+    var cats = (window.SEED && window.SEED.categories) || ["Khác"];
+    var known = {};
+    ((window.__qlsCatalog || {}).titles || []).forEach(function (t) { if (t.isbn) known[t.isbn.replace(/[^0-9X]/gi, "")] = t.id; });
+    var seen = {};
+    return rows.map(function (r, i) {
+      var c = function (k) { return String(r[k] == null ? "" : r[k]).trim(); };
+      var f = {
+        line: i + 2, title: c(0), authors: c(1).split(/[;,]/).map(function (a) { return a.trim(); }).filter(Boolean).join(", "),
+        publisher: c(2), year: c(3), isbn: c(4), category: c(5) || "Khác", price: c(6).replace(/[^0-9]/g, ""),
+        copies: c(7) || "1", shelf: c(8).toUpperCase(), summary: c(9), digitalUrl: ""
+      };
+      var errs = [], notes = [];
+      if (!f.title) errs.push("thiếu tên sách");
+      if (!f.authors) errs.push("thiếu tác giả");
+      if (!f.publisher) errs.push("thiếu nhà xuất bản");
+      if (f.year && !(/^\d{4}$/.test(f.year) && +f.year >= 1900 && +f.year <= 2100)) errs.push("năm không hợp lệ");
+      var isbn = f.isbn.replace(/[^0-9X]/gi, "");
+      if (f.isbn && !(isbn.length === 10 || isbn.length === 13)) errs.push("ISBN phải có 10 hoặc 13 số");
+      else if (isbn && known[isbn]) errs.push("trùng ISBN với " + known[isbn]);
+      else if (isbn && seen[isbn]) errs.push("trùng ISBN với dòng " + seen[isbn]);
+      if (isbn) seen[isbn] = f.line;
+      if (!/^\d+$/.test(f.copies) || +f.copies < 1 || +f.copies > 50) errs.push("số bản từ 1 đến 50");
+      if (!f.shelf) errs.push("thiếu kệ");
+      if (cats.indexOf(f.category) === -1) { notes.push('thể loại "' + f.category + '" chuyển thành Khác'); f.category = "Khác"; }
+      if (!f.price) f.price = "0";
+      return { f: f, errs: errs, notes: notes, done: null };
+    });
+  }
+
+  function renderImport() {
+    var box = $("qls-import-preview");
+    if (!importRows.length) { box.innerHTML = ""; $("qls-import").disabled = true; return; }
+    var ok = importRows.filter(function (r) { return !r.errs.length && !r.done; }).length;
+    var bad = importRows.filter(function (r) { return r.errs.length; }).length;
+    box.innerHTML = '<p class="qls-sub mt-2 mb-2">' + importRows.length + " dòng: " + ok + " dòng sẵn sàng nhập" + (bad ? ", " + bad + " dòng lỗi (bỏ qua khi nhập)" : "") + ".</p>" +
+      '<div class="qls-table-wrap"><table class="qls-table"><thead><tr><th scope="col">Dòng</th><th scope="col">Tên sách</th><th scope="col">Thể loại</th><th scope="col">Số bản / kệ</th><th scope="col">Kết quả kiểm tra</th></tr></thead><tbody>' +
+      importRows.map(function (r) {
+        var st = r.done ? '<span class="qls-badge qls-badge--' + (r.done.ok ? "ok" : "bad") + '">' + esc(r.done.msg) + "</span>"
+          : r.errs.length ? '<span class="qls-badge qls-badge--bad">Lỗi: ' + esc(r.errs.join("; ")) + "</span>"
+          : '<span class="qls-badge qls-badge--ok">Hợp lệ</span>';
+        return "<tr><td>" + r.f.line + "</td><td>" + esc(r.f.title || "—") + '<span class="qls-sub d-block">' + esc(r.f.authors) + "</span></td><td>" + esc(r.f.category) +
+          "</td><td>" + esc(r.f.copies) + " · " + esc(r.f.shelf || "—") + "</td><td>" + st +
+          (r.notes.length ? '<span class="qls-sub d-block">' + esc(r.notes.join("; ")) + "</span>" : "") + "</td></tr>";
+      }).join("") + "</tbody></table></div>";
+    $("qls-import").disabled = ok === 0;
+  }
+
+  function readCsv() {
+    var file = $("qls-csv").files[0];
+    importRows = [];
+    if (!file) { renderImport(); return; }
+    var reader = new FileReader();
+    reader.onload = function () {
+      var rows = parseCsv(String(reader.result || ""));
+      if (rows.length && /t[eê]n/i.test(rows[0][0] || "")) rows.shift();   // bỏ dòng tiêu đề
+      if (!rows.length) { alertBox(false, "File không có dòng dữ liệu nào."); renderImport(); return; }
+      if (rows.length > 300) { alertBox(false, "Mỗi lần nhập tối đa 300 dòng."); renderImport(); return; }
+      importRows = checkRows(rows);
+      renderImport();
+    };
+    reader.readAsText(file, "utf-8");
+  }
+
+  async function runImport() {
+    $("qls-import").disabled = true;
+    var okCount = 0;
+    for (var i = 0; i < importRows.length; i++) {
+      var r = importRows[i];
+      if (r.errs.length || r.done) continue;
+      var res = await LS.createTitle(r.f);
+      r.done = { ok: res.ok, msg: res.ok ? "Đã thêm " + res.data.id : res.msg };
+      if (res.ok) okCount++;
+      renderImport();
+    }
+    await reload();
+    alertBox(true, "Đã nhập " + okCount + " đầu sách từ file CSV.");
+  }
+
   async function start() {
     var user = window.Auth && window.Auth.current();
     if (!user || [C.ROLE.LIBRARIAN, C.ROLE.ADMIN].indexOf(user.role) === -1) return;
@@ -187,6 +292,8 @@
     $("qls-book-form").addEventListener("submit", submitTitle);
     $("qls-q").addEventListener("input", render);
     $("qls-cancel-edit").addEventListener("click", function () { setMode(null); });
+    $("qls-csv").addEventListener("change", readCsv);
+    $("qls-import").addEventListener("click", runImport);
     bindList();
     await reload();
   }
