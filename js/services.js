@@ -379,9 +379,33 @@
       try { return result(true, "", await window.Supabase.rpcPublic("announcement_list")); }
       catch (error) { return result(false, "Không tải được tin tức từ Supabase.", null); }
     },
+    /* Thủ thư: gọi kèm đăng nhập để thấy cả tin hẹn giờ chưa đăng */
+    listAnnouncementsStaff: async function () {
+      try { return result(true, "", await window.Supabase.rpc("announcement_list", {})); }
+      catch (error) { return result(false, "Không tải được tin tức từ Supabase.", null); }
+    },
     saveAnnouncement: function (f) {
-      return deskAction("announcement_save", { p_id: f.id || null, p_title: f.title, p_category: f.category, p_content: f.content },
-        f.id ? "Đã lưu thay đổi." : "Đã đăng thông báo.");
+      var args = { p_id: f.id || null, p_title: f.title, p_category: f.category, p_content: f.content, p_publish_at: f.publishAt || null };
+      var later = f.publishAt && new Date(f.publishAt) > new Date();
+      return deskAction("announcement_save", args,
+        later ? "Đã hẹn giờ đăng tin lúc " + new Date(f.publishAt).toLocaleString("vi-VN", { hour: "2-digit", minute: "2-digit", day: "2-digit", month: "2-digit", year: "numeric" }) + "."
+          : (f.id ? "Đã lưu thay đổi." : "Đã đăng thông báo."));
+    },
+    /* Tham số công khai cho trang Nội quy, Giới thiệu, Hướng dẫn */
+    publicSettings: async function () {
+      try { return result(true, "", await window.Supabase.rpcPublic("settings_public")); }
+      catch (error) { return result(false, "", null); }
+    },
+    /* Kiểm kê kho */
+    inventoryList: function () { return deskAction("inventory_list", {}, ""); },
+    inventoryGet: function (id) { return deskAction("inventory_get", { p_id: id }, ""); },
+    inventoryCreate: function (name, shelf) {
+      return deskAction("inventory_create", { p_name: name, p_shelf: shelf }, "Đã tạo đợt kiểm kê. Quét mã vạch từng cuốn trên kệ.");
+    },
+    inventoryScan: function (id, barcode) { return deskAction("inventory_scan", { p_id: id, p_barcode: barcode }, ""); },
+    inventoryUnscan: function (id, barcode) { return deskAction("inventory_unscan", { p_id: id, p_barcode: barcode }, "Đã bỏ mã " + barcode + "."); },
+    inventoryClose: function (id, markMissing) {
+      return deskAction("inventory_close", { p_id: id, p_mark_missing: !!markMissing }, "Đã chốt đợt kiểm kê.");
     },
     deleteAnnouncement: function (id) {
       return deskAction("announcement_delete", { p_id: id }, "Đã xóa tin.");

@@ -93,16 +93,14 @@
   </header>
 
   <main id="main" class="gt-page">
+  <section class="page-head page-head--page">
     <div class="container">
-      <section class="gt-hero" aria-labelledby="gt-intro-title">
-        <span class="gt-eyebrow">Thư viện trường học</span>
-        <h1 id="gt-intro-title" class="gt-title">Giới thiệu Thư viện số</h1>
-        <p class="gt-lead">
-          Thư viện số là trung tâm học liệu phục vụ học sinh, sinh viên và giảng viên trong nhà trường.
-          Hệ thống hỗ trợ tra cứu tài liệu, đăng ký thẻ bạn đọc, mượn – trả – gia hạn – đặt trước sách trực tuyến
-          nhằm tạo môi trường học tập chủ động, minh bạch và thuận tiện.
-        </p>
-      </section>
+      <p class="page-head-eyebrow">Thư viện trường học</p>
+      <h1 id="gt-intro-title">Giới thiệu Thư viện số</h1>
+      <p class="page-head-lead">Thư viện số là trung tâm học liệu phục vụ học sinh, sinh viên và giảng viên trong nhà trường. Hệ thống hỗ trợ tra cứu tài liệu, đăng ký thẻ bạn đọc, mượn – trả – gia hạn – đặt trước sách trực tuyến nhằm tạo môi trường học tập chủ động, minh bạch và thuận tiện.</p>
+    </div>
+  </section>
+    <div class="container">
 
       <section class="gt-section" aria-labelledby="gt-rules-title">
         <h2 id="gt-rules-title" class="gt-section-title">Nội quy mượn trả</h2>
@@ -111,7 +109,7 @@
             <div class="gt-card-label">Số lượng tối đa</div>
             <h3 class="gt-card-value">Giới hạn 5 cuốn</h3>
             <p class="gt-card-desc">
-              Mỗi bạn đọc có thẻ thư viện đang hiệu lực được mượn tối đa 5 cuốn sách cùng lúc.
+              Mỗi bạn đọc có thẻ thư viện đang hiệu lực được mượn tối đa <span data-qd="max_books">5</span> cuốn sách cùng lúc (giảng viên <span data-qd="max_books_gv">10</span> cuốn).
             </p>
           </article>
 
@@ -119,7 +117,7 @@
             <div class="gt-card-label">Thời gian mượn</div>
             <h3 class="gt-card-value">Thời hạn mượn 30 ngày</h3>
             <p class="gt-card-desc">
-              Thời hạn mượn tiêu chuẩn cho mỗi lượt mượn là 30 ngày kể từ ngày nhận sách tại quầy.
+              Thời hạn mượn tiêu chuẩn cho mỗi lượt mượn là <span data-qd="loan_days">30</span> ngày kể từ ngày nhận sách tại quầy (giảng viên <span data-qd="loan_days_gv">60</span> ngày).
             </p>
           </article>
 
@@ -127,7 +125,7 @@
             <div class="gt-card-label">Gia hạn tài liệu</div>
             <h3 class="gt-card-value">Gia hạn 14 ngày</h3>
             <p class="gt-card-desc">
-              Bạn đọc có thể yêu cầu gia hạn thêm 14 ngày nếu sách chưa quá hạn và không có người đặt trước.
+              Bạn đọc có thể yêu cầu gia hạn thêm <span data-qd="renew_days">14</span> ngày nếu sách chưa quá hạn và không có người đặt trước.
             </p>
           </article>
 
@@ -135,7 +133,7 @@
             <div class="gt-card-label">Quá hạn &amp; hư hỏng</div>
             <h3 class="gt-card-value">Quy định tiền phạt</h3>
             <p class="gt-card-desc">
-              Phạt trả trễ 1.000đ/cuốn/ngày, không vượt giá bìa. Sách hỏng nhẹ phạt 30–50% giá bìa; hỏng nặng hoặc mất phạt 100% giá bìa.
+              Phạt trả trễ <span data-qd="fine_per_day">1.000đ</span>/cuốn/ngày, không vượt giá bìa. Sách hỏng nhẹ phạt <span data-qd="damage_light_min">30</span>–<span data-qd="damage_light_max">50</span>% giá bìa; hỏng nặng hoặc mất phạt 100% giá bìa.
             </p>
           </article>
 
@@ -143,7 +141,7 @@
             <div class="gt-card-label">Kỷ luật tài khoản</div>
             <h3 class="gt-card-value">Quy định 3 lỗi</h3>
             <p class="gt-card-desc">
-              Tài khoản bạn đọc sẽ bị tạm khóa quyền mượn khi tích lũy đủ 3 lỗi vi phạm theo quy định của thư viện.
+              Tài khoản bạn đọc sẽ bị tạm khóa quyền mượn khi tích lũy đủ <span data-qd="max_strikes">3</span> lỗi vi phạm theo quy định của thư viện.
             </p>
           </article>
         </div>
@@ -279,5 +277,6 @@
   <script src="js/store.js"></script>
   <script src="js/main.js"></script>
   <script src="js/account-nav.js"></script>
+<script src="js/quy-dinh.js"></script>
   <script src="js/page-gate.js"></script></body>
 </html>

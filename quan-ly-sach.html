@@ -94,6 +94,13 @@
   </header>
 
   <main id="main" class="qls-page">
+  <section class="page-head page-head--page">
+    <div class="container">
+      <p class="page-head-eyebrow">Nghiệp vụ thủ thư</p>
+      <h1 id="qls-title">Quản lý đầu sách &amp; bản sách</h1>
+      <p class="page-head-lead">Thêm đầu sách mới, hệ thống tự sinh mã đầu sách và mã vạch cho từng bản sách. Cập nhật trạng thái bản sách (hỏng, mất, chỉ đọc tại chỗ, bảo trì). Dữ liệu lưu trên hệ thống, bạn đọc thấy ngay ở trang Tra cứu.</p>
+    </div>
+  </section>
     <div class="container">
       <div class="qlt-shell">
         <nav class="qlt-side" aria-label="Menu thủ thư">
@@ -106,17 +113,13 @@
             <li><a href="tra-sach.html">Nhận sách trả</a></li>
             <li><a href="quan-ly-vi-pham.html">Vi phạm và tiền phạt</a></li>
             <li><a href="quan-ly-sach.html" aria-current="page">Quản lý sách</a></li>
+            <li><a href="kiem-ke.html">Kiểm kê kho</a></li>
             <li><a href="dang-thong-bao.html">Đăng thông báo</a></li>
             <li><a href="bao-cao-thang.html">Báo cáo tháng</a></li>
             <li><a href="nhat-ky.html">Nhật ký thao tác</a></li>
           </ul>
         </nav>
         <div class="qlt-main">
-        <section class="qls-hero" aria-labelledby="qls-title">
-          <span class="qls-eyebrow">Nghiệp vụ thủ thư</span>
-          <h1 id="qls-title" class="qls-title">Quản lý đầu sách &amp; bản sách</h1>
-          <p class="qls-lead">Thêm đầu sách mới, hệ thống tự sinh mã đầu sách và mã vạch cho từng bản sách. Cập nhật trạng thái bản sách (hỏng, mất, chỉ đọc tại chỗ, bảo trì). Dữ liệu lưu trên hệ thống, bạn đọc thấy ngay ở trang Tra cứu.</p>
-        </section>
 
         <div class="qls-alert" id="qls-alert" role="status" hidden></div>
 
@@ -175,8 +178,24 @@
           </form>
         </section>
 
+        <section class="qls-card" aria-labelledby="qls-import-title">
+          <h2 id="qls-import-title" class="qls-card-title">Nhập nhiều đầu sách từ file CSV</h2>
+          <p class="qls-sub mb-2">Mở Excel, nhập theo đúng thứ tự cột rồi chọn <em>Lưu thành → CSV UTF-8</em>. Dòng đầu là tiêu đề cột:
+            <code>Tên sách, Tác giả, Nhà xuất bản, Năm, ISBN, Thể loại, Giá bìa, Số bản, Kệ, Tóm tắt</code>.
+            Nhiều tác giả thì cách nhau bằng dấu chấm phẩy. <a href="mau-nhap-sach.csv" download>Tải file mẫu</a>.</p>
+          <div class="qls-import-row">
+            <label class="visually-hidden" for="qls-csv">Chọn file CSV</label>
+            <input class="form-control" id="qls-csv" type="file" accept=".csv,text/csv">
+            <button class="qls-btn qls-btn--sm" type="button" id="qls-import" disabled>Nhập các dòng hợp lệ</button>
+          </div>
+          <div id="qls-import-preview"></div>
+        </section>
+
         <section class="qls-card" aria-labelledby="qls-copies-title">
-          <h2 id="qls-copies-title" class="qls-card-title">Đầu sách và bản sách</h2>
+          <div class="qls-card-head">
+            <h2 id="qls-copies-title" class="qls-card-title">Đầu sách và bản sách</h2>
+            <span><a class="qls-btn qls-btn--ghost qls-btn--sm" href="in-nhan.html">In nhãn mã vạch</a> <a class="qls-btn qls-btn--ghost qls-btn--sm" href="kiem-ke.html">Kiểm kê kho</a></span>
+          </div>
           <div class="qls-toolbar">
             <label class="visually-hidden" for="qls-q">Tìm đầu sách</label>
             <input class="qls-input" id="qls-q" type="search" placeholder="Tìm theo mã, tên sách, tác giả, ISBN hoặc mã vạch" autocomplete="off">

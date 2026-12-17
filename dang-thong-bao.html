@@ -94,6 +94,13 @@
   </header>
 
   <main id="main" class="dtb-page">
+  <section class="page-head page-head--page">
+    <div class="container">
+      <p class="page-head-eyebrow">Nghiệp vụ thủ thư</p>
+      <h1 id="dtb-title">Đăng &amp; Quản lý thông báo</h1>
+      <p class="page-head-lead">Thủ thư soạn, đăng, sửa hoặc xóa tin. Tin lưu trên hệ thống và hiện ngay ở trang Tin tức cho mọi bạn đọc.</p>
+    </div>
+  </section>
     <div class="container">
       <div class="qlt-shell">
         <nav class="qlt-side" aria-label="Menu thủ thư">
@@ -106,19 +113,13 @@
             <li><a href="tra-sach.html">Nhận sách trả</a></li>
             <li><a href="quan-ly-vi-pham.html">Vi phạm và tiền phạt</a></li>
             <li><a href="quan-ly-sach.html">Quản lý sách</a></li>
+            <li><a href="kiem-ke.html">Kiểm kê kho</a></li>
             <li><a href="dang-thong-bao.html" aria-current="page">Đăng thông báo</a></li>
             <li><a href="bao-cao-thang.html">Báo cáo tháng</a></li>
             <li><a href="nhat-ky.html">Nhật ký thao tác</a></li>
           </ul>
         </nav>
         <div class="qlt-main">
-        <section class="dtb-hero" aria-labelledby="dtb-title">
-          <span class="dtb-eyebrow">Nghiệp vụ thủ thư</span>
-          <h1 id="dtb-title" class="dtb-title">Đăng &amp; Quản lý thông báo</h1>
-          <p class="dtb-lead">
-            Thủ thư soạn, đăng, sửa hoặc xóa tin. Tin lưu trên hệ thống và hiện ngay ở trang Tin tức cho mọi bạn đọc.
-          </p>
-        </section>
 
         <div class="dtb-grid">
           <section class="dtb-card" aria-labelledby="dtb-form-title">
@@ -142,6 +143,14 @@
               <div class="dtb-form-group">
                 <label class="dtb-label" for="dtb-input-content">Nội dung</label>
                 <textarea class="dtb-textarea" id="dtb-input-content" rows="4" placeholder="Nhập nội dung thông báo..." required></textarea>
+              </div>
+              <div class="dtb-form-group">
+                <label class="dtb-check"><input type="checkbox" id="dtb-schedule"> Hẹn giờ đăng</label>
+                <div id="dtb-schedule-box" hidden>
+                  <label class="dtb-label" for="dtb-publish-at">Thời điểm đăng</label>
+                  <input class="dtb-input" id="dtb-publish-at" type="datetime-local">
+                  <p class="dtb-hint">Trước thời điểm này, tin chỉ hiện với thủ thư và quản trị viên.</p>
+                </div>
               </div>
               <div class="d-flex flex-wrap gap-2">
                 <button id="dtb-submit-btn" class="dtb-btn dtb-btn--primary" type="submit">Đăng thông báo</button>
@@ -248,18 +257,40 @@
       var cancelBtn = document.getElementById('dtb-cancel-btn');
       var listEl = document.getElementById('dtb-list');
       var msgEl = document.getElementById('dtb-msg');
+      var schedEl = document.getElementById('dtb-schedule');
+      var schedBox = document.getElementById('dtb-schedule-box');
+      var atEl = document.getElementById('dtb-publish-at');
       var armed = null;
+
+      /* Giá trị cho ô datetime-local theo giờ máy người dùng */
+      function localInput(d) {
+        var p = function (n) { return String(n).padStart(2, '0'); };
+        return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate()) + 'T' + p(d.getHours()) + ':' + p(d.getMinutes());
+      }
+      function fmtTime(iso) {
+        var d = new Date(iso);
+        return window.Store.fmtDate(iso) + ' ' + d.toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' });
+      }
+      schedEl.addEventListener('change', function () {
+        schedBox.hidden = !schedEl.checked;
+        if (schedEl.checked && !atEl.value) {
+          var d = new Date(Date.now() + 3600 * 1000); d.setMinutes(0, 0, 0);
+          atEl.value = localInput(d);
+        }
+      });
 
       function say(ok, text) { msgEl.textContent = text; msgEl.className = 'dtb-msg ' + (ok ? 'dtb-msg--ok' : 'dtb-msg--error'); msgEl.hidden = !text; }
       function resetForm() {
         editIdEl.value = '';
+        editIdEl.dataset.scheduled = '';
         form.reset();
         submitBtn.textContent = 'Đăng thông báo';
         cancelBtn.hidden = true;
+        schedBox.hidden = true;
       }
 
       async function render() {
-        var res = await LS.listAnnouncements();
+        var res = await LS.listAnnouncementsStaff();
         listEl.innerHTML = '';
         if (!res.ok) { listEl.innerHTML = '<p class="m-0 text-danger"></p>'; listEl.firstChild.textContent = res.msg; return; }
         var posts = res.data || [];
@@ -275,7 +306,11 @@
             '<button type="button" class="dtb-btn dtb-btn--danger" data-del></button></div>';
           item.querySelector('.dtb-badge').textContent = LABELS[post.category] || 'Thông báo';
           item.querySelector('.dtb-item-meta span:last-child').textContent =
-            window.Store.fmtDate(post.createdAt) + (post.author ? ' · ' + post.author : '');
+            (post.scheduled ? 'Hẹn đăng ' + fmtTime(post.publishAt) : window.Store.fmtDate(post.createdAt)) + (post.author ? ' · ' + post.author : '');
+          if (post.scheduled) {
+            item.classList.add('dtb-item--scheduled');
+            item.querySelector('.dtb-item-meta').insertAdjacentHTML('afterbegin', '<span class="dtb-badge dtb-badge--scheduled">Chưa đăng</span>');
+          }
           item.querySelector('.dtb-item-title').textContent = post.title;
           item.querySelector('.dtb-item-desc').textContent = post.content;
           var del = item.querySelector('[data-del]');
@@ -285,6 +320,10 @@
             titleEl.value = post.title;
             typeEl.value = post.category;
             contentEl.value = post.content;
+            schedEl.checked = !!post.scheduled;
+            editIdEl.dataset.scheduled = post.scheduled ? '1' : '';
+            schedBox.hidden = !post.scheduled;
+            atEl.value = post.scheduled ? localInput(new Date(post.publishAt)) : '';
             submitBtn.textContent = 'Lưu thay đổi';
             cancelBtn.hidden = false;
             titleEl.focus();
@@ -304,13 +343,23 @@
       form.addEventListener('submit', async function (event) {
         event.preventDefault();
         if (!titleEl.value.trim() || !contentEl.value.trim()) { say(false, 'Vui lòng nhập tiêu đề và nội dung.'); return; }
+        var publishAt = null;
+        if (schedEl.checked) {
+          if (!atEl.value) { say(false, 'Vui lòng chọn thời điểm đăng.'); atEl.focus(); return; }
+          publishAt = new Date(atEl.value);
+          if (publishAt <= new Date()) { say(false, 'Thời điểm hẹn đăng phải sau thời điểm hiện tại.'); atEl.focus(); return; }
+          publishAt = publishAt.toISOString();
+        } else if (editIdEl.value && editIdEl.dataset.scheduled === '1') {
+          publishAt = new Date().toISOString();   // bỏ hẹn giờ khi sửa: đăng ngay
+        }
         submitBtn.disabled = true;
         var r = await LS.saveAnnouncement({
           id: editIdEl.value ? Number(editIdEl.value) : null,
-          title: titleEl.value.trim(), category: typeEl.value, content: contentEl.value.trim()
+          title: titleEl.value.trim(), category: typeEl.value, content: contentEl.value.trim(),
+          publishAt: publishAt
         });
         submitBtn.disabled = false;
-        say(r.ok, r.ok ? r.msg + ' Tin đã hiện ở trang Tin tức.' : r.msg);
+        say(r.ok, r.ok ? r.msg + (schedEl.checked ? ' Tin sẽ tự hiện ở trang Tin tức khi tới giờ.' : ' Tin đã hiện ở trang Tin tức.') : r.msg);
         if (r.ok) { resetForm(); render(); }
       });
       cancelBtn.addEventListener('click', resetForm);

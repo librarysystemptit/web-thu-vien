@@ -276,3 +276,16 @@
 .dtl-action:hover { border-color: var(--primary); color: var(--primary); }
 @media (max-width: 991.98px) { .dtl-doc-list { max-height: 360px; } }
 @media (min-width: 992px) { .dtl-pdf-frame { height: 680px; } }
+
+/* Quản lý sách: nhập CSV, nút liên kết */
+.qls-card-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .6rem; margin-bottom: .25rem; }
+.qls-card-head .qls-card-title { margin-bottom: 0; }
+a.qls-btn { display: inline-flex; align-items: center; text-decoration: none; }
+.qls-import-row { display: flex; flex-wrap: wrap; gap: .6rem; align-items: center; }
+.qls-import-row .form-control { flex: 1 1 260px; }
+
+/* Đăng thông báo: hẹn giờ */
+.dtb-check { display: flex; align-items: center; gap: .5rem; font-weight: 600; cursor: pointer; }
+.dtb-hint { margin: .35rem 0 0; font-size: .85rem; color: var(--ink-3); }
+.dtb-badge--scheduled { background: #f7ecd2; color: #7a5410; margin-right: .35rem; }
+.dtb-item--scheduled { border-style: dashed; }

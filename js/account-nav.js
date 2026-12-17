@@ -48,7 +48,7 @@
   /* Trang nào thuộc mô-đun quyền nào (xem phan-quyen.html). Thiếu quyền "xem" thì ẩn menu và chặn trang. */
   var PAGE_MODULE = {
     "quan-ly-the.html": "the", "duyet-muon.html": "muon_tra", "muon-tai-quay.html": "muon_tra", "tra-sach.html": "muon_tra",
-    "quan-ly-vi-pham.html": "vi_pham", "quan-ly-sach.html": "sach", "dang-thong-bao.html": "thong_bao",
+    "quan-ly-vi-pham.html": "vi_pham", "quan-ly-sach.html": "sach", "kiem-ke.html": "sach", "in-nhan.html": "sach", "dang-thong-bao.html": "thong_bao",
     "bao-cao-thang.html": "bao_cao", "nhat-ky.html": "nhat_ky",
     "sach-dang-muon.html": "muon_online", "doc-tai-lieu.html": "tai_lieu_so"
   };
@@ -78,6 +78,7 @@
         ["muon-tai-quay.html", "book", "Mượn tại quầy"],
         ["tra-sach.html", "back", "Nhận sách trả"],
         ["quan-ly-sach.html", "shelf", "Quản lý sách"],
+        ["kiem-ke.html", "shelf", "Kiểm kê kho"],
         ["quan-ly-vi-pham.html", "alert", "Vi phạm và tiền phạt"],
         ["dang-thong-bao.html", "news", "Đăng thông báo"],
         ["bao-cao-thang.html", "chart", "Báo cáo tháng"],
@@ -198,7 +199,11 @@
   function blockPage() {
     var main = document.getElementById("main");
     if (!main) return;
-    var box = main.querySelector(".qlt-shell") || main.querySelector(".container") || main;
+    /* Dải tiêu đề đầu trang (.page-head) cũng ẩn đi; khung nội dung là .container đầu tiên nằm ngoài dải đó */
+    Array.prototype.forEach.call(main.querySelectorAll(".page-head"), function (el) { el.hidden = true; });
+    var box = main.querySelector(".qlt-shell") || Array.prototype.find.call(main.querySelectorAll(".container"), function (el) {
+      return !el.closest(".page-head");
+    }) || main;
     Array.prototype.forEach.call(box.children, function (el) {
       if (!el.classList.contains("qlt-side")) { el.hidden = true; el.setAttribute("data-perm-hidden", ""); }
     });

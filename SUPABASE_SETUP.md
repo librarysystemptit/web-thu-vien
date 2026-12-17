@@ -186,3 +186,12 @@ Chạy tiếp `supabase/migrations/202612160011_gop_the_loai_khac_tai_lieu_so.sq
 Kiểm tra sau khi chạy: `select category, count(*) from public.titles group by 1 order by 1;` và `select id, title, digital_url from public.titles where digital_url is not null order by id;`
 
 Trang **Đọc tài liệu số** (`doc-tai-lieu.html`) lấy danh sách từ các đầu sách có `digital_url`; mở thẳng một tài liệu bằng `doc-tai-lieu.html?id=<mã đầu sách>`. Thêm tài liệu số mới: chép file PDF vào `tai-lieu/`, rồi thêm đầu sách ở trang Quản lý sách với đường dẫn `tai-lieu/<tên file>.pdf`.
+
+Chạy tiếp `supabase/migrations/202612170012_kiem_ke_hen_gio_quy_dinh.sql` (sau file 011). File này thêm:
+
+- **Quy định theo loại bạn đọc**: tham số số sách tối đa và thời hạn mượn riêng cho sinh viên, giảng viên, cán bộ (mặc định giảng viên 10 cuốn, 60 ngày). Áp dụng cho mượn trên web, mượn tại quầy, giao sách và giữ sách cho người đặt trước.
+- **Số liệu trên trang Nội quy, Giới thiệu, Hướng dẫn tự đổi theo tham số** (RPC `settings_public`).
+- **Hẹn giờ đăng tin**: cột `announcements.publish_at`; tin chưa tới giờ chỉ thủ thư và quản trị viên thấy.
+- **Kiểm kê kho** (`kiem-ke.html`): bảng `inventory_sessions`, `inventory_scans`; quyền thuộc mục "Quản lý sách" (xem / thêm-sửa để quét / xóa-duyệt để chốt đợt).
+
+Hai chức năng chỉ chạy trên trình duyệt, không cần migration: **In nhãn mã vạch** (`in-nhan.html`, mã vạch Code 128) và **Nhập nhiều đầu sách từ file CSV** ở trang Quản lý sách (file mẫu `mau-nhap-sach.csv`).

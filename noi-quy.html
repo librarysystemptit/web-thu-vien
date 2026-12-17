@@ -95,6 +95,13 @@
     </nav>
   </header>
 <main id="main" class="nq-page">
+  <section class="page-head page-head--page">
+    <div class="container">
+      <p class="page-head-eyebrow">Hướng dẫn</p>
+      <h1>Nội quy thư viện</h1>
+      <p class="page-head-lead">Quy định về tài khoản, thẻ thư viện, mượn, trả, gia hạn sách và xử lý vi phạm. Áp dụng cho sinh viên và giảng viên của trường.</p>
+    </div>
+  </section>
 <section class="section">
 <div class="container">
 <div class="nq-layout">
@@ -114,18 +121,13 @@
 </ul>
 </nav>
 <div class="nq-content">
-<header class="nq-head">
-<p class="eyebrow">Hướng dẫn</p>
-<h1 class="nq-title">Nội quy thư viện</h1>
-<p class="nq-lead">Quy định về tài khoản, thẻ thư viện, mượn, trả, gia hạn sách và xử lý vi phạm. Áp dụng cho sinh viên và giảng viên của trường.</p>
-</header>
 
 <section class="nq-card" id="tai-khoan" aria-labelledby="nq-1">
 <h2 id="nq-1"><span class="nq-num">1</span>Tài khoản</h2>
 <ul>
 <li>Thư viện phục vụ <strong>bạn đọc</strong> là sinh viên và giảng viên của trường. Bạn đọc tự đăng ký tài khoản bằng email do trường cấp.</li>
 <li>Khi đăng ký, nhập họ tên, email và mật khẩu (ít nhất 8 ký tự, gồm cả chữ và số). Tài khoản mới ở trạng thái <em>Chờ kích hoạt</em>; nhập mã 6 chữ số được gửi về email (hiệu lực 10 phút) để chuyển sang <em>Hoạt động</em>.</li>
-<li>Đăng nhập sai 5 lần liên tiếp, tài khoản bị khóa tạm 15 phút.</li>
+<li>Đăng nhập sai <span data-qd="login_max_fail">5</span> lần liên tiếp, tài khoản bị khóa tạm <span data-qd="login_lock_minutes">15</span> phút.</li>
 <li>Quên mật khẩu: nhập email, nhận mã xác thực rồi tự đặt mật khẩu mới.</li>
 <li>Tài khoản thủ thư do quản trị viên cấp; thủ thư và quản trị viên không tự đăng ký.</li>
 </ul>
@@ -136,12 +138,12 @@
 <ol class="nq-steps">
 <li><strong>Đăng ký trên web.</strong> Bạn đọc có tài khoản đang hoạt động gửi yêu cầu cấp thẻ.</li>
 <li><strong>Hệ thống tự kiểm tra và tự duyệt.</strong> Mã sinh viên/giảng viên không trùng người khác, loại bạn đọc khớp với email trường. Đạt thì yêu cầu chuyển ngay sang <em>Chờ thanh toán</em>; có điểm cần xem thì ở <em>Chờ duyệt</em> để thủ thư kiểm tra.</li>
-<li><strong>Thanh toán phí 20.000đ trong 7 ngày.</strong> Chuyển khoản QR thì hệ thống tự xác nhận và thẻ chuyển sang <em>Hoạt động</em> ngay (thẻ điện tử có mã QR, dùng 1 năm); hoặc nộp tiền mặt tại quầy, thủ thư kích hoạt.</li>
+<li><strong>Thanh toán phí <span data-qd="card_fee">20.000đ</span> trong <span data-qd="card_pickup_days">7</span> ngày.</strong> Chuyển khoản QR thì hệ thống tự xác nhận và thẻ chuyển sang <em>Hoạt động</em> ngay (thẻ điện tử có mã QR, dùng 1 năm); hoặc nộp tiền mặt tại quầy, thủ thư kích hoạt.</li>
 </ol>
 <ul>
-<li>Quá 7 ngày chưa thanh toán, yêu cầu tự hủy; bạn đọc có thể đăng ký lại.</li>
+<li>Quá <span data-qd="card_pickup_days">7</span> ngày chưa thanh toán, yêu cầu tự hủy; bạn đọc có thể đăng ký lại.</li>
 <li>Có thể đăng ký trực tiếp tại quầy: thủ thư nhập thông tin, thu phí, thẻ hoạt động ngay.</li>
-<li>Mất, hỏng hoặc hết hạn thẻ: đề nghị thủ thư cấp lại, phí 20.000đ; thẻ cũ không còn dùng được.</li>
+<li>Mất, hỏng hoặc hết hạn thẻ: đề nghị thủ thư cấp lại, phí <span data-qd="card_reissue_fee">20.000đ</span>; thẻ cũ không còn dùng được.</li>
 <li>Chỉ thẻ <em>Hoạt động</em> mới được mượn sách.</li>
 </ul>
 </section>
@@ -153,19 +155,19 @@
 <caption>Các mức áp dụng hiện hành</caption>
 <thead><tr><th scope="col">Nội dung</th><th scope="col">Quy định</th></tr></thead>
 <tbody>
-<tr><th scope="row">Số sách mượn tối đa</th><td>5 cuốn (tính cả sách đang giữ chờ nhận)</td></tr>
-<tr><th scope="row">Thời hạn mượn</th><td>30 ngày, chốt lúc 23:59 ngày hết hạn</td></tr>
-<tr><th scope="row">Gia hạn</th><td>Tối đa 1 lần, mỗi lần 14 ngày</td></tr>
-<tr><th scope="row">Giữ sách chờ nhận</th><td>48 giờ</td></tr>
-<tr><th scope="row">Phạt trả trễ</th><td>1.000đ / cuốn / ngày, không vượt giá bìa</td></tr>
-<tr><th scope="row">Trễ quá 30 ngày</th><td>Xử lý như mất sách</td></tr>
-<tr><th scope="row">Sách hỏng nhẹ</th><td>Phạt 30%, 40% hoặc 50% giá bìa</td></tr>
+<tr><th scope="row">Số sách mượn tối đa</th><td>Sinh viên <span data-qd="max_books">5</span> cuốn, giảng viên <span data-qd="max_books_gv">10</span> cuốn, cán bộ <span data-qd="max_books_cb">5</span> cuốn (tính cả sách đang giữ chờ nhận)</td></tr>
+<tr><th scope="row">Thời hạn mượn</th><td>Sinh viên <span data-qd="loan_days">30</span> ngày, giảng viên <span data-qd="loan_days_gv">60</span> ngày, cán bộ <span data-qd="loan_days_cb">30</span> ngày; chốt lúc 23:59 ngày hết hạn</td></tr>
+<tr><th scope="row">Gia hạn</th><td>Tối đa <span data-qd="max_renewals">1</span> lần, mỗi lần <span data-qd="renew_days">14</span> ngày</td></tr>
+<tr><th scope="row">Giữ sách chờ nhận</th><td><span data-qd="hold_hours">48</span> giờ</td></tr>
+<tr><th scope="row">Phạt trả trễ</th><td><span data-qd="fine_per_day">1.000đ</span> / cuốn / ngày, không vượt giá bìa</td></tr>
+<tr><th scope="row">Trễ quá <span data-qd="late_as_lost_days">30</span> ngày</th><td>Xử lý như mất sách</td></tr>
+<tr><th scope="row">Sách hỏng nhẹ</th><td>Phạt từ <span data-qd="damage_light_min">30</span>% đến <span data-qd="damage_light_max">50</span>% giá bìa</td></tr>
 <tr><th scope="row">Sách hỏng nặng hoặc mất</th><td>Phạt 100% giá bìa</td></tr>
-<tr><th scope="row">Số lỗi tối đa</th><td>3 lỗi; mỗi lỗi có hiệu lực 12 tháng</td></tr>
-<tr><th scope="row">Hạn nộp phạt</th><td>3 ngày kể từ ngày nhận thông báo</td></tr>
-<tr><th scope="row">Nhắc hạn trả</th><td>Trước 3 ngày, lúc 09:00</td></tr>
-<tr><th scope="row">Phí làm thẻ, cấp lại thẻ</th><td>20.000đ</td></tr>
-<tr><th scope="row">Hạn nhận thẻ</th><td>7 ngày sau khi được duyệt</td></tr>
+<tr><th scope="row">Số lỗi tối đa</th><td><span data-qd="max_strikes">3</span> lỗi; mỗi lỗi có hiệu lực <span data-qd="strike_valid_months">12</span> tháng</td></tr>
+<tr><th scope="row">Hạn nộp phạt</th><td><span data-qd="fine_pay_days">3</span> ngày kể từ ngày nhận thông báo</td></tr>
+<tr><th scope="row">Nhắc hạn trả</th><td>Trước <span data-qd="remind_days_before">3</span> ngày, qua mục Thông báo trên web</td></tr>
+<tr><th scope="row">Phí làm thẻ, cấp lại thẻ</th><td>Làm thẻ <span data-qd="card_fee">20.000đ</span>, cấp lại <span data-qd="card_reissue_fee">20.000đ</span></td></tr>
+<tr><th scope="row">Hạn thanh toán phí thẻ</th><td><span data-qd="card_pickup_days">7</span> ngày sau khi gửi yêu cầu</td></tr>
 </tbody>
 </table>
 </div>
@@ -182,12 +184,12 @@
 
 <section class="nq-card" id="muon" aria-labelledby="nq-5">
 <h2 id="nq-5"><span class="nq-num">5</span>Mượn sách</h2>
-<p><strong>Điều kiện:</strong> tài khoản và thẻ đang hoạt động, thẻ còn hạn; không bị khóa quyền mượn; không có sách quá hạn; không có khoản phạt chưa nộp; tổng số sách đang mượn, đang giữ và mượn thêm không quá 5 cuốn.</p>
+<p><strong>Điều kiện:</strong> tài khoản và thẻ đang hoạt động, thẻ còn hạn; không bị khóa quyền mượn; không có sách quá hạn; không có khoản phạt chưa nộp; tổng số sách đang mượn, đang giữ và mượn thêm không quá số cuốn tối đa (sinh viên <span data-qd="max_books">5</span>, giảng viên <span data-qd="max_books_gv">10</span>, cán bộ <span data-qd="max_books_cb">5</span>).</p>
 <h3>Mượn trước trên web</h3>
 <ol class="nq-steps">
-<li>Bạn đọc gửi yêu cầu mượn một đầu sách. Một bản sách được giữ cho bạn trong 48 giờ.</li>
+<li>Bạn đọc gửi yêu cầu mượn một đầu sách. Một bản sách được giữ cho bạn trong <span data-qd="hold_hours">48</span> giờ.</li>
 <li>Hệ thống tự kiểm tra các điều kiện trên. Đạt thì <strong>tự duyệt ngay</strong>; chưa đạt thì báo lý do và chuyển thủ thư duyệt hoặc từ chối.</li>
-<li>Bạn đọc đến quầy nhận sách. Hạn trả là ngày nhận cộng 30 ngày. Quá 48 giờ không nhận, yêu cầu tự hủy.</li>
+<li>Bạn đọc đến quầy nhận sách. Hạn trả là ngày nhận cộng số ngày mượn theo loại bạn đọc (sinh viên <span data-qd="loan_days">30</span> ngày). Quá <span data-qd="hold_hours">48</span> giờ không nhận, yêu cầu tự hủy.</li>
 </ol>
 <h3>Mượn tại quầy</h3>
 <p>Thủ thư quét thẻ và mã vạch từng cuốn. Hệ thống tự kiểm tra điều kiện; cuốn nào không hợp lệ thì báo riêng, các cuốn còn lại vẫn mượn được.</p>
@@ -205,7 +207,7 @@
 <section class="nq-card" id="gia-han" aria-labelledby="nq-7">
 <h2 id="nq-7"><span class="nq-num">7</span>Gia hạn</h2>
 <ul>
-<li>Gửi yêu cầu gia hạn <strong>trước hạn trả</strong>. Mỗi cuốn được gia hạn tối đa 1 lần, thêm 14 ngày.</li>
+<li>Gửi yêu cầu gia hạn <strong>trước hạn trả</strong>. Mỗi cuốn được gia hạn tối đa <span data-qd="max_renewals">1</span> lần, thêm <span data-qd="renew_days">14</span> ngày.</li>
 <li>Đơn đạt điều kiện được hệ thống <strong>tự duyệt</strong> ngay. Đơn vướng một trong các trường hợp sau thì báo lý do và chuyển thủ thư xem xét: đang bị khóa quyền mượn, sách đã quá hạn, đã dùng hết lượt gia hạn, đầu sách có người đặt trước, hoặc còn nợ phạt.</li>
 <li>Thủ thư duyệt yêu cầu; kết quả được thông báo cho bạn đọc.</li>
 </ul>
@@ -215,7 +217,7 @@
 <h2 id="nq-8"><span class="nq-num">8</span>Đặt trước</h2>
 <ul>
 <li>Khi mọi bản của một đầu sách đều đang được mượn, bạn đọc có thể đặt trước và vào hàng đợi.</li>
-<li>Khi có bản được trả, bản đó được giữ 48 giờ cho người đứng đầu hàng đợi. Đến nhận đúng hạn thì được mượn; tự hủy hoặc quá 48 giờ thì lượt được chuyển cho người kế tiếp.</li>
+<li>Khi có bản được trả, bản đó được giữ <span data-qd="hold_hours">48</span> giờ cho người đứng đầu hàng đợi. Đến nhận đúng hạn thì được mượn; tự hủy hoặc quá <span data-qd="hold_hours">48</span> giờ thì lượt được chuyển cho người kế tiếp.</li>
 </ul>
 </section>
 
@@ -223,18 +225,18 @@
 <h2 id="nq-9"><span class="nq-num">9</span>Vi phạm và tiền phạt</h2>
 <ul>
 <li>Mỗi <strong>lần</strong> trả trễ ghi 1 lỗi; trả nhiều cuốn trễ trong cùng một lần vẫn tính 1 lỗi.</li>
-<li>Tiền phạt mỗi cuốn trễ = 1.000đ × số ngày trễ, không vượt giá bìa. Trễ quá 30 ngày xử lý như mất sách.</li>
-<li>Sách hỏng nhẹ phạt 30 đến 50% giá bìa (thủ thư chọn mức); hỏng nặng hoặc mất phạt 100% giá bìa. Hỏng và mất không tính vào số lỗi.</li>
-<li>Đủ <strong>3 lỗi</strong>: tự động khóa quyền mượn (vẫn đăng nhập và tra cứu được). Thủ thư mở khóa sau khi xử lý. Mỗi lỗi tự hết hiệu lực sau 12 tháng.</li>
-<li>Nộp phạt trong 3 ngày, bằng tiền mặt tại quầy hoặc chuyển khoản qua mã QR; thủ thư xác nhận đã nhận tiền. Quá hạn nộp sẽ bị khóa quyền mượn đến khi nộp.</li>
+<li>Tiền phạt mỗi cuốn trễ = <span data-qd="fine_per_day">1.000đ</span> × số ngày trễ, không vượt giá bìa. Trễ quá <span data-qd="late_as_lost_days">30</span> ngày xử lý như mất sách.</li>
+<li>Sách hỏng nhẹ phạt <span data-qd="damage_light_min">30</span> đến <span data-qd="damage_light_max">50</span>% giá bìa (thủ thư chọn mức); hỏng nặng hoặc mất phạt 100% giá bìa. Hỏng và mất không tính vào số lỗi.</li>
+<li>Đủ <strong><span data-qd="max_strikes">3</span> lỗi</strong>: tự động khóa quyền mượn (vẫn đăng nhập và tra cứu được). Thủ thư mở khóa sau khi xử lý. Mỗi lỗi tự hết hiệu lực sau <span data-qd="strike_valid_months">12</span> tháng.</li>
+<li>Nộp phạt trong <span data-qd="fine_pay_days">3</span> ngày, bằng tiền mặt tại quầy hoặc chuyển khoản qua mã QR; thủ thư xác nhận đã nhận tiền. Quá hạn nộp sẽ bị khóa quyền mượn đến khi nộp.</li>
 </ul>
 </section>
 
 <section class="nq-card" id="thong-bao" aria-labelledby="nq-10">
 <h2 id="nq-10"><span class="nq-num">10</span>Thông báo</h2>
 <ul>
-<li>Thư viện nhắc hạn trả trước 3 ngày, lúc 09:00, qua email và thông báo trên web.</li>
-<li>Bạn đọc cũng nhận thông báo khi: yêu cầu mượn hoặc gia hạn được duyệt, bị từ chối; có vi phạm mới (kèm số lỗi hiện có trên 3); khoản phạt sắp đến hạn; thẻ được duyệt, kích hoạt, khóa hoặc cấp lại.</li>
+<li>Thư viện nhắc hạn trả trước <span data-qd="remind_days_before">3</span> ngày qua mục Thông báo trên web.</li>
+<li>Bạn đọc cũng nhận thông báo khi: yêu cầu mượn hoặc gia hạn được duyệt, bị từ chối; có vi phạm mới (kèm số lỗi hiện có trên <span data-qd="max_strikes">3</span>); khoản phạt sắp đến hạn; thẻ được duyệt, kích hoạt, khóa hoặc cấp lại.</li>
 </ul>
 </section>
 
@@ -315,5 +317,6 @@
 <script src="js/store.js"></script>
 <script src="js/main.js"></script>
 <script src="js/account-nav.js"></script>
+<script src="js/quy-dinh.js"></script>
 </body>
 </html>
