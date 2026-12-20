@@ -195,3 +195,10 @@ Chạy tiếp `supabase/migrations/202612170012_kiem_ke_hen_gio_quy_dinh.sql` (s
 - **Kiểm kê kho** (`kiem-ke.html`): bảng `inventory_sessions`, `inventory_scans`; quyền thuộc mục "Quản lý sách" (xem / thêm-sửa để quét / xóa-duyệt để chốt đợt).
 
 Hai chức năng chỉ chạy trên trình duyệt, không cần migration: **In nhãn mã vạch** (`in-nhan.html`, mã vạch Code 128) và **Nhập nhiều đầu sách từ file CSV** ở trang Quản lý sách (file mẫu `mau-nhap-sach.csv`).
+
+Chạy tiếp `supabase/migrations/202612200013_su_kien_dang_ky.sql` (sau file 012). File này:
+
+- Thêm thời gian diễn ra, địa điểm, số chỗ cho tin loại "Sự kiện" (`announcements.event_at`, `location`, `capacity`).
+- Thêm bảng `event_registrations`: bạn đọc đăng ký tham gia sự kiện (1–4 chỗ), hủy đăng ký; thủ thư xem danh sách người đăng ký ở trang Đăng thông báo.
+- Mục Sự kiện ở trang chủ lấy 4 sự kiện sắp diễn ra từ đây; thêm 4 sự kiện mẫu (ngày tính từ lúc chạy file).
+- Sao lưu và phục hồi kèm danh sách đăng ký sự kiện.

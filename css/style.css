@@ -1418,6 +1418,9 @@ section[tabindex="-1"]:focus { outline: none; }
   border-bottom: 1px solid var(--line);
 }
 .event:first-child { border-top: 1px solid var(--line); }
+.event--empty { display: block; }
+.event--empty a { color: var(--primary); font-weight: 600; }
+.event-meta .event-mine { color: var(--primary); }
 .event-date {
   position: relative;
   display: grid;

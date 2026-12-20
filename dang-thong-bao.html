@@ -144,6 +144,21 @@
                 <label class="dtb-label" for="dtb-input-content">Nội dung</label>
                 <textarea class="dtb-textarea" id="dtb-input-content" rows="4" placeholder="Nhập nội dung thông báo..." required></textarea>
               </div>
+              <div class="dtb-form-group dtb-event-box" id="dtb-event-box" hidden>
+                <div>
+                  <label class="dtb-label" for="dtb-event-at">Thời gian diễn ra</label>
+                  <input class="dtb-input" id="dtb-event-at" type="datetime-local">
+                </div>
+                <div>
+                  <label class="dtb-label" for="dtb-location">Địa điểm</label>
+                  <input class="dtb-input" id="dtb-location" type="text" maxlength="120" placeholder="Ví dụ: Phòng đọc tầng 2">
+                </div>
+                <div>
+                  <label class="dtb-label" for="dtb-capacity">Số chỗ (để trống nếu không giới hạn)</label>
+                  <input class="dtb-input" id="dtb-capacity" type="number" min="1" max="2000" step="1">
+                </div>
+                <p class="dtb-hint m-0">Sự kiện hiện ở mục Sự kiện trên trang chủ; bạn đọc đăng ký tham gia ở trang chi tiết tin.</p>
+              </div>
               <div class="dtb-form-group">
                 <label class="dtb-check"><input type="checkbox" id="dtb-schedule"> Hẹn giờ đăng</label>
                 <div id="dtb-schedule-box" hidden>
@@ -261,6 +276,12 @@
       var schedBox = document.getElementById('dtb-schedule-box');
       var atEl = document.getElementById('dtb-publish-at');
       var armed = null;
+      var eventBox = document.getElementById('dtb-event-box');
+      var eventAtEl = document.getElementById('dtb-event-at');
+      var locationEl = document.getElementById('dtb-location');
+      var capacityEl = document.getElementById('dtb-capacity');
+      function syncEventBox() { eventBox.hidden = typeEl.value !== 'su-kien'; }
+      typeEl.addEventListener('change', syncEventBox);
 
       /* Giá trị cho ô datetime-local theo giờ máy người dùng */
       function localInput(d) {
@@ -287,6 +308,7 @@
         submitBtn.textContent = 'Đăng thông báo';
         cancelBtn.hidden = true;
         schedBox.hidden = true;
+        syncEventBox();
       }
 
       async function render() {
@@ -313,6 +335,38 @@
           }
           item.querySelector('.dtb-item-title').textContent = post.title;
           item.querySelector('.dtb-item-desc').textContent = post.content;
+          if (post.category === 'su-kien' && post.eventAt) {
+            var info = document.createElement('p');
+            info.className = 'dtb-event-info';
+            info.textContent = 'Diễn ra ' + fmtTime(post.eventAt) + ' · ' + (post.location || '') + ' · Đã đăng ký ' + (post.registered || 0) +
+              (post.capacity ? '/' + post.capacity : '') + ' chỗ (' + (post.registrations || 0) + ' người)';
+            item.querySelector('.dtb-item-desc').after(info);
+            if (post.registrations) {
+              var regBtn = document.createElement('button');
+              regBtn.type = 'button';
+              regBtn.className = 'dtb-btn dtb-btn--secondary dtb-reg-btn';
+              regBtn.textContent = 'Danh sách đăng ký';
+              var regBox = document.createElement('div');
+              regBox.className = 'dtb-reg-list';
+              regBox.hidden = true;
+              regBtn.addEventListener('click', async function () {
+                if (!regBox.hidden) { regBox.hidden = true; regBtn.textContent = 'Danh sách đăng ký'; return; }
+                var rr = await LS.eventRegistrations(post.id);
+                if (!rr.ok) { say(false, rr.msg); return; }
+                var rows = rr.data.map(function (x, i) {
+                  return '<tr><td>' + (i + 1) + '</td><td></td><td></td><td></td><td>' + x.seats + '</td></tr>';
+                }).join('');
+                regBox.innerHTML = '<table><thead><tr><th>#</th><th>Họ tên</th><th>Email</th><th>Điện thoại</th><th>Số chỗ</th></tr></thead><tbody>' + rows + '</tbody></table>';
+                regBox.querySelectorAll('tbody tr').forEach(function (tr, i) {
+                  var x = rr.data[i], td = tr.children;
+                  td[1].textContent = x.name || ''; td[2].textContent = x.email || ''; td[3].textContent = x.phone || '—';
+                });
+                regBox.hidden = false;
+                regBtn.textContent = 'Ẩn danh sách đăng ký';
+              });
+              info.after(regBtn, regBox);
+            }
+          }
           var del = item.querySelector('[data-del]');
           del.textContent = armed === post.id ? 'Bấm lần nữa để xóa' : 'Xóa';
           item.querySelector('[data-edit]').addEventListener('click', function () {
@@ -320,6 +374,10 @@
             titleEl.value = post.title;
             typeEl.value = post.category;
             contentEl.value = post.content;
+            eventAtEl.value = post.eventAt ? localInput(new Date(post.eventAt)) : '';
+            locationEl.value = post.location || '';
+            capacityEl.value = post.capacity || '';
+            syncEventBox();
             schedEl.checked = !!post.scheduled;
             editIdEl.dataset.scheduled = post.scheduled ? '1' : '';
             schedBox.hidden = !post.scheduled;
@@ -352,11 +410,19 @@
         } else if (editIdEl.value && editIdEl.dataset.scheduled === '1') {
           publishAt = new Date().toISOString();   // bỏ hẹn giờ khi sửa: đăng ngay
         }
+        var eventAt = null, cap = null;
+        if (typeEl.value === 'su-kien') {
+          if (!eventAtEl.value) { say(false, 'Vui lòng chọn thời gian diễn ra sự kiện.'); eventAtEl.focus(); return; }
+          if (!locationEl.value.trim()) { say(false, 'Vui lòng nhập địa điểm tổ chức.'); locationEl.focus(); return; }
+          if (capacityEl.value && !(Number(capacityEl.value) >= 1 && Number(capacityEl.value) <= 2000)) { say(false, 'Số chỗ từ 1 đến 2000, hoặc để trống.'); capacityEl.focus(); return; }
+          eventAt = new Date(eventAtEl.value).toISOString();
+          cap = capacityEl.value ? Number(capacityEl.value) : null;
+        }
         submitBtn.disabled = true;
         var r = await LS.saveAnnouncement({
           id: editIdEl.value ? Number(editIdEl.value) : null,
           title: titleEl.value.trim(), category: typeEl.value, content: contentEl.value.trim(),
-          publishAt: publishAt
+          publishAt: publishAt, eventAt: eventAt, location: locationEl.value.trim(), capacity: cap
         });
         submitBtn.disabled = false;
         say(r.ok, r.ok ? r.msg + (schedEl.checked ? ' Tin sẽ tự hiện ở trang Tin tức khi tới giờ.' : ' Tin đã hiện ở trang Tin tức.') : r.msg);
