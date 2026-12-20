@@ -9,7 +9,7 @@
 3. Điền URL và anon key của project vào `js/supabase-config.js`.
 4. Mở website:
    - Trên máy: chạy `python3 -m http.server 8000` trong thư mục repo rồi mở `http://localhost:8000`. Không mở trực tiếp file `index.html` vì trình duyệt chặn gọi Supabase từ `file://`.
-   - Bản demo: bật GitHub Pages cho nhánh chính (Settings → Pages).
+   - Bản demo: [mở website](https://librarysystemptit.github.io/web-thu-vien/). GitHub Pages được bật cho nhánh chính (Settings → Pages).
 
 Chi tiết cấu hình Supabase (Auth, email, OTP demo, RLS) xem `SUPABASE_SETUP.md`.
 
