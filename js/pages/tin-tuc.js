@@ -21,6 +21,20 @@
     t.textContent = window.Store.fmtDate(post.createdAt);
     t.setAttribute("datetime", String(post.createdAt).slice(0, 10));
     box.append(badge, t);
+    /* Tin sự kiện: thêm thời gian diễn ra và địa điểm */
+    if (post.category === "su-kien" && post.eventAt) {
+      var E = window.LibraryEvents, d = E.parts(post.eventAt);
+      var when = document.createElement("span");
+      when.className = "tt-event-when" + (E.isUpcoming(post) ? "" : " is-past");
+      when.textContent = (E.isUpcoming(post) ? "Diễn ra " : "Đã diễn ra ") + d.time + " " + d.date + (post.location ? " · " + post.location : "");
+      box.appendChild(when);
+      if (post.mySeats && E.isUpcoming(post)) {
+        var mine = document.createElement("span");
+        mine.className = "tt-event-mine";
+        mine.textContent = "Đã đăng ký " + post.mySeats + " chỗ";
+        box.appendChild(mine);
+      }
+    }
     return box;
   }
   function short(text) {
@@ -95,6 +109,7 @@
       p.textContent = para.trim();
       box.appendChild(p);
     });
+    if (post.category === "su-kien" && post.eventAt) box.appendChild(window.LibraryEvents.registerBox(post));
     if (post.author) {
       var by = document.createElement("p");
       by.className = "tt-by";
@@ -111,7 +126,9 @@
     });
   });
 
-  window.LibraryServices.listAnnouncements().then(function (res) {
+  (window.Auth && window.Auth.ready ? window.Auth.ready : Promise.resolve()).then(function () {
+    return window.LibraryServices.listAnnouncements();
+  }).then(function (res) {
     if (!res.ok) {
       listEl.removeAttribute("aria-busy");
       listEl.innerHTML = '<p class="text-danger"></p>';

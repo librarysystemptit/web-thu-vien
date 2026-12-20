@@ -376,7 +376,11 @@
     },
     /* Tin tức */
     listAnnouncements: async function () {
-      try { return result(true, "", await window.Supabase.rpcPublic("announcement_list")); }
+      try {
+        /* Đã đăng nhập thì gọi kèm tài khoản để biết mình đã đăng ký sự kiện nào */
+        var signedIn = window.Auth && window.Auth.current && window.Auth.current();
+        return result(true, "", signedIn ? await window.Supabase.rpc("announcement_list", {}) : await window.Supabase.rpcPublic("announcement_list"));
+      }
       catch (error) { return result(false, "Không tải được tin tức từ Supabase.", null); }
     },
     /* Thủ thư: gọi kèm đăng nhập để thấy cả tin hẹn giờ chưa đăng */
@@ -385,12 +389,19 @@
       catch (error) { return result(false, "Không tải được tin tức từ Supabase.", null); }
     },
     saveAnnouncement: function (f) {
-      var args = { p_id: f.id || null, p_title: f.title, p_category: f.category, p_content: f.content, p_publish_at: f.publishAt || null };
+      var args = { p_id: f.id || null, p_title: f.title, p_category: f.category, p_content: f.content, p_publish_at: f.publishAt || null,
+        p_event_at: f.eventAt || null, p_location: f.location || null, p_capacity: f.capacity || null };
       var later = f.publishAt && new Date(f.publishAt) > new Date();
       return deskAction("announcement_save", args,
         later ? "Đã hẹn giờ đăng tin lúc " + new Date(f.publishAt).toLocaleString("vi-VN", { hour: "2-digit", minute: "2-digit", day: "2-digit", month: "2-digit", year: "numeric" }) + "."
           : (f.id ? "Đã lưu thay đổi." : "Đã đăng thông báo."));
     },
+    /* Sự kiện: đăng ký tham gia, hủy, danh sách người đăng ký (thủ thư) */
+    eventRegister: function (id, seats) {
+      return deskAction("event_register", { p_id: id, p_seats: seats }, "Đã đăng ký " + seats + " chỗ. Thông báo xác nhận đã gửi vào mục Thông báo của bạn.");
+    },
+    eventCancel: function (id) { return deskAction("event_cancel", { p_id: id }, "Đã hủy đăng ký."); },
+    eventRegistrations: function (id) { return deskAction("event_registrations_list", { p_id: id }, ""); },
     /* Tham số công khai cho trang Nội quy, Giới thiệu, Hướng dẫn */
     publicSettings: async function () {
       try { return result(true, "", await window.Supabase.rpcPublic("settings_public")); }

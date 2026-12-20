@@ -289,3 +289,28 @@ a.qls-btn { display: inline-flex; align-items: center; text-decoration: none; }
 .dtb-hint { margin: .35rem 0 0; font-size: .85rem; color: var(--ink-3); }
 .dtb-badge--scheduled { background: #f7ecd2; color: #7a5410; margin-right: .35rem; }
 .dtb-item--scheduled { border-style: dashed; }
+
+/* Tin tức: sự kiện và khung đăng ký tham gia */
+.tt-event-when { font-weight: 600; color: var(--primary); }
+.tt-event-when.is-past { color: var(--ink-3); font-weight: 500; }
+.tt-event-mine { background: #e7f1e3; color: #2f6b2a; border-radius: 999px; padding: .1rem .6rem; font-weight: 600; font-size: .8rem; }
+.ev-register { margin: 1.5rem 0 1rem; padding: 1.25rem 1.4rem; border: 1px solid var(--line); border-left: 4px solid var(--primary); border-radius: 14px; background: var(--paper); }
+.ev-title { font-size: 1.05rem; font-weight: 700; margin: 0 0 .6rem; }
+.ev-info { list-style: none; margin: 0 0 1rem; padding: 0; display: grid; gap: .3rem; }
+.ev-note { margin: 0 0 .75rem; color: var(--ink-2); }
+.ev-note--ok { color: #2f6b2a; }
+.ev-form { display: flex; flex-wrap: wrap; align-items: flex-end; gap: .6rem; }
+.ev-form .form-label { width: 100%; margin: 0; font-weight: 600; }
+.ev-form .form-select { width: 90px; }
+.ev-msg { margin: .75rem 0 0; font-weight: 600; }
+.ev-msg.is-ok { color: #2f6b2a; }
+.ev-msg.is-error { color: #b3261e; }
+
+/* Đăng thông báo: thông tin sự kiện, danh sách đăng ký */
+.dtb-event-box { display: grid; gap: .75rem; padding: .9rem 1rem; border: 1px dashed var(--line); border-radius: 12px; background: var(--paper); }
+.dtb-event-box[hidden] { display: none; }
+.dtb-event-info { margin: .35rem 0 0; font-size: .88rem; color: var(--ink-2); }
+.dtb-reg-btn { margin-top: .4rem; }
+.dtb-reg-list { margin: .6rem 0 0; font-size: .88rem; }
+.dtb-reg-list table { width: 100%; border-collapse: collapse; }
+.dtb-reg-list th, .dtb-reg-list td { text-align: left; padding: .35rem .5rem; border-bottom: 1px solid var(--line); }
