@@ -210,9 +210,6 @@
     statusOpen.hidden = true; // thông tin thẻ đã hiện ngay trên trang
     if (card) {
       $("ct-title").textContent = "Thẻ thư viện của tôi";
-      $("ct-lead").textContent = card.status === "Hoạt động"
-        ? "Thẻ đang hoạt động. Mang thẻ hoặc mã QR đến quầy khi mượn, trả sách."
-        : "Theo dõi trạng thái yêu cầu thẻ của bạn.";
       $("ct-form-title").textContent = "Thông tin thẻ";
       $("ct-fee-row").hidden = true;
       $("ct-locked").hidden = true;
