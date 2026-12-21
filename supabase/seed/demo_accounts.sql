@@ -20,6 +20,7 @@ begin
     select * from (values
       -- email,                          mật khẩu,      họ tên,              vai trò,  mã SV,   loại bạn đọc, SĐT,          đã kích hoạt, thẻ
       ('a.tv@student.school.edu.vn',     'Docgia@123',  'Trần Văn A',        'bandoc', 'SV001', 'Sinh viên',  '0901000001', true,  'Hoạt động'),
+      ('b.lt@school.edu.vn',             'Docgia@123',  'Lê Thị B',          'bandoc', 'GV001', 'Giảng viên', '0901000002', true,  'Hoạt động'),
       ('e.dv@student.school.edu.vn',     'Docgia@123',  'Đỗ Văn E',          'bandoc', 'SV005', 'Sinh viên',  '0901000005', true,  'Chờ duyệt'),
       ('d.vt@student.school.edu.vn',     'Docgia@123',  'Võ Thị D',          'bandoc', 'SV004', 'Sinh viên',  '0901000004', false, null),
       ('c.pv@student.school.edu.vn',     'Docgia@123',  'Phạm Văn C',        'bandoc', 'SV003', 'Sinh viên',  '0901000003', true,  'Đã khóa'),
