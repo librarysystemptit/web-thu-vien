@@ -1,6 +1,0 @@
-/* Trang ho-tro.html (thủ thư): yêu cầu liên hệ của bạn đọc */
-.ht-msg { padding: 1rem 1.1rem; border-radius: var(--radius-sm); background: var(--paper); border: 1px solid var(--line); white-space: pre-line; margin-bottom: 1rem; }
-.ht-reply-old { padding: .85rem 1.1rem; border-radius: var(--radius-sm); background: var(--sage-tint); border: 1px solid #c9d6bd; white-space: pre-line; margin-bottom: 1rem; }
-.ht-actions { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .85rem; }
-.ht-sender { display: block; font-weight: 600; }
-.ht-sub { display: block; color: var(--ink-3); font-size: .85rem; }

@@ -26,7 +26,6 @@
     home: '<path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/>',
     swap: '<path d="M4 7h13l-3-3M20 17H7l3 3"/>',
     shelf: '<path d="M4 4v16M9 4v16M14 6l4 14"/>',
-    chat: '<path d="M4 5h16v11H9l-5 4Z"/><path d="M8 9h8M8 12h5"/>',
     news: '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 8h10M7 12h10M7 16h6"/>',
     log: '<path d="M12 8v4l3 2"/><circle cx="12" cy="12" r="9"/>',
     back: '<path d="M9 14 4 9l5-5"/><path d="M4 9h11a5 5 0 0 1 0 10h-3"/>',
@@ -51,7 +50,6 @@
     "quan-ly-the.html": "the", "duyet-muon.html": "muon_tra", "muon-tai-quay.html": "muon_tra", "tra-sach.html": "muon_tra",
     "quan-ly-vi-pham.html": "vi_pham", "quan-ly-sach.html": "sach", "kiem-ke.html": "sach", "in-nhan.html": "sach", "dang-thong-bao.html": "thong_bao",
     "bao-cao-thang.html": "bao_cao", "nhat-ky.html": "nhat_ky",
-    "ho-tro.html": "ho_tro",
     "sach-dang-muon.html": "muon_online", "doc-tai-lieu.html": "tai_lieu_so"
   };
   var ADMIN_PAGES = [
@@ -82,7 +80,6 @@
         ["quan-ly-sach.html", "shelf", "Quản lý sách"],
         ["kiem-ke.html", "shelf", "Kiểm kê kho"],
         ["quan-ly-vi-pham.html", "alert", "Vi phạm và tiền phạt"],
-        ["ho-tro.html", "chat", "Hỗ trợ bạn đọc"],
         ["dang-thong-bao.html", "news", "Đăng thông báo"],
         ["bao-cao-thang.html", "chart", "Báo cáo tháng"],
         ["nhat-ky.html", "log", "Nhật ký thao tác"]

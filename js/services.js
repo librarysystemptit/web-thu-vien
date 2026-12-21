@@ -407,30 +407,6 @@
     inventoryClose: function (id, markMissing) {
       return deskAction("inventory_close", { p_id: id, p_mark_missing: !!markMissing }, "Đã chốt đợt kiểm kê.");
     },
-    /* Liên hệ với thủ thư (supabase/migrations/202612210015_lien_he_thu_thu.sql) */
-    supportCreate: async function (form) {
-      var args = { p_name: form.name, p_email: form.email, p_topic: form.topic, p_subject: form.subject, p_message: form.message };
-      var loggedIn = !!(window.Auth && window.Auth.current && window.Auth.current());
-      try {
-        var data = loggedIn ? await window.Supabase.rpc("support_create", args) : await window.Supabase.rpcPublic("support_create", args);
-        return result(true, "Đã gửi yêu cầu " + data.id + ". Thủ thư sẽ phản hồi " +
-          (loggedIn ? "tại mục Thông báo của bạn." : "qua email " + data.email + "."), data);
-      } catch (error) {
-        var message = String(error && error.message || "");
-        if (/could not find the function|schema cache|does not exist/i.test(message)) {
-          message = "Supabase chưa có chức năng liên hệ. Hãy chạy file supabase/migrations/202612210015_lien_he_thu_thu.sql.";
-        } else if (/fetch|network/i.test(message)) {
-          message = "Không kết nối được máy chủ. Vui lòng kiểm tra mạng hoặc gọi trực tiếp quầy thủ thư.";
-        }
-        return result(false, message || "Chưa gửi được yêu cầu. Vui lòng thử lại.", null);
-      }
-    },
-    supportMy: function () { return deskAction("support_my", {}, ""); },
-    supportList: function (status) { return deskAction("support_list", { p_status: status || null }, ""); },
-    supportReply: function (id, reply, close) {
-      return deskAction("support_reply", { p_id: id, p_reply: reply || null, p_close: !!close },
-        close ? (reply ? "Đã trả lời và đóng yêu cầu " + id + "." : "Đã đóng yêu cầu " + id + ".") : "Đã gửi câu trả lời cho yêu cầu " + id + ".");
-    },
     deleteAnnouncement: function (id) {
       return deskAction("announcement_delete", { p_id: id }, "Đã xóa tin.");
     },

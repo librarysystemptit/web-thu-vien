@@ -4,24 +4,23 @@
 <script>document.documentElement.classList.add('js')</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Tổng quan quản trị – Thư viện số</title>
-<meta name="description" content="Tổng quan hệ thống thư viện cho quản trị viên.">
+<title>Mượn sách tại quầy – Thư viện số</title>
+<meta name="description" content="Thủ thư quét thẻ và mã vạch sách để cho mượn tại quầy.">
 <meta name="theme-color" content="#f5eee1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../css/vendor/bootstrap.min.css">
-<link rel="stylesheet" href="../css/style.css">
-<link rel="stylesheet" href="../css/pages/quan-ly-the.css">
-<link rel="stylesheet" href="../css/pages/vi-pham.css">
-<link rel="stylesheet" href="../css/pages/quan-tri.css">
+<link rel="stylesheet" href="css/vendor/bootstrap.min.css">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/pages/quan-ly-the.css">
+<link rel="stylesheet" href="css/pages/vi-pham.css">
 </head>
 <body>
 <a class="skip-link" href="#main">Chuyển đến nội dung chính</a>
 <header class="site-header" data-header>
     <nav class="navbar navbar-expand-lg" aria-label="Điều hướng chính">
       <div class="container">
-        <a class="brand" href="../index.html" aria-label="Thư viện số, trang chủ">
+        <a class="brand" href="index.html" aria-label="Thư viện số, trang chủ">
           <svg class="brand-mark" viewBox="0 0 44 44" aria-hidden="true">
             <rect width="44" height="44" rx="12" fill="#7b1e2c"/>
             <g fill="none" stroke="#f5eee1" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
@@ -53,43 +52,43 @@
 
         <div class="collapse navbar-collapse" id="main-nav">
           <ul class="navbar-nav mx-lg-auto">
-            <li class="nav-item"><a class="nav-link" href="../shop.html">Tra cứu</a></li>
+            <li class="nav-item"><a class="nav-link" href="shop.html">Tra cứu</a></li>
             <li class="nav-item dropdown">
               <button class="nav-link dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">Dịch vụ</button>
               <ul class="dropdown-menu">
-                <li><a class="dropdown-item" href="../dang-ky-the.html">Thẻ thư viện</a></li>
-                <li><a class="dropdown-item" href="../shop.html">Mượn và trả sách</a></li>
-                <li><a class="dropdown-item" href="../sach-dang-muon.html">Gia hạn và đặt trước</a></li>
-                <li><a class="dropdown-item" href="../vi-pham.html">Vi phạm và tiền phạt</a></li>
+                <li><a class="dropdown-item" href="dang-ky-the.html">Thẻ thư viện</a></li>
+                <li><a class="dropdown-item" href="shop.html">Mượn và trả sách</a></li>
+                <li><a class="dropdown-item" href="sach-dang-muon.html">Gia hạn và đặt trước</a></li>
+                <li><a class="dropdown-item" href="vi-pham.html">Vi phạm và tiền phạt</a></li>
               </ul>
             </li>
             <li class="nav-item dropdown">
               <button class="nav-link dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">Tin tức và sự kiện</button>
               <ul class="dropdown-menu">
-                <li><a class="dropdown-item" href="../tin-tuc.html">Tin tức và thông báo</a></li>
-                <li><a class="dropdown-item" href="../tin-tuc.html?loai=su-kien">Sự kiện</a></li>
+                <li><a class="dropdown-item" href="tin-tuc.html">Tin tức và thông báo</a></li>
+                <li><a class="dropdown-item" href="tin-tuc.html?loai=su-kien">Sự kiện</a></li>
               </ul>
             </li>
             <li class="nav-item dropdown">
               <button class="nav-link dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">Hướng dẫn</button>
               <ul class="dropdown-menu">
-                <li><a class="dropdown-item" href="../huong-dan.html">Hướng dẫn sử dụng</a></li>
-                <li><a class="dropdown-item" href="../noi-quy.html">Nội quy thư viện</a></li>
-                <li><a class="dropdown-item" href="../huong-dan.html#hoi-dap">Hỏi đáp thường gặp</a></li>
+                <li><a class="dropdown-item" href="huong-dan.html">Hướng dẫn sử dụng</a></li>
+                <li><a class="dropdown-item" href="noi-quy.html">Nội quy thư viện</a></li>
+                <li><a class="dropdown-item" href="huong-dan.html#hoi-dap">Hỏi đáp thường gặp</a></li>
               </ul>
             </li>
             <li class="nav-item dropdown">
               <button class="nav-link dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">Về chúng tôi</button>
               <ul class="dropdown-menu">
-                <li><a class="dropdown-item" href="../gioi-thieu.html">Giới thiệu thư viện</a></li>
-                <li><a class="dropdown-item" href="../gioi-thieu.html#gio-mo-cua">Giờ mở cửa</a></li>
-                <li><a class="dropdown-item" href="../lien-he.html">Liên hệ</a></li>
+                <li><a class="dropdown-item" href="gioi-thieu.html">Giới thiệu thư viện</a></li>
+                <li><a class="dropdown-item" href="gioi-thieu.html#gio-mo-cua">Giờ mở cửa</a></li>
+                <li><a class="dropdown-item" href="lien-he.html">Liên hệ</a></li>
               </ul>
             </li>
           </ul>
           <div class="header-auth" aria-label="Tài khoản">
-            <a class="header-auth-link" href="../dang-nhap.html?mode=register">Đăng ký</a>
-            <a class="header-auth-link header-auth-link--primary" href="../dang-nhap.html">Đăng nhập</a>
+            <a class="header-auth-link" href="dang-nhap.html?mode=register">Đăng ký</a>
+            <a class="header-auth-link header-auth-link--primary" href="dang-nhap.html">Đăng nhập</a>
           </div>
         </div>
       </div>
@@ -98,59 +97,66 @@
 <main id="main" class="qlt-page">
   <section class="page-head page-head--page">
     <div class="container">
-      <p class="page-head-eyebrow">Quản trị hệ thống</p>
-      <h1>Tổng quan</h1>
+      <p class="page-head-eyebrow">Nghiệp vụ thủ thư</p>
+      <h1>Mượn sách tại quầy</h1>
     </div>
   </section>
   <div class="container">
     <div class="qlt-shell">
-      <nav class="qlt-side" aria-label="Menu quản trị">
-        <p class="qlt-side-title">Quản trị</p>
+      <nav class="qlt-side" aria-label="Menu thủ thư">
+        <p class="qlt-side-title">Thủ thư</p>
         <ul>
-          <li><a href="admin.html" aria-current="page">Tổng quan</a></li>
-          <li><a href="quan-ly-tai-khoan.html">Quản lý tài khoản</a></li>
-          <li><a href="phan-quyen.html">Phân quyền</a></li>
-          <li><a href="tham-so.html">Tham số hệ thống</a></li>
-          <li><a href="bao-cao.html">Báo cáo thống kê</a></li>
+          <li><a href="thu-thu.html">Tổng quan</a></li>
+          <li><a href="quan-ly-the.html">Quản lý thẻ</a></li>
+          <li><a href="duyet-muon.html">Duyệt mượn, gia hạn</a></li>
+          <li><a href="muon-tai-quay.html" aria-current="page">Mượn tại quầy</a></li>
+          <li><a href="tra-sach.html">Nhận sách trả</a></li>
+          <li><a href="quan-ly-vi-pham.html">Vi phạm và tiền phạt</a></li>
+          <li><a href="quan-ly-sach.html">Quản lý sách</a></li>
+          <li><a href="kiem-ke.html">Kiểm kê kho</a></li>
+          <li><a href="dang-thong-bao.html">Đăng thông báo</a></li>
+          <li><a href="bao-cao-thang.html">Báo cáo tháng</a></li>
           <li><a href="nhat-ky.html">Nhật ký thao tác</a></li>
-          <li><a href="sao-luu.html">Sao lưu, phục hồi</a></li>
-        </ul>
-        <p class="qlt-side-title qlt-side-title--gap">Nghiệp vụ</p>
-        <ul>
-          <li><a href="../thu-thu/thu-thu.html">Trang thủ thư</a></li>
         </ul>
       </nav>
 
-      <div id="ad-root" hidden>
-        <div class="qlt-alert" id="ad-alert" role="status" hidden></div>
-        <form class="qt-filter" id="ad-filter" novalidate>
-          <div><label class="qlt-label" for="ad-from">Từ ngày</label><input class="form-control" type="date" id="ad-from" required></div>
-          <div><label class="qlt-label" for="ad-to">Đến ngày</label><input class="form-control" type="date" id="ad-to" required></div>
-          <div class="qt-quick" role="group" aria-label="Chọn nhanh">
-            <button class="btn btn-outline-ink btn-sm" type="button" data-range="7">7 ngày</button>
-            <button class="btn btn-outline-ink btn-sm" type="button" data-range="30">30 ngày</button>
-            <button class="btn btn-outline-ink btn-sm" type="button" data-range="month">Tháng này</button>
-          </div>
-          <button class="btn btn-primary" type="submit">Xem số liệu</button>
-        </form>
-        <section class="qlt-card mb-3" aria-labelledby="ad-now-h"><h2 class="bc-h3" id="ad-now-h">Hiện tại</h2><div class="qt-stats" id="ad-now"></div></section>
-        <section class="qlt-card mb-3" aria-labelledby="ad-period-h"><h2 class="bc-h3" id="ad-period-h">Trong kỳ <span class="qlt-sub qt-inline" id="ad-range-label"></span></h2>
-          <div class="qt-stats" id="ad-period"></div>
-          <h3 class="bc-h4">Lượt mượn và trả</h3>
-          <div class="qt-legend" aria-hidden="true"><span><i class="qt-key qt-key--a"></i>Lượt mượn</span><span><i class="qt-key qt-key--b"></i>Lượt trả</span></div>
-          <div class="qt-chart" id="ad-chart"></div>
-          <details class="qt-details"><summary>Xem bảng số liệu</summary><div class="qlt-table-wrap" id="ad-chart-table"></div></details>
+      <div id="mq-root" hidden>
+        <div class="qlt-alert" id="mq-alert" role="status" hidden></div>
+
+        <section class="qlt-card mb-4" aria-labelledby="mq-s1">
+          <h2 class="qlvp-h2" id="mq-s1">1. Bạn đọc</h2>
+          <form class="mq-row" id="mq-find" novalidate>
+            <label class="visually-hidden" for="mq-code">Mã thẻ, mã sinh viên hoặc email</label>
+            <input class="form-control" id="mq-code" type="text" placeholder="Quét thẻ hoặc nhập mã thẻ (TH0010), mã sinh viên (SV001), email" autocomplete="off">
+            <button class="btn btn-primary" type="submit">Tìm bạn đọc</button>
+          </form>
+          <div id="mq-reader" class="mq-reader" hidden></div>
         </section>
-        <div class="qt-two">
-          <section class="qlt-card" aria-labelledby="ad-top-h"><h2 class="bc-h3" id="ad-top-h">5 sách được mượn nhiều nhất</h2><div id="ad-top"></div></section>
-          <section class="qlt-card" aria-labelledby="ad-late-h"><h2 class="bc-h3" id="ad-late-h">5 bạn đọc trễ hạn lâu nhất</h2><div id="ad-late"></div></section>
-        </div>
+
+        <section class="qlt-card mb-4" id="mq-step2" aria-labelledby="mq-s2" hidden>
+          <h2 class="qlvp-h2" id="mq-s2">2. Sách mượn</h2>
+          <form class="mq-row" id="mq-add" novalidate>
+            <label class="visually-hidden" for="mq-barcode">Mã vạch sách</label>
+            <input class="form-control" id="mq-barcode" type="text" placeholder="Quét hoặc nhập mã vạch, ví dụ BC0002, rồi Enter" autocomplete="off">
+            <button class="btn btn-outline-ink" type="submit">Thêm</button>
+          </form>
+          <ul class="mq-chips" id="mq-list" aria-live="polite"></ul>
+          <button class="btn btn-primary" type="button" id="mq-submit" disabled>Xác nhận cho mượn</button>
+        </section>
+
+        <section class="qlt-card" id="mq-result-card" aria-labelledby="mq-s3" hidden>
+          <h2 class="qlvp-h2" id="mq-s3">Kết quả</h2>
+          <div class="qlt-table-wrap"><table class="qlt-table">
+            <thead><tr><th scope="col">Mã vạch</th><th scope="col">Sách</th><th scope="col">Kết quả</th></tr></thead>
+            <tbody id="mq-result"></tbody>
+          </table></div>
+        </section>
       </div>
 
-      <div class="qlt-denied" id="ad-denied" hidden>
-        <h1 class="qlt-title">Chỉ dành cho quản trị viên</h1>
-        <p class="qlt-lead">Vui lòng đăng nhập bằng tài khoản quản trị viên.</p>
-        <a class="btn btn-primary" href="../dang-nhap.html?next=admin.html">Đăng nhập</a>
+      <div class="qlt-denied" id="mq-denied" hidden>
+        <h1 class="qlt-title">Chỉ dành cho thủ thư</h1>
+        <p class="qlt-lead">Vui lòng đăng nhập bằng tài khoản thủ thư.</p>
+        <a class="btn btn-primary" href="dang-nhap.html?next=muon-tai-quay.html">Đăng nhập</a>
       </div>
     </div>
   </div>
@@ -164,7 +170,7 @@
       <div class="container">
         <div class="footer-grid" id="visit">
           <div>
-            <a class="brand" href="../index.html" aria-label="Thư viện số, trang chủ">
+            <a class="brand" href="index.html" aria-label="Thư viện số, trang chủ">
               <svg class="brand-mark" viewBox="0 0 44 44" aria-hidden="true">
             <rect width="44" height="44" rx="12" fill="#7b1e2c"/>
             <g fill="none" stroke="#f5eee1" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
@@ -189,11 +195,11 @@
           <div class="footer-col">
             <h2>Thư viện</h2>
             <ul class="footer-links">
-              <li><a href="../tin-tuc.html">Tin tức và thông báo</a></li>
-              <li><a href="../gioi-thieu.html">Giới thiệu thư viện</a></li>
-              <li><a href="../noi-quy.html">Nội quy thư viện</a></li>
-              <li><a href="../huong-dan.html">Hướng dẫn sử dụng</a></li>
-              <li><a href="../lien-he.html">Liên hệ</a></li>
+              <li><a href="tin-tuc.html">Tin tức và thông báo</a></li>
+              <li><a href="gioi-thieu.html">Giới thiệu thư viện</a></li>
+              <li><a href="noi-quy.html">Nội quy thư viện</a></li>
+              <li><a href="huong-dan.html">Hướng dẫn sử dụng</a></li>
+              <li><a href="lien-he.html">Liên hệ</a></li>
             </ul>
           </div>
           <div class="footer-col">
@@ -221,14 +227,14 @@
       </div>
     </div>
   </footer>
-<script src="../js/vendor/bootstrap.bundle.min.js"></script>
-<script src="../js/supabase-config.js"></script>
-<script src="../js/supabase.js"></script>
-<script src="../js/data.js"></script>
-<script src="../js/store.js"></script>
-<script src="../js/services.js"></script>
-<script src="../js/main.js"></script>
-<script src="../js/account-nav.js"></script>
-<script src="../js/pages/admin.js"></script>
+<script src="js/vendor/bootstrap.bundle.min.js"></script>
+<script src="js/supabase-config.js"></script>
+<script src="js/supabase.js"></script>
+<script src="js/data.js"></script>
+<script src="js/store.js"></script>
+<script src="js/services.js"></script>
+<script src="js/main.js"></script>
+<script src="js/account-nav.js"></script>
+<script src="js/pages/muon-tai-quay.js"></script>
 </body>
 </html>

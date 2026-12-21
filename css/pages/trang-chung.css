@@ -289,22 +289,3 @@ a.qls-btn { display: inline-flex; align-items: center; text-decoration: none; }
 .dtb-hint { margin: .35rem 0 0; font-size: .85rem; color: var(--ink-3); }
 .dtb-badge--scheduled { background: #f7ecd2; color: #7a5410; margin-right: .35rem; }
 .dtb-item--scheduled { border-style: dashed; }
-
-/* Trang Liên hệ: gửi yêu cầu cho thủ thư, danh sách yêu cầu của tôi */
-.lh-hint { color: var(--ink-3); font-size: .92rem; margin-bottom: 1rem; }
-.lh-input[readonly] { background: var(--paper); color: var(--ink-2); }
-.lh-result.is-error { background: #fbe9e7; color: #b3261e; border-color: #f2c4bf; }
-.lh-submit:disabled { opacity: .6; cursor: wait; }
-.lh-mine { margin-top: 1.25rem; }
-.lh-req { padding: 1rem 0; border-bottom: 1px solid var(--line); }
-.lh-req:last-child { border-bottom: 0; padding-bottom: 0; }
-.lh-req-head { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; }
-.lh-req-id { font-weight: 700; color: var(--ink-3); font-size: .85rem; letter-spacing: .04em; }
-.lh-req-title { font-size: 1.05rem; margin: .35rem 0 .2rem; }
-.lh-req-meta { color: var(--ink-3); font-size: .85rem; margin-bottom: .4rem; }
-.lh-req-msg { margin-bottom: .5rem; white-space: pre-line; }
-.lh-req-reply { padding: .75rem 1rem; border-radius: var(--radius-sm); background: var(--sage-tint); color: var(--ink); border: 1px solid #c9d6bd; white-space: pre-line; }
-.lh-st { display: inline-block; padding: .15rem .6rem; border-radius: 999px; font-size: .78rem; font-weight: 700; }
-.lh-st--wait { background: #f7ecd2; color: #6a4a10; }
-.lh-st--ok { background: var(--sage-tint); color: var(--sage-2); }
-.lh-st--closed { background: var(--paper-2); color: var(--ink-3); }

@@ -578,4 +578,3 @@ body.login-page-body {
   .auth-page--login .auth-form-panel { transition: none; }
   .auth-page--login .auth-promo-content.is-entering { animation: none; }
 }
-.auth-alert:focus { outline: none; }
