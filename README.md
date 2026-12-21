@@ -4,7 +4,7 @@
 
 ## Cách chạy
 
-1. Tạo project Supabase, mở **SQL Editor** và chạy lần lượt các file trong `supabase/migrations/` theo thứ tự tên file (001 → 014). Trước file 009, bật extension **pg_cron** trong Database → Extensions (có trên mọi gói, kể cả Free). Chạy lại một file nhiều lần vẫn an toàn.
+1. Tạo project Supabase, mở **SQL Editor** và chạy lần lượt các file trong `supabase/migrations/` theo thứ tự tên file (001 → 015). Trước file 009, bật extension **pg_cron** trong Database → Extensions (có trên mọi gói, kể cả Free). Chạy lại một file nhiều lần vẫn an toàn.
 2. Chạy `supabase/seed/demo_accounts.sql` để tạo tài khoản thử.
 3. Điền URL và anon key của project vào `js/supabase-config.js`.
 4. Mở website:
