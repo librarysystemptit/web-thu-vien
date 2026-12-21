@@ -18,6 +18,15 @@
     alertBox.hidden = false;
   }
   function clearAlert() { alertBox.hidden = true; alertBox.textContent = ""; }
+  /* Tài khoản bị khóa: báo lỗi, khóa luôn ô mật khẩu cũ, gợi ý đường liên hệ */
+  function showLocked(text) {
+    showAlert("error", text);
+    var link = document.createElement("a");
+    link.href = "lien-he.html";
+    link.textContent = " Liên hệ thư viện.";
+    alertBox.appendChild(link);
+    alertBox.focus();
+  }
   function mark(element, invalid) {
     element.classList.toggle("is-invalid", invalid);
     element.setAttribute("aria-invalid", invalid ? "true" : "false");
@@ -35,6 +44,8 @@
   }
 
   window.Auth.ready.then(function () {
+    var blocked = window.Auth.takeBlockedMessage && window.Auth.takeBlockedMessage();
+    if (blocked) showLocked(blocked);
     if (window.Auth.getInitializationError()) {
       showAlert("error", "Không thể khôi phục phiên đăng nhập từ Supabase. Vui lòng kiểm tra kết nối và đăng nhập lại.");
     }
@@ -73,6 +84,11 @@
     var response = await window.Auth.login(email.value, pass.value);
     submitBtn.disabled = false;
     if (!response.ok) {
+      if (response.locked || /đã bị khóa nên|ngừng sử dụng/.test(response.msg)) {
+        showLocked(response.msg);
+        pass.value = "";
+        return;
+      }
       showAlert("error", response.msg);
       if (/chưa được kích hoạt/.test(response.msg)) {
         var link = document.createElement("a");
