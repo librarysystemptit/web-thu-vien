@@ -10,7 +10,8 @@
 .tth-alert { margin: 0 0 1rem; padding: .75rem 1rem; border-radius: var(--radius-sm); background: #fbe9e7; color: #b3261e; border: 1px solid #f2c4bf; font-weight: 600; }
 
 .tth-stats { display: grid; gap: .75rem; grid-template-columns: repeat(2, minmax(0, 1fr)); }
-@media (min-width: 992px) { .tth-stats { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
+@media (min-width: 768px) { .tth-stats { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (min-width: 1200px) { .tth-stats { grid-template-columns: repeat(7, minmax(0, 1fr)); } }
 .tth-stat {
   display: flex; flex-direction: column; gap: .2rem; padding: 1rem 1.1rem;
   background: var(--card); border: 1px solid var(--line); border-radius: var(--radius-sm);

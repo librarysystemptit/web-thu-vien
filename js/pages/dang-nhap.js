@@ -22,7 +22,7 @@
   function showLocked(text) {
     showAlert("error", text);
     var link = document.createElement("a");
-    link.href = "lien-he.html";
+    link.href = "lien-he.html?van-de=tai-khoan";
     link.textContent = " Liên hệ thư viện.";
     alertBox.appendChild(link);
     alertBox.focus();
