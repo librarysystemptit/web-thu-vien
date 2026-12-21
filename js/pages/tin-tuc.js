@@ -1,4 +1,4 @@
-/* Trang tin-tuc.html: danh sách tin (announcement_list), lọc theo loại, xem chi tiết một tin (?id=). Lọc sẵn bằng ?loai=. */
+/* Trang tin-tuc.html và phần tin trên index.html: danh sách tin, lọc theo loại và xem chi tiết (?id=). */
 (function () {
   "use strict";
 
@@ -7,6 +7,7 @@
   var listEl = $("tt-list");
   var buttons = document.querySelectorAll(".tt-filter-btn");
   var params = new URLSearchParams(location.search);
+  var pagePath = location.pathname;
   var filter = LABELS[params.get("loai")] ? params.get("loai") : "all";
   var posts = [];
 
@@ -75,7 +76,7 @@
     box.innerHTML = "";
     var back = document.createElement("a");
     back.className = "tt-back";
-    back.href = "tin-tuc.html" + (post && post.category ? "?loai=" + post.category : "");
+    back.href = pagePath + (post && post.category ? "?loai=" + encodeURIComponent(post.category) : "");
     back.textContent = "← Tất cả tin " + (post ? (LABELS[post.category] || "").toLowerCase() : "");
     box.appendChild(back);
     if (!post) {
@@ -106,7 +107,11 @@
   buttons.forEach(function (btn) {
     btn.addEventListener("click", function () {
       filter = btn.getAttribute("data-filter");
-      history.replaceState(null, "", filter === "all" ? "tin-tuc.html" : "tin-tuc.html?loai=" + filter);
+      var nextParams = new URLSearchParams(location.search);
+      if (filter === "all") nextParams.delete("loai");
+      else nextParams.set("loai", filter);
+      var query = nextParams.toString();
+      history.replaceState(null, "", pagePath + (query ? "?" + query : "") + location.hash);
       apply();
     });
   });

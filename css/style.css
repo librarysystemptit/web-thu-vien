@@ -1975,6 +1975,13 @@ form.is-sent .form-fields { display: none; }
 /* Dải tiêu đề đầu trang dùng chung (cùng nền với trang Tra cứu) */
 .page-head-eyebrow { margin: 0 0 .55rem; font-size: .76rem; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: #f3d98b; }
 .page-head--page h1 { font-size: clamp(2rem, 1.5rem + 2vw, 3rem); }
+.tt-page--home > .page-head--home {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  overflow: visible;
+}
 /* Dải nằm sát thanh điều hướng như trang Tra cứu; phần nội dung bên dưới cách dải một khoảng đều nhau */
 main:has(> .page-head:first-child) { padding-top: 0 !important; margin-top: 0 !important; }
 main:has(> .page-head:first-child) > .page-head + * { margin-top: 0 !important; padding-top: 2.5rem !important; }
