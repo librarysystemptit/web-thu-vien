@@ -18,6 +18,7 @@ Chi tiết cấu hình Supabase (Auth, email, OTP demo, RLS) xem `SUPABASE_SETUP
 | Vai trò | Email | Mật khẩu | Ghi chú |
 |---|---|---|---|
 | Bạn đọc | a.tv@student.school.edu.vn | Docgia@123 | Thẻ hoạt động, có sách sắp đến hạn |
+| Bạn đọc (giảng viên) | b.lt@school.edu.vn | Docgia@123 | Thẻ hoạt động, mượn tối đa 10 cuốn, hạn 60 ngày |
 | Bạn đọc | c.pv@student.school.edu.vn | Docgia@123 | Thẻ bị khóa do 3 lỗi trả trễ |
 | Bạn đọc | e.dv@student.school.edu.vn | Docgia@123 | Thẻ chờ duyệt |
 | Bạn đọc | d.vt@student.school.edu.vn | Docgia@123 | Chưa kích hoạt (mã kích hoạt demo hiện trên màn hình) |
