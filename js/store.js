@@ -115,6 +115,16 @@
     }
   }
 
+  /* Tài khoản bị quản trị viên khóa hoặc đã xóa: dừng ngay ở bước đăng nhập */
+  var LOCKED_MSG = "Tài khoản của bạn đã bị khóa nên không thể đăng nhập. Vui lòng liên hệ thư viện (quầy thủ thư hoặc trang Liên hệ) để được hỗ trợ mở khóa.";
+  var DELETED_MSG = "Tài khoản này đã ngừng sử dụng nên không thể đăng nhập. Vui lòng liên hệ thư viện nếu cần hỗ trợ.";
+  var BLOCK_KEY = "thu-vien-dang-nhap-bi-chan";
+  function blockedMsg(status) {
+    if (status === C.USER_STATUS.LOCKED) return LOCKED_MSG;
+    if (status === C.USER_STATUS.DELETED) return DELETED_MSG;
+    return "";
+  }
+
   function authError(error) {
     var message = String(error && error.message || "");
     var normalized = message.toLowerCase();
@@ -126,7 +136,7 @@
         normalized.indexOf("invalid_credentials") !== -1) {
       return "Email hoặc mật khẩu không đúng.";
     }
-    if (normalized.indexOf("banned") !== -1) return "Tài khoản đã bị khóa. Vui lòng liên hệ thư viện.";
+    if (normalized.indexOf("banned") !== -1) return LOCKED_MSG;
     if (normalized.indexOf("chưa cấu hình supabase") !== -1) return message;
     return message || "Không thể kết nối dịch vụ tài khoản. Vui lòng thử lại.";
   }
@@ -178,6 +188,14 @@
       return currentUser ? currentUser.card : null;
     },
     getInitializationError: function () { return initializationError; },
+    /* Thông báo bị khóa để lại khi hệ thống tự đăng xuất (đọc một lần) */
+    takeBlockedMessage: function () {
+      try {
+        var msg = sessionStorage.getItem(BLOCK_KEY);
+        sessionStorage.removeItem(BLOCK_KEY);
+        return msg || "";
+      } catch (error) { return ""; }
+    },
     login: async function (email, password, options) {
       email = String(email || "").trim().toLowerCase();
       if (!email || !password) return { ok: false, msg: "Vui lòng nhập đầy đủ email và mật khẩu." };
@@ -209,8 +227,9 @@
           return { ok: false, msg: "Tài khoản chưa được kích hoạt. Vui lòng xác nhận email." };
         }
         if (user.status !== C.USER_STATUS.ACTIVE) {
-          await Auth.logout();
-          return { ok: false, msg: "Tài khoản không thể đăng nhập. Vui lòng liên hệ thư viện." };
+          await window.Supabase.signOut().catch(function () {});
+          currentUser = null;
+          return { ok: false, locked: true, msg: blockedMsg(user.status) || "Tài khoản không thể đăng nhập. Vui lòng liên hệ thư viện." };
         }
         if (!(options && options.silent)) logAuth("Đăng nhập", user);
         return {
@@ -253,6 +272,17 @@
       .then(function () {
         window.Supabase.consumeAuthCallback();
         return Auth.refresh();
+      })
+      .then(async function (user) {
+        /* Đang đăng nhập mà quản trị viên khóa hoặc xóa tài khoản: đăng xuất ngay ở lần mở trang tiếp theo
+           và đưa về trang đăng nhập kèm thông báo */
+        var msg = user ? blockedMsg(user.status) : "";
+        if (!msg) return user;
+        await window.Supabase.signOut().catch(function () {});
+        currentUser = null;
+        try { sessionStorage.setItem(BLOCK_KEY, msg); } catch (error) { /* bỏ qua */ }
+        if (!/dang-nhap\.html$/.test(window.location.pathname)) window.location.replace("dang-nhap.html");
+        return null;
       })
       .catch(function (error) {
         initializationError = error;

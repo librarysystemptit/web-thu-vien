@@ -36,6 +36,12 @@
     setNum("st-unpaid", (res.data.items || []).filter(function (v) { return v.fineStatus === C.FINE_STATUS.UNPAID; }).length);
   }
 
+  async function loadSupportStats() {
+    var res = await window.LibraryServices.supportList("Chờ xử lý");
+    if (!res.ok) return;
+    setNum("st-support", (res.data.counts || {})["Chờ xử lý"] || 0);
+  }
+
   function start() {
     var user = window.Auth && window.Auth.current();
     var ok = user && [C.ROLE.LIBRARIAN, C.ROLE.ADMIN].indexOf(user.role) !== -1 && user.status === C.USER_STATUS.ACTIVE;
@@ -46,6 +52,7 @@
     if (can("muon_tra")) loadLoanStats();
     if (can("the")) loadCardStats();
     if (can("vi_pham")) loadViolationStats();
+    if (can("ho_tro")) loadSupportStats();
   }
   (window.Auth && window.Auth.ready ? window.Auth.ready : Promise.resolve()).then(start, start);
 })();
