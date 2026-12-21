@@ -15,6 +15,7 @@
 
   <link rel="stylesheet" href="css/vendor/bootstrap.min.css">
   <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/pages/trang-chu.css">
 </head>
 <body>
   <a class="skip-link" href="#main">Chuyển đến nội dung chính</a>
@@ -64,12 +65,8 @@
                 <li><a class="dropdown-item" href="vi-pham.html">Vi phạm và tiền phạt</a></li>
               </ul>
             </li>
-            <li class="nav-item dropdown">
-              <button class="nav-link dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">Tin tức và sự kiện</button>
-              <ul class="dropdown-menu">
-                <li><a class="dropdown-item" href="tin-tuc.html">Tin tức và thông báo</a></li>
-                <li><a class="dropdown-item" href="tin-tuc.html?loai=su-kien">Sự kiện</a></li>
-              </ul>
+            <li class="nav-item">
+              <a class="nav-link" href="tin-tuc.html">Tin tức &amp; Sự kiện</a>
             </li>
             <li class="nav-item dropdown">
               <button class="nav-link dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">Hướng dẫn</button>
@@ -109,7 +106,7 @@
             <p class="hero-lead">Kho tài liệu phục vụ học tập và nghiên cứu; tra cứu sách, tìm tài liệu số và khám phá hoạt động thư viện.</p>
             <div class="hero-actions">
               <a class="btn btn-paper btn-lg" href="shop.html">Tra cứu sách <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-              <a class="btn btn-outline-paper btn-lg" href="#events">Sự kiện thư viện</a>
+              <a class="btn btn-outline-paper btn-lg" href="#events">Tin tức &amp; Sự kiện</a>
             </div>
           </div>
 
@@ -214,145 +211,24 @@
       </div>
     </section>
 
-    <!-- ============================ EVENTS ============================ -->
-    <section class="section" id="events" aria-labelledaria-label="events-title">
+    <!-- ============================ NEWS & EVENTS ============================ -->
+    <section class="section" id="events" aria-labelledby="home-news-title">
       <div class="container">
         <div class="section-head section-head--row reveal">
           <div>
-            <p class="eyebrow">Sự kiện</p>
-            <h2 class="section-title" id="events-title">Hoạt động, hội thảo và chia sẻ</h2>
-            <p class="section-lead">Theo dõi hoạt động, buổi chia sẻ và chương trình học tập được tổ chức tại thư viện.</p>
+            <p class="eyebrow">Cập nhật thư viện</p>
+            <h2 class="section-title" id="home-news-title">Tin tức &amp; Sự kiện</h2>
+            <p class="section-lead">Theo dõi những thông báo, đầu sách mới và hoạt động mới nhất của thư viện.</p>
           </div>
-          <a class="link-arrow" href="tin-tuc.html?loai=su-kien">Xem lịch sự kiện <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <a class="link-arrow" href="tin-tuc.html">Xem tất cả tin tức <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         </div>
-        <div class="row gy-5 gx-lg-5">
-          <div class="col-lg-7">
-            <ol class="event-list">
-              <li class="event">
-                <div class="event-date" aria-hidden="true"><span class="event-month">Oct</span><span class="event-day">1</span><span class="event-dow">Thu</span></div>
-                <div>
-                  <p class="event-type">Gặp gỡ tác giả <span class="visually-hidden">vào Thứ Năm, 1 tháng 10, lúc 19:00</span></p>
-                  <h3 class="event-title">Ada Merriweather trò chuyện cùng bạn đọc</h3>
-                  <p class="event-desc">Tác giả <em>The Lantern Keepers</em> chia sẻ về ngọn hải đăng, tình chị em và nhật ký suốt bốn thập niên cùng Hattie Brennan, sau đó ký tặng sách.</p>
-                  <ul class="event-meta">
-                    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/></svg>7:00pm</li>
-                    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg>The reading room</li>
-                    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5A2.5 2.5 0 0 0 5.5 6h13A2.5 2.5 0 0 0 21 8.5v1.5a2 2 0 0 0 0 4v1.5a2.5 2.5 0 0 0-2.5 2.5h-13A2.5 2.5 0 0 0 3 15.5V14a2 2 0 0 0 0-4Z"/><path d="M14.5 6.5v11" stroke-dasharray="1.5 2.2"/></svg>Miễn phí, cần đăng ký chỗ</li>
-                  </ul>
-                </div>
-                <button type="button" class="btn btn-outline-ink btn-sm" data-bs-toggle="modal" data-bs-target="#reserve" data-event="Ada Merriweather trò chuyện cùng bạn đọc" data-when="Thứ Năm, 1 tháng 10, 19:00">Xem chi tiết<span class="visually-hidden"> buổi trò chuyện với Ada Merriweather</span></button>
-              </li>
-              <li class="event">
-                <div class="event-date" aria-hidden="true"><span class="event-month">Oct</span><span class="event-day">10</span><span class="event-dow">Sat</span></div>
-                <div>
-                  <p class="event-type">Giờ kể chuyện <span class="visually-hidden">vào Thứ Bảy, 10 tháng 10, lúc 10:30</span></p>
-                  <h3 class="event-title">Kể chuyện cùng Hazel Ottaway</h3>
-                  <p class="event-desc">Hazel đọc <em>Pip and the Paper Moon</em>, sau đó hướng dẫn gấp mặt trăng bằng giấy để mang về. Phù hợp với trẻ 3 đến 6 tuổi, phụ huynh đồng hành.</p>
-                  <ul class="event-meta">
-                    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/></svg>10:30am</li>
-                    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Children&rsquo;s corner</li>
-                    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5A2.5 2.5 0 0 0 5.5 6h13A2.5 2.5 0 0 0 21 8.5v1.5a2 2 0 0 0 0 4v1.5a2.5 2.5 0 0 0-2.5 2.5h-13A2.5 2.5 0 0 0 3 15.5V14a2 2 0 0 0 0-4Z"/><path d="M14.5 6.5v11" stroke-dasharray="1.5 2.2"/></svg>Miễn phí</li>
-                  </ul>
-                </div>
-                <button type="button" class="btn btn-outline-ink btn-sm" data-bs-toggle="modal" data-bs-target="#reserve" data-event="Kể chuyện cùng Hazel Ottaway" data-when="Thứ Bảy, 10 tháng 10, 10:30">Xem chi tiết<span class="visually-hidden"> buổi kể chuyện cùng Hazel Ottaway</span></button>
-              </li>
-              <li class="event">
-                <div class="event-date" aria-hidden="true"><span class="event-month">Oct</span><span class="event-day">22</span><span class="event-dow">Thu</span></div>
-                <div>
-                  <p class="event-type">Đêm thơ <span class="visually-hidden">vào Thứ Năm, 22 tháng 10, lúc 19:30</span></p>
-                  <h3 class="event-title">Tidal Hymns: ra mắt tập thơ và diễn mở</h3>
-                  <p class="event-desc">Amadou Kessler đọc từ tập thơ đầu tay, sau đó là phần biểu diễn mở. Mỗi phần năm phút; đăng ký trong buổi tối.</p>
-                  <ul class="event-meta">
-                    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/></svg>7:30pm</li>
-                    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg>The reading room</li>
-                    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5A2.5 2.5 0 0 0 5.5 6h13A2.5 2.5 0 0 0 21 8.5v1.5a2 2 0 0 0 0 4v1.5a2.5 2.5 0 0 0-2.5 2.5h-13A2.5 2.5 0 0 0 3 15.5V14a2 2 0 0 0 0-4Z"/><path d="M14.5 6.5v11" stroke-dasharray="1.5 2.2"/></svg>25.000đ cho vé tham dự</li>
-                  </ul>
-                </div>
-                <button type="button" class="btn btn-outline-ink btn-sm" data-bs-toggle="modal" data-bs-target="#reserve" data-event="Tidal Hymns: ra mắt tập thơ và diễn mở" data-when="Thứ Năm, 22 tháng 10, 19:30">Xem chi tiết<span class="visually-hidden"> buổi ra mắt Tidal Hymns</span></button>
-              </li>
-              <li class="event">
-                <div class="event-date" aria-hidden="true"><span class="event-month">Nov</span><span class="event-day">5</span><span class="event-dow">Thu</span></div>
-                <div>
-                  <p class="event-type">Tọa đàm trinh thám <span class="visually-hidden">vào Thứ Năm, 5 tháng 11, lúc 19:00</span></p>
-                  <h3 class="event-title">Murder at the Bell &amp; Anchor</h3>
-                  <p class="event-desc">Sadie Quill và Morwenna Kite trao đổi về bí ẩn đảo, câu đố quán rượu và cách giấu manh mối ngay trước mắt.</p>
-                  <ul class="event-meta">
-                    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/></svg>7:00pm</li>
-                    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg>The Bell &amp; Anchor, Market Row</li>
-                    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5A2.5 2.5 0 0 0 5.5 6h13A2.5 2.5 0 0 0 21 8.5v1.5a2 2 0 0 0 0 4v1.5a2.5 2.5 0 0 0-2.5 2.5h-13A2.5 2.5 0 0 0 3 15.5V14a2 2 0 0 0 0-4Z"/><path d="M14.5 6.5v11" stroke-dasharray="1.5 2.2"/></svg>50.000đ kèm một đồ uống</li>
-                  </ul>
-                </div>
-                <button type="button" class="btn btn-outline-ink btn-sm" data-bs-toggle="modal" data-bs-target="#reserve" data-event="Murder at the Bell &amp; Anchor" data-when="Thứ Năm, 5 tháng 11, 19:00">Xem chi tiết<span class="visually-hidden"> buổi tọa đàm Murder at the Bell &amp; Anchor</span></button>
-              </li>
-            </ol>
-          </div>
-          <div class="col-lg-5">
-            <div class="events-aside reveal">
-              <figure class="events-photo">
-                <img src="img/events.jpg" alt="Dãy kệ sách lâu đời dưới những bóng đèn treo vàng ấm" width="1000" height="920" loading="lazy">
-              </figure>
-              <div class="events-note">
-                <h3>Đề xuất hoạt động?</h3>
-                <p>Mỗi năm thư viện tổ chức khoảng bốn mươi hoạt động cho nhà văn địa phương và nhà xuất bản nhỏ. Gửi email đến <a href="mailto:hello@example.com">hello@example.com</a> kèm thông tin chương trình.</p>
-              </div>
-              <div class="weekly">
-                <h3 class="weekly-title">Hoạt động thường kỳ</h3>
-                <ul class="weekly-list">
-                  <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5.5C5.8 4.3 8.9 4.3 12 6.3c3.1-2 6.2-2 9-.8v13c-2.8-1.2-5.9-1.2-9 .8-3.1-2-6.2-2-9-.8Z"/><path d="M12 6.3v13"/></svg><span><strong>Hoạt động cuối tuần</strong>10:30 tại góc thiếu nhi. Miễn phí, không cần đặt chỗ.</span></li>
-                  <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h13v4.5A5.5 5.5 0 0 1 11.5 19h-2A5.5 5.5 0 0 1 4 13.5V9Z"/><path d="M17 11h1.3a2.5 2.5 0 0 1 0 5H17M8 3.5v2.5M12 3.5v2.5"/></svg><span><strong>Giờ mở cửa</strong>Mở đến 21:00, có cà phê tại quán bên cạnh.</span></li>
-                </ul>
-              </div>
-            </div>
-          </div>
+        <div class="home-news-grid" data-home-news aria-live="polite" aria-busy="true">
+          <p class="home-news-state">Đang tải tin tức và sự kiện…</p>
         </div>
       </div>
     </section>
 
   </main>
-
-  <!-- ============================ RESERVE A SEAT (modal) ============================ -->
-  <div class="modal fade" id="reserve" tabindex="-1" aria-labelledaria-label="reserve-title" aria-hidden="true">
-    <div class="modal-dialog modal-dialog-centered">
-      <div class="modal-content">
-        <div class="modal-header">
-          <div>
-            <h2 class="modal-title" id="reserve-title">Xem chi tiết</h2>
-            <p class="modal-sub"><strong data-reserve-event>Buổi gặp gỡ tác giả</strong><br><span data-reserve-when></span></p>
-          </div>
-          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Đóng"></button>
-        </div>
-        <div class="modal-body">
-          <form data-validate>
-            <input type="hidden" name="event" value="">
-            <div class="form-fields">
-              <div class="mb-3">
-                <label class="form-label" for="rs-name">Họ và tên</label>
-                <input class="form-control" id="rs-name" name="name" type="text" autocomplete="name" required aria-describedaria-label="rs-name-error" data-name-field data-msg-required="Vui lòng nhập họ và tên.">
-                <span class="form-error" id="rs-name-error" data-error-for="rs-name"></span>
-              </div>
-              <div class="mb-3">
-                <label class="form-label" for="rs-email">Địa chỉ email</label>
-                <input class="form-control" id="rs-email" name="email" type="email" autocomplete="email" required aria-describedaria-label="rs-email-error" data-msg-required="Vui lòng nhập địa chỉ email.">
-                <span class="form-error" id="rs-email-error" data-error-for="rs-email"></span>
-              </div>
-              <div class="mb-4">
-                <label class="form-label" for="rs-seats">Số chỗ</label>
-                <select class="form-select" id="rs-seats" name="seats">
-                  <option>1</option><option selected>2</option><option>3</option><option>4</option>
-                </select>
-              </div>
-              <button class="btn btn-primary w-100" type="submit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5A2.5 2.5 0 0 0 5.5 6h13A2.5 2.5 0 0 0 21 8.5v1.5a2 2 0 0 0 0 4v1.5a2.5 2.5 0 0 0-2.5 2.5h-13A2.5 2.5 0 0 0 3 15.5V14a2 2 0 0 0 0-4Z"/><path d="M14.5 6.5v11" stroke-dasharray="1.5 2.2"/></svg> Đặt chỗ</button>
-            </div>
-            <div class="form-success" data-success hidden tabindex="-1" role="status">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12.2 2.8 2.8L16.2 9"/></svg>
-              <h3>Hẹn gặp bạn tại sự kiện<span data-success-name></span>.</h3>
-              <p>Chỗ của bạn cho <strong data-reserve-event></strong> được giữ đến trước giờ bắt đầu mười phút.</p>
-            </div>
-          </form>
-        </div>
-      </div>
-    </div>
-  </div>
 
   <!-- ============================ FOOTER ============================ -->
   <footer class="site-footer">
@@ -387,7 +263,7 @@
           <div class="footer-col">
             <h2>Thư viện</h2>
             <ul class="footer-links">
-              <li><a href="tin-tuc.html">Tin tức và thông báo</a></li>
+              <li><a href="tin-tuc.html">Tin tức &amp; Sự kiện</a></li>
               <li><a href="gioi-thieu.html">Giới thiệu thư viện</a></li>
               <li><a href="noi-quy.html">Nội quy thư viện</a></li>
               <li><a href="huong-dan.html">Hướng dẫn sử dụng</a></li>
@@ -437,6 +313,7 @@
   <script src="js/main.js"></script>
   <script src="js/account-nav.js"></script>
   <script src="js/services.js"></script>
+  <script src="js/pages/trang-chu-tin-tuc.js"></script>
   <script src="js/pages/trang-chu.js"></script>
 </body>
 </html>

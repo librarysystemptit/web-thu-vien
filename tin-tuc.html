@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Tin tức &amp; Thông báo — Thư viện số</title>
+  <title>Tin tức &amp; Sự kiện — Thư viện số</title>
   <script>document.documentElement.classList.add('js')</script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -59,12 +59,8 @@
                 <li><a class="dropdown-item" href="vi-pham.html">Vi phạm và tiền phạt</a></li>
               </ul>
             </li>
-            <li class="nav-item dropdown">
-              <button class="nav-link dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">Tin tức và sự kiện</button>
-              <ul class="dropdown-menu">
-                <li><a class="dropdown-item" href="tin-tuc.html">Tin tức và thông báo</a></li>
-                <li><a class="dropdown-item" href="tin-tuc.html?loai=su-kien">Sự kiện</a></li>
-              </ul>
+            <li class="nav-item">
+              <a class="nav-link" href="tin-tuc.html">Tin tức &amp; Sự kiện</a>
             </li>
             <li class="nav-item dropdown">
               <button class="nav-link dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">Hướng dẫn</button>
@@ -96,7 +92,7 @@
   <section class="page-head page-head--page">
     <div class="container">
       <p class="page-head-eyebrow">Cập nhật thư viện</p>
-      <h1 id="tt-title">Tin tức &amp; Thông báo mới nhất</h1>
+      <h1 id="tt-title">Tin tức &amp; Sự kiện</h1>
     </div>
   </section>
     <div class="container">
@@ -109,11 +105,11 @@
         <button class="tt-filter-btn" type="button" data-filter="bao-tri">Bảo trì</button>
       </div>
 
-      <section class="tt-list" id="tt-list" aria-label="Danh sách tin tức và thông báo" aria-busy="true">
+      <section class="tt-list" id="tt-list" aria-label="Danh sách tin tức và sự kiện" aria-busy="true">
         <p class="text-muted">Đang tải tin tức…</p>
       </section>
 
-      <p id="tt-empty" class="tt-empty" hidden>Không có thông báo nào thuộc danh mục đã chọn.</p>
+      <p id="tt-empty" class="tt-empty" hidden>Không có nội dung thuộc danh mục đã chọn.</p>
 
       <article class="tt-card tt-detail" id="tt-detail" hidden aria-live="polite"></article>
     </div>
@@ -151,7 +147,7 @@
           <div class="footer-col">
             <h2>Thư viện</h2>
             <ul class="footer-links">
-              <li><a href="tin-tuc.html">Tin tức và thông báo</a></li>
+              <li><a href="tin-tuc.html">Tin tức &amp; Sự kiện</a></li>
               <li><a href="gioi-thieu.html">Giới thiệu thư viện</a></li>
               <li><a href="noi-quy.html">Nội quy thư viện</a></li>
               <li><a href="huong-dan.html">Hướng dẫn sử dụng</a></li>
