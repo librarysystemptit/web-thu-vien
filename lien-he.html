@@ -125,40 +125,45 @@
         </section>
 
         <section class="lh-card" aria-labelledby="lh-form-title">
-          <h2 id="lh-form-title" class="lh-card-title">Form liên hệ</h2>
-          <div class="lh-notice" role="note">
-            <strong>Lưu ý:</strong> Đây là bản mẫu, thông tin chưa được gửi đi thực tế.
-          </div>
-
-          <form id="lh-contact-form">
+          <h2 id="lh-form-title" class="lh-card-title">Gửi yêu cầu cho thủ thư</h2>
+          <p class="lh-hint" id="lh-who">Thủ thư sẽ trả lời qua email bạn nhập. Nếu đăng nhập, câu trả lời hiện ngay tại mục Thông báo của bạn.</p>
+          <form id="lh-contact-form" novalidate>
             <div class="lh-form-group">
               <label class="lh-label" for="lh-name">Họ và tên</label>
-              <input class="lh-input" id="lh-name" name="name" type="text" placeholder="Nhập họ và tên" required>
+              <input class="lh-input" id="lh-name" name="name" type="text" maxlength="100" placeholder="Nhập họ và tên" autocomplete="name" required>
             </div>
-
             <div class="lh-form-group">
               <label class="lh-label" for="lh-email">Email</label>
-              <input class="lh-input" id="lh-email" name="email" type="email" placeholder="example@school.edu.vn" required>
+              <input class="lh-input" id="lh-email" name="email" type="email" maxlength="150" placeholder="example@school.edu.vn" autocomplete="email" required>
             </div>
-
+            <div class="lh-form-group">
+              <label class="lh-label" for="lh-topic">Vấn đề cần hỗ trợ</label>
+              <select class="lh-input" id="lh-topic" name="topic" required>
+                <option value="Thẻ thư viện">Thẻ thư viện</option>
+                <option value="Mượn, trả, gia hạn">Mượn, trả, gia hạn</option>
+                <option value="Vi phạm, tiền phạt">Vi phạm, tiền phạt</option>
+                <option value="Tài khoản, đăng nhập">Tài khoản, đăng nhập</option>
+                <option value="Tài liệu số">Tài liệu số</option>
+                <option value="Khác" selected>Khác</option>
+              </select>
+            </div>
             <div class="lh-form-group">
               <label class="lh-label" for="lh-subject">Chủ đề</label>
-              <input class="lh-input" id="lh-subject" name="subject" type="text" placeholder="Ví dụ: Hỏi về thẻ thư viện / Gia hạn sách" required>
+              <input class="lh-input" id="lh-subject" name="subject" type="text" maxlength="150" placeholder="Ví dụ: Hỏi về thẻ thư viện / Gia hạn sách" required>
             </div>
-
             <div class="lh-form-group">
               <label class="lh-label" for="lh-message">Nội dung</label>
-              <textarea class="lh-textarea" id="lh-message" name="message" rows="4" placeholder="Nhập nội dung cần hỗ trợ..." required></textarea>
+              <textarea class="lh-textarea" id="lh-message" name="message" rows="5" maxlength="2000" placeholder="Mô tả vấn đề bạn gặp (mã thẻ, mã phiếu mượn nếu có)..." required></textarea>
             </div>
-
-            <button class="lh-submit" type="submit">Gửi liên hệ</button>
-
-            <div id="lh-result" class="lh-result" role="status" aria-live="polite">
-              Đã ghi nhận biểu mẫu trên giao diện. Đây là bản mẫu, thông tin chưa được gửi đi thực tế.
-            </div>
+            <button class="lh-submit" type="submit" id="lh-send">Gửi liên hệ</button>
+            <div id="lh-result" class="lh-result" role="status" aria-live="polite"></div>
           </form>
         </section>
       </div>
+      <section class="lh-card lh-mine" id="lh-mine" aria-labelledby="lh-mine-title" hidden>
+        <h2 id="lh-mine-title" class="lh-card-title">Yêu cầu hỗ trợ của tôi</h2>
+        <div id="lh-mine-list"></div>
+      </section>
     </div>
   </main>
 
@@ -234,17 +239,7 @@
   <script src="js/main.js"></script>
   <script src="js/account-nav.js"></script>
   <script src="js/page-gate.js"></script>
-  <script>
-    (function () {
-      var form = document.getElementById('lh-contact-form');
-      var result = document.getElementById('lh-result');
-      if (!form || !result) return;
-      form.addEventListener('submit', function (event) {
-        event.preventDefault();
-        result.classList.add('is-visible');
-        form.reset();
-      });
-    })();
-  </script>
+  <script src="js/services.js"></script>
+  <script src="js/pages/lien-he.js"></script>
 </body>
 </html>
