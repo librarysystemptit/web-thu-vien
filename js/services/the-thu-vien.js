@@ -11,7 +11,7 @@
   var Store = window.Store;
   var Auth = window.Auth;
   var DAY = 24 * 3600 * 1000;
-  var READER_TYPES = ["Sinh viên", "Giảng viên"];
+  var READER_TYPES = ["Sinh viên", "Giảng viên", "Cán bộ"];
   var settings = { cardFee: 20000, cardReissueFee: 20000, cardPickupDays: 7, cardValidDays: 365 };
 
   function result(ok, msg, data) { return { ok: !!ok, msg: msg || "", data: data == null ? null : data }; }
@@ -171,7 +171,7 @@
       if (!phone) errors.phone = "Vui lòng nhập số điện thoại.";
       else if (!/^[0-9+\s().-]+$/.test(phone) || digits.length < 9 || digits.length > 11) errors.phone = "Số điện thoại chưa đúng định dạng.";
       if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) errors.email = "Email chưa đúng định dạng.";
-      if (!code) errors.studentCode = "Vui lòng nhập mã sinh viên hoặc giảng viên.";
+      if (!code) errors.studentCode = "Vui lòng nhập mã sinh viên, giảng viên hoặc cán bộ.";
       if (READER_TYPES.indexOf(type) === -1) errors.readerType = "Vui lòng chọn loại bạn đọc.";
       if (!f.idChecked) errors.idChecked = "Cần xác nhận đã kiểm tra giấy tờ tùy thân.";
       if (!f.feePaid) errors.feePaid = "Cần xác nhận đã thu phí làm thẻ.";

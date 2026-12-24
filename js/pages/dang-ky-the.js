@@ -137,7 +137,7 @@
       '<dt>Trạng thái</dt><dd><span class="card-badge card-badge--' + tone + '">' + esc(card.status) + "</span></dd>";
     if (h.name) lines += "<dt>Chủ thẻ</dt><dd>" + esc(h.name) + "</dd>";
     if (h.readerType) lines += "<dt>Loại bạn đọc</dt><dd>" + esc(h.readerType) + "</dd>";
-    if (h.studentCode) lines += "<dt>Mã sinh viên / giảng viên</dt><dd>" + esc(h.studentCode) + "</dd>";
+    if (h.studentCode) lines += "<dt>Mã sinh viên / giảng viên / cán bộ</dt><dd>" + esc(h.studentCode) + "</dd>";
     if (pending && card.requestedAt) lines += "<dt>Ngày gửi yêu cầu</dt><dd>" + Store.fmtDate(card.requestedAt) + "</dd>";
     if (card.pickupUntil) lines += "<dt>Thanh toán trước ngày</dt><dd>" + Store.fmtDate(card.pickupUntil) + "</dd>";
     if (card.issuedAt) lines += "<dt>Ngày cấp</dt><dd>" + Store.fmtDate(card.issuedAt) + "</dd>";

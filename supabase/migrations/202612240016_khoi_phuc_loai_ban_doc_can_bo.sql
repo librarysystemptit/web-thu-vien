@@ -31,3 +31,19 @@ begin
     execute replace(v_def, '(''Sinh viên'', ''Giảng viên'')', '(''Sinh viên'', ''Giảng viên'', ''Cán bộ'')');
   end if;
 end $$;
+
+-- 4. Đăng ký thẻ cho cán bộ: cán bộ dùng email @school.edu.vn như giảng viên
+do $$
+declare v_def text;
+begin
+  v_def := pg_get_functiondef('private.card_review_reasons'::regproc);
+  if position('Đăng ký là cán bộ' in v_def) = 0 then
+    v_def := replace(v_def, 'email không phải email cán bộ của trường', 'email không phải email giảng viên của trường');
+    v_def := replace(v_def,
+      'elsif p_type not in (''Sinh viên'', ''Giảng viên'') then',
+      'elsif p_type = ''Cán bộ'' and v_email not like ''%@school.edu.vn'' then' || E'\n' ||
+      '    v := v || ''Đăng ký là cán bộ nhưng email không phải email cán bộ của trường''::text;' || E'\n' ||
+      '  elsif p_type not in (''Sinh viên'', ''Giảng viên'', ''Cán bộ'') then');
+    execute v_def;
+  end if;
+end $$;
