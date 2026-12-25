@@ -579,3 +579,28 @@ body.login-page-body {
   .auth-page--login .auth-promo-content.is-entering { animation: none; }
 }
 .auth-alert:focus { outline: none; }
+
+/* Đăng nhập nhanh bằng tài khoản demo (thay nút Google chưa kết nối) */
+.auth-page .auth-quick {
+  grid-area: google;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: .5rem;
+}
+.auth-page .auth-quick-btn {
+  padding: .62rem .5rem;
+  border: 1px solid var(--primary);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--primary);
+  font-size: .9rem;
+  font-weight: 600;
+  line-height: 1.2;
+  transition: background-color .2s ease, color .2s ease;
+}
+.auth-page .auth-quick-btn:hover,
+.auth-page .auth-quick-btn:focus-visible {
+  background: var(--primary);
+  color: #fff;
+}
+.auth-page .auth-quick-btn:disabled { opacity: .55; cursor: progress; }
