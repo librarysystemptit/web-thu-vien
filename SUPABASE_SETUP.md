@@ -197,3 +197,5 @@ Chạy tiếp `supabase/migrations/202612170012_kiem_ke_hen_gio_quy_dinh.sql` (s
 Hai chức năng chỉ chạy trên trình duyệt, không cần migration: **In nhãn mã vạch** (`in-nhan.html`, mã vạch Code 128) và **Nhập nhiều đầu sách từ file CSV** ở trang Quản lý sách (file mẫu `mau-nhap-sach.csv`).
 
 Chạy tiếp `supabase/migrations/202612240016_khoi_phuc_loai_ban_doc_can_bo.sql` (sau file 015). Hệ thống giữ 3 loại bạn đọc: Sinh viên, Giảng viên, Cán bộ (24 tham số). Nếu trước đó đã chạy bản cũ của file 016 (bỏ loại Cán bộ) thì file này khôi phục lại 2 tham số `max_books_cb`, `loan_days_cb` và lựa chọn "Cán bộ" khi tạo tài khoản; chưa chạy thì file này không thay đổi gì. Chạy lại nhiều lần vẫn an toàn.
+
+Chạy tiếp `supabase/migrations/202612250017_dang_ky_tai_khoan_demo.sql` (sau file 016). File này cho phép tự đăng ký tài khoản mới bằng email thuộc tên miền demo (`@school.edu.vn`, `@student.school.edu.vn`). Vì đây là email giả, không nhận được thư, tài khoản được tạo ở trạng thái "Chờ kích hoạt" và mã kích hoạt 6 chữ số hiện ngay trên màn hình (giống các tài khoản demo có sẵn). Giới hạn 30 tài khoản tự đăng ký mỗi giờ. Chạy lại nhiều lần vẫn an toàn.

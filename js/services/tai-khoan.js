@@ -28,6 +28,9 @@
   function demoError(error) {
     var message = String(error && error.message || "");
     if (/fetch|network/i.test(message)) return "Không kết nối được Supabase. Vui lòng kiểm tra mạng và cấu hình project.";
+    if (/demo_signup/i.test(message) && /PGRST202|schema cache|could not find/i.test(message)) {
+      return "Chưa cài chức năng đăng ký tài khoản demo. Hãy chạy supabase/migrations/202612250017_dang_ky_tai_khoan_demo.sql trong SQL Editor.";
+    }
     if (/demo_otp_request|demo_activate|demo_verify_reset|demo_reset_password|PGRST202|schema cache/i.test(message)) {
       return "Chưa cài chức năng mã demo trên Supabase. Hãy chạy supabase/migrations/202612140002_demo_otp.sql trong SQL Editor.";
     }
@@ -72,13 +75,32 @@
       if (!domains.some(function (allowed) { return String(allowed).toLowerCase() === domain; })) {
         return result(false, "Vui lòng sử dụng email thuộc tên miền của trường.", null, "email");
       }
-      if (isDemoEmail(email)) {
-        return result(false, "Tên miền này chỉ dành cho các tài khoản demo có sẵn. Để tạo tài khoản mới, hãy dùng email thật.", null, "email");
-      }
       if (!validPassword(password)) {
         return result(false, "Mật khẩu phải có ít nhất 8 ký tự, gồm cả chữ và số.", null, "password");
       }
       if (password !== confirm) return result(false, "Xác nhận mật khẩu không khớp.", null, "confirm");
+
+      // Tên miền demo là email giả, không nhận được thư: tạo tài khoản qua hàm demo_signup,
+      // mã kích hoạt hiện ngay trên màn hình.
+      if (isDemoEmail(email)) {
+        try {
+          var demo = await window.Supabase.rpcPublic("demo_signup", {
+            p_full_name: name,
+            p_email: email,
+            p_password: password,
+            p_student_code: text(studentCode) || null
+          });
+          return result(true, demo.msg, {
+            email: email,
+            needsConfirmation: true,
+            demo: demo.demo || null,
+            wait: Number(demo.wait_seconds) || 30
+          });
+        } catch (error) {
+          var demoMsg = demoError(error);
+          return result(false, demoMsg, null, /email/i.test(demoMsg) ? "email" : "");
+        }
+      }
 
       try {
         var response = await window.Supabase.signUp(email, password, {
