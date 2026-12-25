@@ -154,11 +154,11 @@
 
     pendingEmail = result.data.email;
     activationEmail.textContent = pendingEmail;
-    showDemo(null);
+    showDemo(result.data.demo || null);
     details.hidden = true;
     activation.hidden = false;
     codeInput.value = "";
-    startCountdown(60);
+    startCountdown(result.data.wait || 60);
     codeInput.focus();
   });
 
@@ -271,8 +271,8 @@
         done.hidden = false;
         return;
       }
-      showActivation(result.data.email);
-      startCountdown(60);
+      showActivation(result.data.email, result.data.demo);
+      startCountdown(result.data.wait || 60);
     });
 
     sendForm.addEventListener("submit", async function (event) {
