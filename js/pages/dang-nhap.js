@@ -66,6 +66,27 @@
     showAlert("info", "Trang chưa kết nối Supabase. Hãy điền project URL và anon/publishable key trong js/supabase-config.js.");
   }
 
+  /* Đăng nhập nhanh bằng tài khoản demo (supabase/seed/demo_accounts.sql) */
+  var DEMO_ACCOUNTS = {
+    bandoc: { email: "a.tv@student.school.edu.vn", password: "Docgia@123" },
+    thuthu: { email: "hoa.nt@school.edu.vn", password: "Thuthu@123" },
+    admin: { email: "admin@school.edu.vn", password: "Admin@123" }
+  };
+  var quickButtons = Array.prototype.slice.call(document.querySelectorAll("[data-demo-login]"));
+  function setQuickDisabled(value) {
+    quickButtons.forEach(function (button) { button.disabled = value; });
+  }
+  quickButtons.forEach(function (button) {
+    button.addEventListener("click", function () {
+      var account = DEMO_ACCOUNTS[button.getAttribute("data-demo-login")];
+      if (!account || submitBtn.disabled) return;
+      email.value = account.email;
+      pass.value = account.password;
+      if (typeof form.requestSubmit === "function") form.requestSubmit();
+      else form.dispatchEvent(new Event("submit", { cancelable: true }));
+    });
+  });
+
   form.addEventListener("submit", async function (event) {
     event.preventDefault();
     clearAlert();
@@ -81,8 +102,10 @@
     }
 
     submitBtn.disabled = true;
+    setQuickDisabled(true);
     var response = await window.Auth.login(email.value, pass.value);
     submitBtn.disabled = false;
+    setQuickDisabled(false);
     if (!response.ok) {
       if (response.locked || /đã bị khóa nên|ngừng sử dụng/.test(response.msg)) {
         showLocked(response.msg);
@@ -110,6 +133,7 @@
 
     showAlert("success", "Đăng nhập thành công. Đang chuyển trang…");
     submitBtn.disabled = true;
+    setQuickDisabled(true);
     window.setTimeout(function () {
       window.location.href = response.mustChangePassword ? response.home : destination(response.home);
     }, 600);

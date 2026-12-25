@@ -84,9 +84,13 @@
 <button class="btn btn-primary btn-lg w-100" type="submit">Đăng nhập</button>
 </form>
 
-<div class="auth-divider"><span>hoặc</span></div>
-<button type="button" class="btn btn-outline-ink w-100" disabled aria-describedby="google-note">Đăng nhập bằng Google</button>
-<p class="form-fine" id="google-note">Chức năng này chưa được kết nối trong bản mẫu.</p>
+<div class="auth-divider"><span>hoặc dùng tài khoản demo</span></div>
+<div class="auth-quick" role="group" aria-label="Đăng nhập nhanh bằng tài khoản demo" aria-describedby="quick-note">
+<button type="button" class="auth-quick-btn" data-demo-login="bandoc">Bạn đọc</button>
+<button type="button" class="auth-quick-btn" data-demo-login="thuthu">Thủ thư</button>
+<button type="button" class="auth-quick-btn" data-demo-login="admin">Quản trị viên</button>
+</div>
+<p class="form-fine" id="quick-note">Bản demo: bấm một vai trò để đăng nhập ngay bằng tài khoản mẫu.</p>
 </section>
 
 <section class="auth-form-panel auth-form-panel--register" data-auth-panel="register" aria-labelledby="register-title" aria-hidden="true" inert>
